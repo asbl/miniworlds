@@ -9,6 +9,12 @@ pygame-ce (pymunk for physics). **miniworlds** is the successor of
 *[miniworldmaker][miniworldmaker]*.
 
 [![PyPI version][badge-pypi]][pypi]
+[![Python versions][badge-pyversions]][pypi]
+[![Tests][badge-tests]][actions]
+[![License: MIT][badge-license]][license]
+
+**Try it in the browser (no installation needed):**
+<https://editor.opencoding.de/>
 
 Requires Python 3.10 or newer.
 
@@ -43,6 +49,9 @@ Requires Python 3.10 or newer.
   [miniworlds-editor][editor]
 
 ## Installation
+
+Latest release: <https://github.com/asbl/miniworlds/releases/latest> – see
+[source/CHANGELOG.md](source/CHANGELOG.md) for what changed.
 
 ```sh
 pip install miniworlds
@@ -153,13 +162,15 @@ class). Snippets from the course are in `snippets`.
 
 | Example | Preview | Source |
 | --- | --- | --- |
-| Top-down shooter | ![asteroids][img-asteroids] | [asteroids][ex-asteroids] |
-| Tile-based RPG | ![rpg][img-rpg] | [rpg][ex-rpg] |
+| Top-down shooter | [![asteroids][img-asteroids]][vid-asteroids] | [asteroids][ex-asteroids] |
+| Tile-based RPG | [![rpg][img-rpg]][vid-rpg] | [rpg][ex-rpg] |
 | Image processing (edges) | ![edges][img-edge] | [edge detection][ex-edge] |
-| Physics sandbox | ![physics][img-physics] | [crazy machines][ex-crazy] |
-| Joints | ![joints][img-joints] | [physics worlds][api-physics] |
-| Angry-Birds-like | ![angry birds][img-angry] | [angry][ex-angry] |
-| Hex boardgame | ![hex board][img-hex] | [hex tutorial][doc-hex] |
+| Physics sandbox | [![physics][img-physics]][vid-physics] | [crazy machines][ex-crazy] |
+| Joints | [![joints][img-joints]][vid-joints] | [physics worlds][api-physics] |
+| Angry-Birds-like | [![angry birds][img-angry]][vid-angry] | [angry][ex-angry] |
+| Hex boardgame | [![hex board][img-hex]][vid-hex] | [hex tutorial][doc-hex] |
+
+Click a preview to play the example as a video inline.
 
 After a clone you can check out the examples into `libraries/examples` with
 `git submodule update --init libraries/examples` (or clone with
@@ -275,6 +286,11 @@ own licenses, see there.
 [g-maze]: https://miniworldmaker.de/en/patterns/maze_game.html
 [g-catan]: https://miniworldmaker.de/en/patterns/hex_world_catan.html
 [badge-pypi]: https://img.shields.io/pypi/v/miniworlds.svg
+[badge-pyversions]: https://img.shields.io/pypi/pyversions/miniworlds.svg
+[badge-tests]: https://github.com/asbl/miniworlds/actions/workflows/tests.yml/badge.svg
+[actions]: https://github.com/asbl/miniworlds/actions/workflows/tests.yml
+[badge-license]: https://img.shields.io/badge/license-MIT-blue.svg
+[license]: LICENSE.txt
 [pypi]: https://pypi.org/project/miniworlds/
 [doc-hex]: https://miniworldmaker.de/en/tutorial/hex_world.html
 [ex-asteroids]: https://github.com/asbl/miniworlds_examples/tree/main/classes_first/asteroids
@@ -289,3 +305,9 @@ own licenses, see there.
 [img-joints]: docs/source/_images/joints1.png
 [img-angry]: docs/source/_images/angry_birds.png
 [img-hex]: docs/source/_images/hexboard.png
+[vid-asteroids]: docs/source/_static/asteroids.mp4
+[vid-rpg]: docs/source/_static/rpg1.mp4
+[vid-physics]: docs/source/_static/physics_sim.mp4
+[vid-joints]: docs/source/_static/joints.mp4
+[vid-angry]: docs/source/_static/angry.mp4
+[vid-hex]: docs/source/_static/hex_boardgame_short.mp4
