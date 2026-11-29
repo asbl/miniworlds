@@ -22,6 +22,13 @@ This suite runs core miniworlds behavior in a real Pyodide browser runtime:
 - lazy audio initialization and sound loading after pygame shutdown/restart
 - camera-independent swarm queries, collision groups, actor pooling and shared
   transform cache mutation/eviction
+- `miniworlds_physics` (`PhysicsWorld`) running on pymunk's PyPI wasm wheel:
+  gravity simulation and `on_touching_*` collision callbacks
+
+The runner is pinned to Pyodide 314.x (CPython 3.14), which installs pymunk
+7.4.0 directly from PyPI (`pyemscripten_2026_0_wasm32` wheel, PEP 783) via
+micropip — no external wheel hosting needed. Set `MINIWORLDS_PYMUNK_SPEC` to
+override the pymunk requirement, e.g. for offline runs.
 
 Run it from the repository root:
 

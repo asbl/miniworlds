@@ -14,12 +14,14 @@ import wave
 from unittest.mock import patch
 
 import pygame
+import pymunk
 
 from miniworlds import (
     ActionTimer,
     Actor,
     App,
     ActorPool,
+    Circle,
     HexWorld,
     Input,
     LoopActionTimer,
@@ -28,6 +30,7 @@ from miniworlds import (
     Toolbar,
     World,
 )
+from miniworlds_physics import PhysicsWorld
 from miniworlds.base.project_validator import IssueCode, ProjectValidator, Severity
 from miniworlds.appearances.managers.font_manager import FontManager
 
@@ -642,6 +645,56 @@ def test_survivor_queries_pooling_and_offscreen_collisions() -> None:
     pool.clear()
 
 
+def test_physics_world_simulates_gravity_with_pymunk_wasm() -> None:
+    # run.py installs pymunk from PyPI (pyemscripten wheel) into Pyodide 314.
+    assert pymunk.version == "7.4.0"
+    _reset()
+    world = PhysicsWorld(160, 120)
+    world.gravity = (0, 240)
+    ball = Circle((80, 20), 10)
+    start_y = ball.y
+
+    for _ in range(12):
+        world.simulate_all_physics_actors()
+
+    assert ball.y > start_y
+    assert ball in world.physics_actors
+    assert world.damping == 0.9
+    world.damping = 0.5
+    assert world.space.damping == 0.5
+
+    ball.remove()
+    assert ball not in world.physics_actors
+
+
+def test_physics_collision_callbacks_fire_in_pyodide() -> None:
+    _reset()
+    world = PhysicsWorld(220, 140)
+    world.gravity = (0, 0)
+    world.damping = 1
+
+    touched = []
+
+    class Ball(Circle):
+        def on_touching_ball(self, other, info):
+            touched.append(other)
+
+    left = Ball((55, 70), 14)
+    left.physics.shape_type = "circle"
+    left.physics.velocity_x = 150
+    right = Ball((165, 70), 14)
+    right.physics.shape_type = "circle"
+    right.physics.velocity_x = -150
+
+    for _ in range(60):
+        world.simulate_all_physics_actors()
+
+    # Both balls are Ball instances with on_touching_ball, so each callback
+    # sees the other ball when the pymunk "begin" collision fires.
+    assert right in touched
+    assert left in touched
+
+
 def test_shared_sprite_transforms_survive_mutation_and_budget_eviction() -> None:
     from miniworlds.appearances.managers.surface_cache import SurfaceCache
     cache = SurfaceCache(4096)
@@ -662,6 +715,8 @@ def test_shared_sprite_transforms_survive_mutation_and_budget_eviction() -> None
 TESTS = [
     test_survivor_queries_pooling_and_offscreen_collisions,
     test_shared_sprite_transforms_survive_mutation_and_budget_eviction,
+    test_physics_world_simulates_gravity_with_pymunk_wasm,
+    test_physics_collision_callbacks_fire_in_pyodide,
     test_pixel_world_actor_and_costume,
     test_collision_and_removal,
     test_self_detection_and_moose_group_avoidance,

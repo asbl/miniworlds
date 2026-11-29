@@ -25,12 +25,19 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
+
+# pymunk publishes PyPI wasm wheels (pyemscripten_2026_0) since 7.3.0, which
+# the pinned Pyodide 314.x runtime (CPython 3.14) installs directly by name.
+# Override with MINIWORLDS_PYMUNK_SPEC, e.g. for offline runs.
+PYMUNK_SPEC = os.environ.get("MINIWORLDS_PYMUNK_SPEC", "pymunk==7.4.0")
+
+
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
         del format, args
 
 
-def build_wheel(target: Path) -> str:
+def _bdist_wheel(source_dir: Path, target: Path, pattern: str) -> str:
     subprocess.run(
         [
             sys.executable,
@@ -41,14 +48,32 @@ def build_wheel(target: Path) -> str:
             "--bdist-dir",
             str(target / "build"),
         ],
-        cwd=ROOT / "source",
+        cwd=source_dir,
         check=True,
         stdout=subprocess.DEVNULL,
     )
-    wheels = list(target.glob("miniworlds-*.whl"))
+    wheels = list(target.glob(pattern))
     if len(wheels) != 1:
-        raise RuntimeError(f"Expected one miniworlds wheel, found {len(wheels)}")
+        raise RuntimeError(f"Expected one {pattern} wheel, found {len(wheels)}")
     return wheels[0].name
+
+
+def build_wheel(target: Path) -> str:
+    return _bdist_wheel(ROOT / "source", target, "miniworlds-[0-9]*.whl")
+
+
+def physics_source_dir() -> Path:
+    # Lokal liegt die Physik-Bibliothek unter libraries/physics/source; im
+    # Docker-Container wird sie von tasks.py (_docker_mounts) als
+    # /app/physics/source gemountet.
+    local = ROOT / "libraries" / "physics" / "source"
+    if local.is_dir():
+        return local
+    return ROOT / "physics" / "source"
+
+
+def build_physics_wheel(target: Path) -> str:
+    return _bdist_wheel(physics_source_dir(), target, "miniworlds_physics-*.whl")
 
 
 def build_student_project(target: Path) -> None:
@@ -261,9 +286,18 @@ def main() -> int:
         shutil.copy2(HERE / suite_name, temp / "suite.py")
         wheel_name = build_wheel(temp)
         build_student_project(temp)
+        # The performance suite measures core miniworlds only, so it runs
+        # without the physics stack; the regular suite covers PhysicsWorld.
+        extra_wheels = []
+        pymunk_spec = ""
+        if not args.performance:
+            extra_wheels = [build_physics_wheel(temp)]
+            pymunk_spec = PYMUNK_SPEC
         runner_html = (HERE / "runner.html").read_text(encoding="utf-8")
         (temp / "runner.html").write_text(
-            runner_html.replace("__MINIWORLDS_WHEEL__", wheel_name),
+            runner_html.replace("__MINIWORLDS_WHEEL__", wheel_name)
+            .replace("__EXTRA_WHEELS__", json.dumps(extra_wheels))
+            .replace("__PYMUNK_SPEC__", pymunk_spec),
             encoding="utf-8",
         )
 
