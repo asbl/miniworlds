@@ -11,7 +11,7 @@
     const status = document.getElementById("status");
     const params = new URLSearchParams(window.location.search);
     const pyodideBase = params.get("pyodide-base")
-      || "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/";
+      || "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
 
     function finish(state, result) {
       status.dataset.state = state;
@@ -26,12 +26,36 @@
       pyodide.canvas.setCanvas2D(document.getElementById("canvas"));
       // pygame-ce comes from the Pyodide lockfile: loadPackage fetches the
       // prebuilt wheel in parallel and skips micropip's dependency resolution.
-      await pyodide.loadPackage(["micropip", "numpy", "pygame-ce"]);
+      // cffi is pymunk's runtime dependency and also ships in the lockfile.
+      await pyodide.loadPackage(["micropip", "numpy", "pygame-ce", "cffi"]);
       const wheelUrl = new URL("./__MINIWORLDS_WHEEL__", window.location.href).href;
       await pyodide.runPythonAsync(`
 import micropip
 await micropip.install([${JSON.stringify(wheelUrl)}])
       `);
+      // pymunk ships PyPI wasm wheels (pyemscripten_2026_0) since 7.3.0,
+      // which Pyodide 314 installs directly by name. run.py fills in
+      // __PYMUNK_SPEC__ (empty for the performance suite, which skips physics).
+      const pymunkSpec = "__PYMUNK_SPEC__";
+      if (pymunkSpec) {
+        window.pyodideTestProgress = "installing pymunk from PyPI";
+        await pyodide.runPythonAsync(
+          "import micropip\nawait micropip.install(" + JSON.stringify(pymunkSpec) + ")"
+        );
+      }
+      // Extra wheels (miniworlds_physics) are filled in by run.py; their
+      // dependencies are already present, so resolution is skipped.
+      const extraWheels = __EXTRA_WHEELS__.map(
+        (name) => new URL("./" + name, window.location.href).href
+      );
+      if (extraWheels.length > 0) {
+        window.pyodideTestProgress = "installing extra wheels";
+        const installCode =
+          "import micropip\nawait micropip.install(" +
+          JSON.stringify(extraWheels) +
+          ", deps=False)";
+        await pyodide.runPythonAsync(installCode);
+      }
       window.pyodideTestProgress = "loading student project";
       const project = new Uint8Array(await (await fetch("./project.zip")).arrayBuffer());
       pyodide.FS.writeFile("/project.zip", project);
