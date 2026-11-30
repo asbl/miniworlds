@@ -15,7 +15,7 @@ Release workflow summary:
 2. Run the Docker test suite unless ``--skip-tests`` is used.
 3. Commit and tag the physics repository.
 4. Commit and tag the main repository.
-5. Push branches and tags unless ``--no-push`` is used.
+5. Push both branches, then the release tags, unless ``--no-push`` is used.
 6. Create the GitHub release from the pushed main-repository tag.
 
 GitHub Actions handle publication after that push step:
@@ -37,6 +37,7 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+from shlex import quote
 
 from invoke import Collection, task
 from invoke.exceptions import Exit
@@ -297,7 +298,7 @@ def _write_version(file_path: str, version: str) -> None:
 
 
 def _git(c, repo_path: str, command: str, hide: bool = False):
-    return c.run(f"git -C {repo_path} {command}", hide=hide)
+    return c.run(f"git -C {quote(repo_path)} {command}", hide=hide)
 
 
 def _git_stdout(c, repo_path: str, command: str) -> str:
@@ -310,30 +311,11 @@ def _ensure_clean_repo(c, repo_path: str, name: str) -> None:
         raise Exit(f"{name} repository has uncommitted changes:\n{status}")
 
 
-def _ensure_synced_with_remote(c, repo_path: str, name: str) -> None:
-    """Block a deploy from a branch that is ahead of or behind its upstream.
-
-    A release publishes tags before branches, so a stale checkout would leave
-    a public tag without the matching code on the remote. Repositories without
-    an upstream (fresh local clones) have nothing to compare and are skipped.
-    """
-    result = c.run(
-        f"git -C {repo_path} rev-list --left-right --count HEAD...@{{upstream}}",
-        hide=True,
-        warn=True,
-    )
-    if not result.ok:
-        return
-    try:
-        ahead, behind = (int(value) for value in result.stdout.split())
-    except ValueError:
-        return
-    if ahead or behind:
-        raise Exit(
-            f"{name} repository is out of sync with its upstream "
-            f"({ahead} commit(s) to push, {behind} to pull). "
-            "Sync it with origin before deploying."
-        )
+def _push_branch(c, repo_path: str, branch: str, *, dry_run: bool = False) -> None:
+    """Use the same origin ref for the live preflight and the branch push."""
+    ref = quote(f"refs/heads/{branch}")
+    preview = "--dry-run " if dry_run else ""
+    _git(c, repo_path, f"push {preview}--no-follow-tags origin {ref}:{ref}", hide=dry_run)
 
 
 def _ensure_tag_missing(c, repo_path: str, tag_name: str, name: str) -> None:
@@ -376,11 +358,11 @@ def _describe_workflow_automation(main_branch: str, push: bool, tags: bool = Tru
 
 
 def _push_repositories(c, main_branch: str, physics_branch: str, tags: bool) -> None:
-    _git(c, PHYSICS_REPO, f"push origin {physics_branch}")
-    _git(c, REPO_ROOT, f"push origin {main_branch}")
+    _push_branch(c, PHYSICS_REPO, physics_branch)
+    _push_branch(c, REPO_ROOT, main_branch)
     if tags:
-        _git(c, PHYSICS_REPO, "push --tags")
-        _git(c, REPO_ROOT, "push --tags")
+        _git(c, PHYSICS_REPO, "push origin --tags")
+        _git(c, REPO_ROOT, "push origin --tags")
 
 
 def _create_github_release(c, tag_name: str) -> None:
@@ -430,7 +412,7 @@ def _print_release_plan(
     print("3. Commit and tag the physics repository")
     print("4. Commit and tag the main repository")
     if push:
-        print("5. Push both branches and tags")
+        print("5. Push both branches, then the release tags")
         print("6. Create the GitHub release from the main-repository tag")
     else:
         print("5. Skip pushes")
@@ -691,12 +673,13 @@ def deploy_release(
         )
         return
 
-    _ensure_synced_with_remote(c, REPO_ROOT, "Main")
-    _ensure_synced_with_remote(c, PHYSICS_REPO, "Physics")
     _ensure_clean_repo(c, REPO_ROOT, "Main")
     _ensure_clean_repo(c, PHYSICS_REPO, "Physics")
     _ensure_tag_missing(c, REPO_ROOT, tag_name, "Main")
     _ensure_tag_missing(c, PHYSICS_REPO, tag_name, "Physics")
+    if push:
+        _push_branch(c, REPO_ROOT, main_branch, dry_run=True)
+        _push_branch(c, PHYSICS_REPO, physics_branch, dry_run=True)
 
     _write_version(MAIN_PROJECT_PATH, version)
     _write_version(PHYSICS_SETUP_PATH, version)
@@ -720,10 +703,10 @@ def deploy_release(
     if push:
         for note in _describe_workflow_automation(main_branch, push=True, tags=True):
             print(f"Workflow note: {note}")
-        _git(c, PHYSICS_REPO, f"push origin {tag_name}")
-        _git(c, REPO_ROOT, f"push origin {tag_name}")
-        _create_github_release(c, tag_name)
         _push_repositories(c, main_branch, physics_branch, tags=False)
+        _git(c, PHYSICS_REPO, f"push --no-follow-tags origin refs/tags/{tag_name}")
+        _git(c, REPO_ROOT, f"push --no-follow-tags origin refs/tags/{tag_name}")
+        _create_github_release(c, tag_name)
 
 
 @task(
@@ -759,8 +742,8 @@ def deploy_push(c, tags=False, skip_tests=False, dry_run=False):
     if dry_run:
         return
 
-    _ensure_synced_with_remote(c, REPO_ROOT, "Main")
-    _ensure_synced_with_remote(c, PHYSICS_REPO, "Physics")
+    _push_branch(c, REPO_ROOT, main_branch, dry_run=True)
+    _push_branch(c, PHYSICS_REPO, physics_branch, dry_run=True)
     _run_deploy_tests(c, skip_tests)
     docs_l10n_check(c)
     _push_repositories(c, main_branch, physics_branch, tags=tags)

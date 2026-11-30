@@ -106,13 +106,14 @@ flag:
 
 It synchronizes the version in both packages, runs the Docker test suite,
 creates the commits and tags in the physics repository and the main
-repository, and then pushes branch plus tag unless `--no-push` is used. After
-the main tag is pushed, it creates the matching GitHub Release (with generated
-release notes), which appears in the repository sidebar under **Releases**.
+repository, and then pushes both branches before publishing the tags, unless
+`--no-push` is used. After the main tag is pushed, it creates the matching
+GitHub Release with generated release notes.
 
 For a normal deploy without a version bump, use `deploy.push`. It pushes the
 current branches in the main and physics repositories and can optionally push
-all tags with `--tags`.
+all tags with `--tags`. The push preflight for both commands checks the current
+branch refs on `origin` and allows fast-forward pushes.
 
 After the push step, GitHub Actions handle deployment automatically:
 

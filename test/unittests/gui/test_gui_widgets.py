@@ -9,6 +9,22 @@ from miniworlds.actors.widgets import fps as fps_module
 from miniworlds.actors.widgets import time as time_module
 from miniworlds.actors.widgets.container_widget import ContainerWidget
 from miniworlds.actors.widgets.input import Input
+from miniworlds.actors.widgets.pagination import PagerButtonsHorizontal
+
+
+class TestPagerButtons(unittest.TestCase):
+    def test_registered_buttons_scroll_in_both_directions(self):
+        App.reset(unittest=True, file=__file__)
+        self.addCleanup(App.reset, unittest=True, file=__file__)
+        World(400, 300)
+        gui = Mock()
+        pager = PagerButtonsHorizontal(gui)
+
+        pager.up.on_clicked_left((10, 10))
+        pager.down.on_clicked_left((10, 10))
+
+        gui.scroll_up.assert_called_once_with(10)
+        gui.scroll_down.assert_called_once_with(10)
 
 
 class TestFPSLabel(unittest.TestCase):
