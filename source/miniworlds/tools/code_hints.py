@@ -114,6 +114,7 @@ def _members_of(
     if name in api:
         entry = api[name]
         names = {m["name"] for m in entry["members"]} | set(entry.get("hidden", ()))
+        names |= files_attrs.get(name, set())
         if entry["base"]:
             inherited = _members_of(entry["base"], user, api, files_attrs, seen)
             if inherited is None:
@@ -134,6 +135,101 @@ def _self_attributes(node: ast.ClassDef) -> set[str]:
             and isinstance(item.ctx, (ast.Store, ast.Del))
         ):
             found.add(item.attr)
+    return found
+
+
+def _call_class(value: Optional[ast.expr]) -> Optional[str]:
+    """Class a constructor call names: ``mw.Actor(...)`` -> ``Actor``, ``Rectangle.from_topleft(...)`` -> ``Rectangle``."""
+    if not isinstance(value, ast.Call):
+        return None
+    node: ast.expr = value.func
+    parts: list[str] = []
+    while isinstance(node, ast.Attribute):
+        parts.append(node.attr)
+        node = node.value
+    if isinstance(node, ast.Name):
+        parts.append(node.id)
+    for part in reversed(parts):
+        if part[:1].isupper():
+            return part
+    return None
+
+
+def _object_classes(tree: ast.AST) -> dict[str, Optional[str]]:
+    """Object name -> class from ``name = Class(...)``; ``None`` when reassigned to something unknown."""
+    found: dict[str, set[Optional[str]]] = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign):
+            targets, value = node.targets, node.value
+        elif isinstance(node, ast.AnnAssign):
+            targets, value = [node.target], node.value
+        elif isinstance(node, ast.AugAssign):
+            targets, value = [node.target], None
+        else:
+            continue
+        for target in targets:
+            if isinstance(target, ast.Name):
+                found.setdefault(target.id, set()).add(_call_class(value))
+    return {name: (next(iter(classes)) if len(classes) == 1 else None) for name, classes in found.items()}
+
+
+def _registered_object(function: ast.FunctionDef | ast.AsyncFunctionDef) -> Optional[str]:
+    """The object of ``@obj.register``, ``@obj.register_message(...)`` or ``@obj.register_sensor(...)``."""
+    for decorator in function.decorator_list:
+        call = decorator.func if isinstance(decorator, ast.Call) else decorator
+        if isinstance(call, ast.Attribute) and call.attr.startswith("register") and isinstance(call.value, ast.Name):
+            return call.value.id
+    return None
+
+
+def _registered_handlers(tree: ast.AST, objects: dict[str, Optional[str]]):
+    """``(function, class)`` for every function registered on a known object."""
+    handlers = []
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            name = _registered_object(node)
+            cls = objects.get(name) if name else None
+            if cls:
+                handlers.append((node, cls))
+    return handlers
+
+
+def _handler_attributes(function: ast.FunctionDef | ast.AsyncFunctionDef) -> set[str]:
+    """Names assigned as ``self.x`` in a registered handler, without nested handlers of their own."""
+    return {
+        item.attr
+        for item in _walk_same_self(function)
+        if isinstance(item, ast.Attribute)
+        and isinstance(item.value, ast.Name)
+        and item.value.id == "self"
+        and isinstance(item.ctx, (ast.Store, ast.Del))
+    }
+
+
+def _unknown_member_hints(path, function, cls, user, api, class_attrs, extended, lines):
+    """``self.<typo>`` hints for one method or registered handler."""
+    if extended:
+        return []
+    members = _members_of(cls, user, api, class_attrs)
+    if members is None:
+        return []
+    members = members | _descendant_members(cls, user, class_attrs)
+    known = sorted(members | OBJECT_MEMBERS)
+    found = []
+    for sub in _walk_same_self(function):
+        if (
+            isinstance(sub, ast.Attribute)
+            and isinstance(sub.value, ast.Name)
+            and sub.value.id == "self"
+            and isinstance(sub.ctx, ast.Load)
+            and sub.attr not in members
+            and sub.attr not in OBJECT_MEMBERS
+        ):
+            close = difflib.get_close_matches(sub.attr, known, n=1, cutoff=CUTOFF_MEMBER)
+            if close:
+                found.append(
+                    _hint(path, sub, f"„self.{sub.attr}“ gibt es nicht. Meintest du „self.{close[0]}“?", "warning", "unknown-member", f"self.{close[0]}", lines=lines)
+                )
     return found
 
 
@@ -187,11 +283,25 @@ def check(files: dict[str, str], index: Optional[dict] = None) -> list[dict[str,
             if isinstance(node, ast.ClassDef):
                 class_attrs[node.name] = _self_attributes(node)
 
+    # Objects-first: `@player.register` handlers are functions, but `self` is the object. Treat their members and
+    # their own `self.x` attributes like a method of the object's class.
+    handlers_by_path: dict[str, list] = {}
+    for path, tree in trees.items():
+        handlers = _registered_handlers(tree, _object_classes(tree))
+        handlers_by_path[path] = handlers
+        for function, cls in handlers:
+            class_attrs.setdefault(cls, set()).update(_handler_attributes(function))
+
     for path, tree in trees.items():
         lines = re.split(r"\r\n|\r|\n", files[path])
+        handlers = handlers_by_path[path]
         # --- names defined nowhere -------------------------------------
         if not star_unknown:
             enclosing = _enclosing_classes(tree)
+            for function, cls in handlers:
+                for node in _walk_own_scope(function):
+                    if isinstance(node, ast.Name):
+                        enclosing[id(node)] = cls
             for node in ast.walk(tree):
                 if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load) and node.id not in bound:
                     cls_name = enclosing.get(id(node))
@@ -225,28 +335,18 @@ def check(files: dict[str, str], index: Optional[dict] = None) -> list[dict[str,
                     )
 
             # --- self.<typo> ---------------------------------------------
-            members = None if extended else _members_of(node.name, user, api, class_attrs)
-            if members is None:
-                continue
-            members = members | _descendant_members(node.name, user, class_attrs)
-            known = sorted(members | OBJECT_MEMBERS)
             for item in node.body:
-                if not isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                    continue
-                for sub in _walk_same_self(item):
-                    if (
-                        isinstance(sub, ast.Attribute)
-                        and isinstance(sub.value, ast.Name)
-                        and sub.value.id == "self"
-                        and isinstance(sub.ctx, ast.Load)
-                        and sub.attr not in members
-                        and sub.attr not in OBJECT_MEMBERS
-                    ):
-                        close = difflib.get_close_matches(sub.attr, known, n=1, cutoff=CUTOFF_MEMBER)
-                        if close:
-                            hints.append(
-                                _hint(path, sub, f"„self.{sub.attr}“ gibt es nicht. Meintest du „self.{close[0]}“?", "warning", "unknown-member", f"self.{close[0]}", lines=lines)
-                            )
+                if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    hints.extend(_unknown_member_hints(path, item, node.name, user, api, class_attrs, extended, lines))
+
+        # --- registered handlers (objects-first) --------------------------
+        for function, cls in handlers:
+            first = (function.args.posonlyargs + function.args.args)[:1]
+            if not first or first[0].arg not in ("self", "cls"):
+                hints.append(
+                    _hint(path, function, f"Die Funktion „{function.name}“ braucht „self“ als ersten Parameter: def {function.name}(self, …).", "error", "missing-self-param", lines=lines)
+                )
+            hints.extend(_unknown_member_hints(path, function, cls, user, api, class_attrs, extended, lines))
 
         # --- program never starts the world --------------------------------
         if path == "main.py":
@@ -280,6 +380,17 @@ def _walk_same_self(function: ast.AST):
         stack.extend(ast.iter_child_nodes(node))
 
 
+def _walk_own_scope(function: ast.AST):
+    """Walk a function body without entering nested functions or lambdas."""
+    stack = list(ast.iter_child_nodes(function))
+    while stack:
+        node = stack.pop()
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+            continue
+        yield node
+        stack.extend(ast.iter_child_nodes(node))
+
+
 def _descendant_members(name: str, user: dict[str, dict], files_attrs: dict[str, set[str]]) -> set[str]:
     """Members that subclasses of ``name`` add.
 
@@ -303,14 +414,18 @@ def _descendant_members(name: str, user: dict[str, dict], files_attrs: dict[str,
 
 
 def _enclosing_classes(tree: ast.Module) -> dict[int, str]:
-    """Map ``id(name node)`` to the class it sits in (only inside methods)."""
+    """Map ``id(name node)`` to the class it sits in (only inside methods, not nested registered handlers)."""
     mapping: dict[int, str] = {}
     for cls in tree.body:
         if not isinstance(cls, ast.ClassDef):
             continue
         for item in cls.body:
-            if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                for node in ast.walk(item):
-                    if isinstance(node, ast.Name):
-                        mapping[id(node)] = cls.name
+            if not isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            first = (item.args.posonlyargs + item.args.args)[:1]
+            if not first or first[0].arg not in ("self", "cls"):
+                continue
+            for node in _walk_same_self(item):
+                if isinstance(node, ast.Name):
+                    mapping[id(node)] = cls.name
     return mapping

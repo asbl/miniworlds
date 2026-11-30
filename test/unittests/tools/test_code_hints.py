@@ -166,3 +166,140 @@ mw.World().run()
 
     def test_broken_file_is_skipped_quietly(self):
         assert check({"main.py": "class A(:\n"}) == []
+
+    def test_objects_first_handlers_are_checked_like_methods(self):
+        found = hints(
+            HEADER
+            + "world = mw.World(400, 300)\nplayer = mw.Actor((10, 20))\n\n\n"
+            "@player.register\ndef act(self):\n    self.mov(2)\n\nworld.run()\n"
+        )
+        assert codes(found) == ["unknown-member"]
+        assert found[0]["replacement"] == "self.move"
+
+    def test_objects_first_handler_missing_self_param(self):
+        found = hints(HEADER + "player = mw.Actor((1, 2))\n\n\n@player.register\ndef act():\n    pass\n\nmw.World().run()\n")
+        assert codes(found) == ["missing-self-param"]
+        assert "def act(self" in found[0]["message"]
+
+    def test_objects_first_handler_forgets_self_before_a_member(self):
+        found = hints(HEADER + "player = mw.Actor((1, 2))\n\n\n@player.register\ndef act(self):\n    move(2)\n\nmw.World().run()\n")
+        assert codes(found) == ["missing-self"]
+        assert found[0]["replacement"] == "self.move"
+
+    def test_message_and_sensor_handlers_are_checked(self):
+        source = HEADER + '''world = mw.World()
+player = mw.Actor((1, 2))
+door = mw.Actor((3, 4))
+
+
+@player.register_message("open")
+def open_door(self, message):
+    self.mov(1)
+
+
+@player.register_sensor(door)
+def ask(self, other):
+    self.undo_mov()
+
+
+world.run()
+'''
+        found = hints(source)
+        assert codes(found) == ["unknown-member", "unknown-member"]
+        assert [h["replacement"] for h in found] == ["self.move", "self.undo_move"]
+
+    def test_attributes_from_one_handler_are_known_in_another(self):
+        source = HEADER + '''world = mw.World()
+player = mw.Actor((1, 2))
+
+
+@player.register
+def on_setup(self):
+    self.geschwindigkeit = 2
+
+
+@player.register
+def act(self):
+    print(self.geschwindigkei)
+
+
+world.run()
+'''
+        found = hints(source)
+        assert codes(found) == ["unknown-member"]
+        assert found[0]["replacement"] == "self.geschwindigkeit"
+
+    def test_a_correct_objects_first_program_has_no_hints(self):
+        source = HEADER + '''world = mw.World(400, 300)
+player = mw.Actor((10, 20))
+door = mw.Actor((100, 100))
+area = mw.Rectangle.from_topleft((1, 2), 30, 40)
+
+
+@player.register
+def on_setup(self):
+    self.energie = 3
+
+
+@player.register
+def act(self):
+    self.move(2)
+    self.energie -= 1
+    if self.energie < 0:
+        self.remove()
+
+
+@player.register_message("open")
+def open_door(self, message):
+    self.undo_move()
+
+
+@player.register_sensor(door)
+def ask_open(self, other):
+    if other in self.detect_all():
+        self.send_message("open")
+
+
+@area.register
+def on_click(self):
+    self.add_costume("images/red")
+
+
+world.run()
+'''
+        assert hints(source) == []
+
+    def test_local_objects_handlers_are_checked_too(self):
+        source = HEADER + '''world = mw.World()
+
+
+def spawn():
+    bullet = mw.Circle((1, 2))
+
+    @bullet.register
+    def act(self):
+        self.mov(1)
+
+
+spawn()
+world.run()
+'''
+        found = hints(source)
+        assert codes(found) == ["unknown-member"]
+        assert found[0]["replacement"] == "self.move"
+
+    def test_timer_functions_in_handlers_need_no_self(self):
+        source = HEADER + '''world = mw.World()
+player = mw.Actor((1, 2))
+
+
+@player.register
+def act(self):
+    @mw.timer(frames=10)
+    def remove():
+        pass
+
+
+world.run()
+'''
+        assert hints(source) == []
