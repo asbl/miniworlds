@@ -21,7 +21,7 @@ Release workflow summary:
 GitHub Actions handle publication after that push step:
 
 - pushing the main repository branch ``main`` triggers docs deployment
-- pushing ``v*`` tags triggers the PyPI publish workflows
+- pushing ``v*`` tags triggers this repository's PyPI publish workflow
 - ``deploy.release`` creates the corresponding GitHub release entry
 
 ``deploy.push`` uses the same Docker test gate before pushing branches or tags.
@@ -308,6 +308,32 @@ def _ensure_clean_repo(c, repo_path: str, name: str) -> None:
     status = _git_stdout(c, repo_path, "status --short")
     if status:
         raise Exit(f"{name} repository has uncommitted changes:\n{status}")
+
+
+def _ensure_synced_with_remote(c, repo_path: str, name: str) -> None:
+    """Block a deploy from a branch that is ahead of or behind its upstream.
+
+    A release publishes tags before branches, so a stale checkout would leave
+    a public tag without the matching code on the remote. Repositories without
+    an upstream (fresh local clones) have nothing to compare and are skipped.
+    """
+    result = c.run(
+        f"git -C {repo_path} rev-list --left-right --count HEAD...@{{upstream}}",
+        hide=True,
+        warn=True,
+    )
+    if not result.ok:
+        return
+    try:
+        ahead, behind = (int(value) for value in result.stdout.split())
+    except ValueError:
+        return
+    if ahead or behind:
+        raise Exit(
+            f"{name} repository is out of sync with its upstream "
+            f"({ahead} commit(s) to push, {behind} to pull). "
+            "Sync it with origin before deploying."
+        )
 
 
 def _ensure_tag_missing(c, repo_path: str, tag_name: str, name: str) -> None:
@@ -665,6 +691,8 @@ def deploy_release(
         )
         return
 
+    _ensure_synced_with_remote(c, REPO_ROOT, "Main")
+    _ensure_synced_with_remote(c, PHYSICS_REPO, "Physics")
     _ensure_clean_repo(c, REPO_ROOT, "Main")
     _ensure_clean_repo(c, PHYSICS_REPO, "Physics")
     _ensure_tag_missing(c, REPO_ROOT, tag_name, "Main")
@@ -731,6 +759,8 @@ def deploy_push(c, tags=False, skip_tests=False, dry_run=False):
     if dry_run:
         return
 
+    _ensure_synced_with_remote(c, REPO_ROOT, "Main")
+    _ensure_synced_with_remote(c, PHYSICS_REPO, "Physics")
     _run_deploy_tests(c, skip_tests)
     docs_l10n_check(c)
     _push_repositories(c, main_branch, physics_branch, tags=tags)
@@ -790,6 +820,17 @@ def tests_experiment(c):
 def tests_visual(c):
     """Run only the screenshot-based visual tests in Docker."""
     run_pytest_in_container(c, "-m visual -v", rebuild=False)
+
+
+@task(name="generate-baselines")
+def tests_generate_baselines(c):
+    """Create missing visual baselines in Docker (existing references stay authoritative)."""
+    run_pytest_in_container(
+        c,
+        "-m visual -v",
+        rebuild=False,
+        extra_env={"MINIWORLDS_GENERATE_BASELINES": "1"},
+    )
 
 
 @task(name="pyodide")
@@ -1260,6 +1301,7 @@ tests.add_task(tests_thonny)
 tests.add_task(tests_thonny_backend)
 tests.add_task(tests_experiment)
 tests.add_task(tests_visual)
+tests.add_task(tests_generate_baselines)
 tests.add_task(tests_pyodide)
 tests.add_task(tests_pyodide_gate)
 tests.add_task(tests_profile)

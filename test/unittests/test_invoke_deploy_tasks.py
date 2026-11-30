@@ -17,6 +17,51 @@ def _patch_branches(monkeypatch):
         return "main" if name == "Main" else "physics-main"
 
     monkeypatch.setattr(tasks, "_current_branch", current_branch)
+    monkeypatch.setattr(
+        tasks, "_ensure_synced_with_remote", lambda c, repo_path, name: None
+    )
+
+
+def test_ensure_synced_with_remote_blocks_when_diverged():
+    context = SimpleNamespace(
+        run=lambda *args, **kwargs: SimpleNamespace(ok=True, stdout="1\t5\n")
+    )
+
+    with pytest.raises(Exception, match="out of sync"):
+        tasks._ensure_synced_with_remote(context, "repo", "Main")
+
+
+def test_ensure_synced_with_remote_allows_synced_and_untracked_branches():
+    answers = [
+        SimpleNamespace(ok=True, stdout="0\t0\n"),
+        SimpleNamespace(ok=False, stdout=""),
+    ]
+    context = SimpleNamespace(run=lambda *args, **kwargs: answers.pop(0))
+
+    tasks._ensure_synced_with_remote(context, "repo", "Main")
+    tasks._ensure_synced_with_remote(context, "repo", "Main")
+
+
+def test_deploy_push_checks_remote_sync_before_pushing(monkeypatch):
+    events = []
+    _patch_branches(monkeypatch)
+    monkeypatch.setattr(
+        tasks,
+        "_ensure_synced_with_remote",
+        lambda c, repo_path, name: events.append((name, repo_path)),
+    )
+    monkeypatch.setattr(tasks, "tests_run", lambda c: None)
+    monkeypatch.setattr(tasks, "docs_l10n_check", lambda c: None)
+    monkeypatch.setattr(
+        tasks,
+        "_push_repositories",
+        lambda c, main_branch, physics_branch, tags: events.append("push"),
+    )
+
+    tasks.deploy_push.body(DummyContext())
+
+    assert events[:2] == [("Main", tasks.REPO_ROOT), ("Physics", tasks.PHYSICS_REPO)]
+    assert events[-1] == "push"
 
 
 def test_deploy_push_runs_tests_before_pushing(monkeypatch):

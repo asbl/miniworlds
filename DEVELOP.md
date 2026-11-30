@@ -47,7 +47,8 @@ Unit tests are grouped by domain under `test/unittests/<area>/`.
 
 Task categories in [tasks.py](tasks.py):
 
-- `tests.*`: Docker-based validation tasks
+- `tests.*`: Docker-based validation tasks; `tests.generate-baselines` creates
+  missing visual references in Docker (`MINIWORLDS_GENERATE_BASELINES=1`)
 - `benchmarks.*`: benchmark and profiling scripts
 - `build.docs`: local Sphinx build
 - `docs.l10n-check`: locale catalog freshness and translation gate
@@ -116,8 +117,9 @@ all tags with `--tags`.
 After the push step, GitHub Actions handle deployment automatically:
 
 - pushing the main repository branch `main` triggers [deploy-docs.yml](.github/workflows/deploy-docs.yml)
-- pushing `v*` tags triggers the PyPI publish workflows in the main and
-  physics repositories
+- pushing `v*` tags triggers the PyPI publish workflow in this repository
+  (`.github/workflows/publish_to-pypi.yml`); `miniworlds-physics` is released
+  from its own repository
 
 There is no manual docs upload task in `tasks.py`; docs deployment is owned
 by the GitHub workflow.
