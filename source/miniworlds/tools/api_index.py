@@ -40,11 +40,14 @@ def _first_line(doc: Optional[str]) -> str:
     return line if len(line) <= MAX_DOC else line[: MAX_DOC - 1] + "…"
 
 
-def _signature(function: Any) -> str:
+def _signature(function: Any, skip_first: bool = True) -> str:
+    """Render a signature; only bound/class methods drop their first parameter."""
     try:
-        parameters = list(inspect.signature(function).parameters.values())[1:]
+        parameters = list(inspect.signature(function).parameters.values())
     except (TypeError, ValueError):
         return "()"
+    if skip_first:
+        parameters = parameters[1:]
     shown = []
     for parameter in parameters:
         if parameter.kind is parameter.VAR_POSITIONAL:
@@ -110,14 +113,18 @@ def build_index() -> dict[str, Any]:
                     members.append(
                         {"name": member_name, "kind": "property", "doc": _first_line(getter.__doc__ if getter else None)}
                     )
-                elif inspect.isfunction(member):
+                elif isinstance(member, (classmethod, staticmethod)) or inspect.isfunction(member):
+                    # classmethod/staticmethod objects are not functions; unwrap
+                    # them so IDE completion sees the same names as Python does.
+                    skip_first = not isinstance(member, staticmethod)
+                    function = member.__func__ if isinstance(member, (classmethod, staticmethod)) else member
                     seen.add(member_name)
                     members.append(
                         {
                             "name": member_name,
                             "kind": "method",
-                            "signature": _signature(member),
-                            "doc": _first_line(member.__doc__),
+                            "signature": _signature(function, skip_first=skip_first),
+                            "doc": _first_line(function.__doc__),
                         }
                     )
         classes[name] = {

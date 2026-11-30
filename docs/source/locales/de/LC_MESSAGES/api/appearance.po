@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 11:28+0100\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: gpt-po v1.1.1\n"
 "Language: de\n"
@@ -32,8 +32,8 @@ msgid ""
 "Backgrounds and costumes are appearances as well, so they inherit all "
 "attributes and methods defined in this class."
 msgstr ""
-"Backgrounds und Costumes sind ebenfalls Appearances und erben daher alle in "
-"dieser Klasse definierten Attribute und Methoden."
+"Backgrounds und Costumes sind ebenfalls Appearances und erben daher alle "
+"in dieser Klasse definierten Attribute und Methoden."
 
 #: ../../source/api/appearance.md:8
 msgid "API Reference"
@@ -49,21 +49,21 @@ msgid ""
 "normally access it through `actor.costume` or `world.background`."
 msgstr ""
 "`Appearance` ist die Basisklasse von `Costume` und `Background`. "
-"Normalerweise greifst du über `actor.costume` oder `world.background` darauf"
-" zu."
+"Normalerweise greifst du über `actor.costume` oder `world.background` "
+"darauf zu."
 
 #: miniworlds.appearances.appearance.Appearance:7
 #: miniworlds.appearances.appearance.Appearance.add_images:6
 #: miniworlds.appearances.appearance.Appearance.after_animation:4
-#: miniworlds.appearances.appearance.Appearance.animate:6
+#: miniworlds.appearances.appearance.Appearance.animate:7
 #: miniworlds.appearances.appearance.Appearance.coloring:4
-#: miniworlds.appearances.appearance.Appearance.from_array:6
+#: miniworlds.appearances.appearance.Appearance.from_array:7
 #: miniworlds.appearances.appearance.Appearance.is_animated:4
 #: miniworlds.appearances.appearance.Appearance.is_flipped:4
 #: miniworlds.appearances.appearance.Appearance.is_textured:4
 #: miniworlds.appearances.appearance.Appearance.orientation:4
 #: miniworlds.appearances.appearance.Appearance.set_image:10
-#: miniworlds.appearances.appearance.Appearance.to_colors_array:8 of
+#: miniworlds.appearances.appearance.Appearance.to_colors_array:7 of
 msgid "Examples"
 msgstr "Beispiele"
 
@@ -77,7 +77,8 @@ msgstr "Fügt eine Bildquelle hinzu und gibt ihren Index zurück."
 msgid "Return type"
 msgstr "Rückgabetyp"
 
-#: miniworlds.appearances.appearance.Appearance.add_image:4 of
+#: miniworlds.appearances.appearance.Appearance.add_image:3
+#: miniworlds.appearances.appearance.Appearance.border_color:5 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
 msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
 
@@ -91,7 +92,9 @@ msgstr "Jede Quelle in `sources` muss eine gültige Eingabe für `add_image` sei
 
 #: miniworlds.appearances.appearance.Appearance.after_animation:1 of
 msgid "Hook called after a non-looping animation finishes."
-msgstr "Hook, der nach dem Ende einer nicht wiederholten Animation aufgerufen wird."
+msgstr ""
+"Hook, der nach dem Ende einer nicht wiederholten Animation aufgerufen "
+"wird."
 
 #: miniworlds.appearances.appearance.Appearance.after_init:1 of
 msgid "Finalize initialization after the metaclass constructor hook."
@@ -103,11 +106,11 @@ msgstr "Transparenzwert der Darstellung."
 
 #: miniworlds.appearances.appearance.Appearance.alpha:3 of
 msgid ""
-"Use values from `0` to `255`: - `0` means fully transparent - `255` means "
-"fully visible"
+"Use values from `0` to `255`: - `0` means fully transparent - `255` means"
+" fully visible"
 msgstr ""
-"Verwende Werte von `0` bis `255`: - `0` bedeutet vollständig transparent - "
-"`255` bedeutet vollständig sichtbar"
+"Verwende Werte von `0` bis `255`: - `0` bedeutet vollständig transparent "
+"- `255` bedeutet vollständig sichtbar"
 
 #: miniworlds.appearances.appearance.Appearance.alpha:7 of
 msgid ""
@@ -127,7 +130,7 @@ msgstr "Startet die Appearance-Animation."
 msgid "Parameters"
 msgstr "Parameter"
 
-#: miniworlds.appearances.appearance.Appearance.animate:3 of
+#: miniworlds.appearances.appearance.Appearance.animate:4 of
 msgid "Whether the animation should repeat."
 msgstr "Ob die Animation wiederholt werden soll."
 
@@ -161,6 +164,19 @@ msgstr "Typ"
 msgid "int"
 msgstr "int"
 
+#: miniworlds.appearances.appearance.Appearance.border
+#: miniworlds.appearances.appearance.Appearance.border_color
+#: miniworlds.appearances.appearance.Appearance.is_animated of
+msgid "Setter accepts"
+msgstr "Der Setter akzeptiert"
+
+#: miniworlds.appearances.appearance.Appearance.border:7 of
+#, fuzzy
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\` \\| "
+"\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
+
 #: miniworlds.appearances.appearance.Appearance.border_color:1 of
 msgid "Border color."
 msgstr "Rahmenfarbe."
@@ -174,8 +190,8 @@ msgstr "tuple"
 #: miniworlds.appearances.appearance.Appearance.clear_shared_cache:1 of
 msgid "Release cached shared scale and rotation results."
 msgstr ""
-"Gibt zwischengespeicherte gemeinsame Skalierungs- und Rotationsergebnisse "
-"frei."
+"Gibt zwischengespeicherte gemeinsame Skalierungs- und Rotationsergebnisse"
+" frei."
 
 #: miniworlds.appearances.appearance.Appearance.color:1 of
 msgid "Alias for `fill_color`."
@@ -237,7 +253,7 @@ msgstr "Aktuelle Schriftgröße für das Rendern von Text."
 msgid "Replace the appearance image from a color array."
 msgstr "Ersetzt das Bild der Darstellung durch ein Farbarray."
 
-#: miniworlds.appearances.appearance.Appearance.from_array:3 of
+#: miniworlds.appearances.appearance.Appearance.from_array:4 of
 msgid "NumPy color array, usually created with `to_colors_array()`."
 msgstr "NumPy-Farbarray, üblicherweise mit `to_colors_array()` erstellt."
 
@@ -247,8 +263,8 @@ msgstr "Gibt die Farbe an einer lokalen Pixelposition zurück."
 
 #: miniworlds.appearances.appearance.Appearance.get_image:1 of
 msgid ""
-"If dirty, the image will be reloaded. The image pipeline will be  processed,"
-" defined by \"set_dirty\""
+"If dirty, the image will be reloaded. The image pipeline will be  "
+"processed, defined by \"set_dirty\""
 msgstr ""
 "Wenn verschmutzt, wird das Bild neu geladen. Die Bildpipeline wird "
 "verarbeitet, definiert durch \"set_dirty\""
@@ -282,6 +298,11 @@ msgstr "Ob die Darstellung durch ihre Bilder animiert wird."
 msgid "bool"
 msgstr "bool"
 
+#: miniworlds.appearances.appearance.Appearance.is_animated:13
+#: miniworlds.appearances.appearance.Appearance.set_image:6 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
+
 #: miniworlds.appearances.appearance.Appearance.is_centered:1 of
 msgid "Whether drawing operations are centered on the parent position."
 msgstr "Ob Zeichenoperationen auf der Elternposition zentriert sind."
@@ -307,8 +328,8 @@ msgstr ""
 #: miniworlds.appearances.appearance.Appearance.is_scaled_to_height:1 of
 msgid "Whether the image is scaled to parent height and keeps aspect ratio."
 msgstr ""
-"Ob das Bild auf die Höhe des Parents skaliert wird und das Seitenverhältnis "
-"behält."
+"Ob das Bild auf die Höhe des Parents skaliert wird und das "
+"Seitenverhältnis behält."
 
 #: miniworlds.appearances.appearance.Appearance.is_scaled_to_width:1 of
 msgid "Whether the image is scaled to parent width and keeps aspect ratio."
@@ -362,11 +383,7 @@ msgstr "Legt fest, ob Formen gefüllt gerendert werden."
 msgid "Set the displayed image."
 msgstr "Setzt das angezeigte Bild."
 
-#: miniworlds.appearances.appearance.Appearance.set_image:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
-
-#: miniworlds.appearances.appearance.Appearance.set_image:5 of
+#: miniworlds.appearances.appearance.Appearance.set_image:4 of
 msgid "Image index, appearance, or color tuple."
 msgstr "Bildindex, Darstellung oder Farbtupel."
 
@@ -419,7 +436,7 @@ msgstr "Gibt das Appearance-Bild als Farbarray zurück."
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~numpy.ndarray\\``"
 msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~numpy.ndarray\\``"
 
-#: miniworlds.appearances.appearance.Appearance.to_colors_array:5 of
+#: miniworlds.appearances.appearance.Appearance.to_colors_array:4 of
 msgid "A NumPy array containing color data."
 msgstr "Ein NumPy-Array mit Farbdaten."
 

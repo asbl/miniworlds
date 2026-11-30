@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-22 11:48+0200\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: gpt-po v1.1.1\n"
 "Language: de\n"
@@ -57,16 +57,16 @@ msgstr "Oben-links Position der Nummer."
 msgid "The initial number to display."
 msgstr "Die Anfangszahl"
 
-#: miniworlds.actors.texts.number.Number:10 of
+#: miniworlds.actors.texts.number.Number:11 of
 msgid "Additional arguments passed to the base class."
 msgstr ""
 
-#: miniworlds.actors.texts.number.Number:13 of
+#: miniworlds.actors.texts.number.Number:14 of
 #, fuzzy
 msgid "Example"
 msgstr "Beispiele"
 
-#: miniworlds.actors.texts.number.Number:14 of
+#: miniworlds.actors.texts.number.Number:15 of
 msgid "Create and update a Number actor::"
 msgstr ""
 
@@ -80,7 +80,7 @@ msgid "The value to add."
 msgstr ""
 
 #: miniworlds.actors.texts.number.Number.add:6
-#: miniworlds.actors.texts.number.Number.get_value:8
+#: miniworlds.actors.texts.number.Number.get_value:7
 #: miniworlds.actors.texts.number.Number.inc:3
 #: miniworlds.actors.texts.number.Number.set_value:6
 #: miniworlds.actors.texts.number.Number.sub:6 of
@@ -95,25 +95,25 @@ msgstr "Die aktuelle Nummer"
 
 #: ../../source/api/actor_number.md
 #: miniworlds.actors.texts.number.Number.get_value of
-msgid "Return type"
+msgid "Returns"
 msgstr ""
 
 #: miniworlds.actors.texts.number.Number.get_value:3 of
 #, fuzzy
-msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Union\\`\\\\ "
-"\\\\\\[\\:py\\:class\\:\\`int\\`\\, \\:py\\:class\\:\\`float\\`\\]`"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
+msgid "The currently displayed number."
+msgstr "Die aktuelle Nummer"
 
 #: ../../source/api/actor_number.md
 #: miniworlds.actors.texts.number.Number.get_value of
-msgid "Returns"
+msgid "Return type"
 msgstr ""
 
 #: miniworlds.actors.texts.number.Number.get_value:5 of
 #, fuzzy
-msgid "The currently displayed number."
-msgstr "Die aktuelle Nummer"
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\` \\| "
+"\\:py\\:class\\:\\`float\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
 
 #: miniworlds.actors.texts.number.Number.inc:1 of
 #, fuzzy
@@ -151,4 +151,3 @@ msgstr ""
 #, fuzzy
 msgid "The current number."
 msgstr "Die aktuelle Nummer"
-

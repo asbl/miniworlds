@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 11:28+0100\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -90,35 +90,35 @@ msgstr ""
 msgid "Collision checks use sprite masks by default."
 msgstr ""
 
-#: miniworlds.worlds.world.World:11 miniworlds.worlds.world.World.__init__:7
-#: miniworlds.worlds.world.World.act:12
+#: miniworlds.worlds.world.World:11 miniworlds.worlds.world.World.__init__:9
+#: miniworlds.worlds.world.World.act:10
 #: miniworlds.worlds.world.World.add_background:10
 #: miniworlds.worlds.world.World.background:4
 #: miniworlds.worlds.world.World.columns:4
-#: miniworlds.worlds.world.World.contains_position:8
-#: miniworlds.worlds.world.World.contains_rect:8
-#: miniworlds.worlds.world.World.contains_rect_any:8
+#: miniworlds.worlds.world.World.contains_position:9
+#: miniworlds.worlds.world.World.contains_rect:9
+#: miniworlds.worlds.world.World.contains_rect_any:9
 #: miniworlds.worlds.world.World.debug:4
 #: miniworlds.worlds.world.World.detect_actors:10
-#: miniworlds.worlds.world.World.direction_to:11
-#: miniworlds.worlds.world.World.distance_to:11
+#: miniworlds.worlds.world.World.direction_to:12
+#: miniworlds.worlds.world.World.distance_to:12
 #: miniworlds.worlds.world.World.get_actors_from_pixel:10
-#: miniworlds.worlds.world.World.get_background:8
+#: miniworlds.worlds.world.World.get_background:7
 #: miniworlds.worlds.world.World.get_from_pixel:10
 #: miniworlds.worlds.world.World.has_background:4
 #: miniworlds.worlds.world.World.is_in_world:10
 #: miniworlds.worlds.world.World.learning_mode:4
-#: miniworlds.worlds.world.World.on_setup:8
-#: miniworlds.worlds.world.World.quit:8
-#: miniworlds.worlds.world.World.remove_background:9
+#: miniworlds.worlds.world.World.on_setup:6
+#: miniworlds.worlds.world.World.quit:7
+#: miniworlds.worlds.world.World.remove_background:8
 #: miniworlds.worlds.world.World.reset:4 miniworlds.worlds.world.World.rows:4
-#: miniworlds.worlds.world.World.run:19
+#: miniworlds.worlds.world.World.run:23
 #: miniworlds.worlds.world.World.send_message:12
 #: miniworlds.worlds.world.World.set_background:10
-#: miniworlds.worlds.world.World.set_columns:8
-#: miniworlds.worlds.world.World.set_rows:8
-#: miniworlds.worlds.world.World.size:4 miniworlds.worlds.world.World.start:6
-#: miniworlds.worlds.world.World.stop:8
+#: miniworlds.worlds.world.World.set_columns:7
+#: miniworlds.worlds.world.World.set_rows:7
+#: miniworlds.worlds.world.World.size:4 miniworlds.worlds.world.World.start:4
+#: miniworlds.worlds.world.World.stop:7
 #: miniworlds.worlds.world.World.switch_background:12
 #: miniworlds.worlds.world.World.to_pixel:10
 #: miniworlds.worlds.world.World.world_size_x:4
@@ -140,22 +140,18 @@ msgstr ""
 #: miniworlds.worlds.world.World.distance_to
 #: miniworlds.worlds.world.World.get_actors_from_pixel
 #: miniworlds.worlds.world.World.get_from_pixel
-#: miniworlds.worlds.world.World.is_in_world miniworlds.worlds.world.World.quit
-#: miniworlds.worlds.world.World.remove_background
-#: miniworlds.worlds.world.World.run miniworlds.worlds.world.World.send_message
+#: miniworlds.worlds.world.World.is_in_world
 #: miniworlds.worlds.world.World.set_background
-#: miniworlds.worlds.world.World.set_columns
-#: miniworlds.worlds.world.World.set_rows miniworlds.worlds.world.World.stop
 #: miniworlds.worlds.world.World.switch_background
 #: miniworlds.worlds.world.World.to_pixel of
 msgid "Parameters"
 msgstr ""
 
-#: miniworlds.worlds.world.World.__init__:3 of
+#: miniworlds.worlds.world.World.__init__:4 of
 msgid "Width in pixels, or a `(width, height)` tuple."
 msgstr ""
 
-#: miniworlds.worlds.world.World.__init__:4 of
+#: miniworlds.worlds.world.World.__init__:6 of
 msgid "Height in pixels. Ignored when `x` is a tuple."
 msgstr ""
 
@@ -175,8 +171,7 @@ msgid ""
 "required in an overwritten `act` method."
 msgstr ""
 
-#: ../../source/api/world.md miniworlds.worlds.world.World.act
-#: miniworlds.worlds.world.World.add_background
+#: ../../source/api/world.md miniworlds.worlds.world.World.add_background
 #: miniworlds.worlds.world.World.detect_actors
 #: miniworlds.worlds.world.World.direction_to
 #: miniworlds.worlds.world.World.distance_to
@@ -184,42 +179,37 @@ msgstr ""
 #: miniworlds.worlds.world.World.get_background
 #: miniworlds.worlds.world.World.get_from_pixel
 #: miniworlds.worlds.world.World.is_in_world
-#: miniworlds.worlds.world.World.on_setup miniworlds.worlds.world.World.quit
-#: miniworlds.worlds.world.World.remove_background
-#: miniworlds.worlds.world.World.run miniworlds.worlds.world.World.send_message
 #: miniworlds.worlds.world.World.set_background
-#: miniworlds.worlds.world.World.set_columns
-#: miniworlds.worlds.world.World.set_rows miniworlds.worlds.world.World.start
-#: miniworlds.worlds.world.World.stop
 #: miniworlds.worlds.world.World.switch_background
 #: miniworlds.worlds.world.World.to_pixel of
 msgid "Return type"
 msgstr ""
 
-#: miniworlds.worlds.world.World.act:9
-#: miniworlds.worlds.world.World.broadcast:4
-#: miniworlds.worlds.world.World.on_setup:5
-#: miniworlds.worlds.world.World.pause:4
-#: miniworlds.worlds.world.World.play_sound:6
-#: miniworlds.worlds.world.World.quit:3 miniworlds.worlds.world.World.refresh:4
-#: miniworlds.worlds.world.World.remove_background:3
-#: miniworlds.worlds.world.World.resume:4 miniworlds.worlds.world.World.run:5
-#: miniworlds.worlds.world.World.send_message:6
-#: miniworlds.worlds.world.World.set_columns:3
-#: miniworlds.worlds.world.World.set_rows:3
-#: miniworlds.worlds.world.World.start:3 miniworlds.worlds.world.World.step:7
-#: miniworlds.worlds.world.World.stop:3
-#: miniworlds.worlds.world.World.switch_world:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#: miniworlds.worlds.world.World.act:18
+#: miniworlds.worlds.world.World.broadcast:3
+#: miniworlds.worlds.world.World.on_setup:14
+#: miniworlds.worlds.world.World.pause:3
+#: miniworlds.worlds.world.World.play_sound:11
+#: miniworlds.worlds.world.World.quit:12
+#: miniworlds.worlds.world.World.refresh:3
+#: miniworlds.worlds.world.World.remove_background:14
+#: miniworlds.worlds.world.World.resume:3 miniworlds.worlds.world.World.run:33
+#: miniworlds.worlds.world.World.send_message:22
+#: miniworlds.worlds.world.World.set_columns:12
+#: miniworlds.worlds.world.World.set_rows:12
+#: miniworlds.worlds.world.World.start:9 miniworlds.worlds.world.World.step:6
+#: miniworlds.worlds.world.World.stop:13
+#: miniworlds.worlds.world.World.switch_world:8 of
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
 #: miniworlds.worlds.world.World.actors_at:1 of
 msgid "Student-friendly alias for `detect_actors(position)`."
 msgstr ""
 
-#: miniworlds.worlds.world.World.actors_at:4
-#: miniworlds.worlds.world.World.detect_actors:3
-#: miniworlds.worlds.world.World.get_actors_from_pixel:3 of
+#: miniworlds.worlds.world.World.actors_at:3
+#: miniworlds.worlds.world.World.detect_actors:6
+#: miniworlds.worlds.world.World.get_actors_from_pixel:6 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\`\\\\ "
 "\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.actors.actor.Actor\\`\\]`"
@@ -229,19 +219,19 @@ msgstr ""
 msgid "Add a background and make it active."
 msgstr ""
 
-#: miniworlds.worlds.world.World.add_background:3
-#: miniworlds.worlds.world.World.add_bg:4
-#: miniworlds.worlds.world.World.get_background:3
-#: miniworlds.worlds.world.World.next_bg:4
-#: miniworlds.worlds.world.World.set_background:3
-#: miniworlds.worlds.world.World.set_bg:4
-#: miniworlds.worlds.world.World.switch_background:5 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.appearances.background.Background\\``"
+#: miniworlds.worlds.world.World.add_background:4
+#: miniworlds.worlds.world.World.set_background:4 of
+msgid "Image path or RGB/RGBA color tuple."
 msgstr ""
 
-#: miniworlds.worlds.world.World.add_background:5
-#: miniworlds.worlds.world.World.set_background:5 of
-msgid "Image path or RGB/RGBA color tuple."
+#: miniworlds.worlds.world.World.add_background:6
+#: miniworlds.worlds.world.World.add_bg:3
+#: miniworlds.worlds.world.World.get_background:3
+#: miniworlds.worlds.world.World.next_bg:3
+#: miniworlds.worlds.world.World.set_background:6
+#: miniworlds.worlds.world.World.set_bg:3
+#: miniworlds.worlds.world.World.switch_background:8 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.appearances.background.Background\\``"
 msgstr ""
 
 #: miniworlds.worlds.world.World.add_background
@@ -287,6 +277,19 @@ msgstr ""
 msgid "Background"
 msgstr ""
 
+#: miniworlds.worlds.world.World.background of
+msgid "Setter accepts"
+msgstr ""
+
+#: miniworlds.worlds.world.World.background:13 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`str\\` \\| "
+"\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`int\\`\\, \\:py\\:class\\:\\`int\\`\\, "
+"\\:py\\:class\\:\\`int\\`\\] \\| "
+"\\:py\\:class\\:\\`\\~miniworlds.appearances.appearance.Appearance\\``"
+msgstr ""
+
 #: miniworlds.worlds.world.World.broadcast:1 of
 msgid "Student-friendly alias for `send_message(message, data)`."
 msgstr ""
@@ -311,12 +314,12 @@ msgstr ""
 msgid "This is a short alias for `contains_position()`."
 msgstr ""
 
-#: miniworlds.worlds.world.World.contains_position:3
-#: miniworlds.worlds.world.World.is_in_world:5 of
+#: miniworlds.worlds.world.World.contains_position:4
+#: miniworlds.worlds.world.World.is_in_world:4 of
 msgid "Position as `(x, y)`."
 msgstr ""
 
-#: miniworlds.worlds.world.World.contains_position:5
+#: miniworlds.worlds.world.World.contains_position:6
 #: miniworlds.worlds.world.World.is_in_world:7 of
 msgid "`True` if the position is inside the world."
 msgstr ""
@@ -325,12 +328,12 @@ msgstr ""
 msgid "Return whether a rectangle is fully inside the world."
 msgstr ""
 
-#: miniworlds.worlds.world.World.contains_rect:3
-#: miniworlds.worlds.world.World.contains_rect_any:3 of
+#: miniworlds.worlds.world.World.contains_rect:4
+#: miniworlds.worlds.world.World.contains_rect_any:4 of
 msgid "Rectangle as `(x, y, width, height)` or `pygame.Rect`."
 msgstr ""
 
-#: miniworlds.worlds.world.World.contains_rect:5 of
+#: miniworlds.worlds.world.World.contains_rect:6 of
 msgid "`True` if the whole rectangle is inside the world."
 msgstr ""
 
@@ -338,7 +341,7 @@ msgstr ""
 msgid "Return whether any part of a rectangle is inside the world."
 msgstr ""
 
-#: miniworlds.worlds.world.World.contains_rect_any:5 of
+#: miniworlds.worlds.world.World.contains_rect_any:6 of
 msgid "`True` if at least one part of the rectangle is inside the world."
 msgstr ""
 
@@ -356,8 +359,8 @@ msgstr ""
 msgid "Return all actors at a world position."
 msgstr ""
 
-#: miniworlds.worlds.world.World.detect_actors:5
-#: miniworlds.worlds.world.World.to_pixel:5 of
+#: miniworlds.worlds.world.World.detect_actors:4
+#: miniworlds.worlds.world.World.to_pixel:4 of
 msgid "World position as `(x, y)`."
 msgstr ""
 
@@ -369,12 +372,7 @@ msgstr ""
 msgid "Return the Miniworlds direction from one position to another."
 msgstr ""
 
-#: miniworlds.worlds.world.World.direction_to:3
-#: miniworlds.worlds.world.World.distance_to:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
-msgstr ""
-
-#: miniworlds.worlds.world.World.direction_to:5 of
+#: miniworlds.worlds.world.World.direction_to:4 of
 msgid "Start position as `(x, y)`."
 msgstr ""
 
@@ -382,7 +380,12 @@ msgstr ""
 msgid "Target position as `(x, y)`."
 msgstr ""
 
-#: miniworlds.worlds.world.World.direction_to:8 of
+#: miniworlds.worlds.world.World.direction_to:8
+#: miniworlds.worlds.world.World.distance_to:8 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
+msgstr ""
+
+#: miniworlds.worlds.world.World.direction_to:9 of
 msgid "Direction angle in degrees."
 msgstr ""
 
@@ -390,7 +393,7 @@ msgstr ""
 msgid "Return the Euclidean distance between two positions."
 msgstr ""
 
-#: miniworlds.worlds.world.World.distance_to:5 of
+#: miniworlds.worlds.world.World.distance_to:4 of
 msgid "First position as `(x, y)`."
 msgstr ""
 
@@ -398,7 +401,7 @@ msgstr ""
 msgid "Second position as `(x, y)`."
 msgstr ""
 
-#: miniworlds.worlds.world.World.distance_to:8 of
+#: miniworlds.worlds.world.World.distance_to:9 of
 msgid "Distance between both positions."
 msgstr ""
 
@@ -435,7 +438,7 @@ msgstr ""
 msgid "Return all actors under a screen pixel."
 msgstr ""
 
-#: miniworlds.worlds.world.World.get_actors_from_pixel:5 of
+#: miniworlds.worlds.world.World.get_actors_from_pixel:4 of
 msgid "Screen pixel as `(x, y)`."
 msgstr ""
 
@@ -447,7 +450,7 @@ msgstr ""
 msgid "Return the active background."
 msgstr ""
 
-#: miniworlds.worlds.world.World.get_background:5 of
+#: miniworlds.worlds.world.World.get_background:4 of
 msgid "The current `Background`."
 msgstr ""
 
@@ -455,16 +458,16 @@ msgstr ""
 msgid "Convert a screen pixel position to a world position."
 msgstr ""
 
-#: miniworlds.worlds.world.World.get_from_pixel:3 of
-msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
-" \\\\\\[\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
-"\\\\\\[\\:py\\:class\\:\\`float\\`\\, \\:py\\:class\\:\\`float\\`\\]\\]`"
-msgstr ""
-
-#: miniworlds.worlds.world.World.get_from_pixel:5
+#: miniworlds.worlds.world.World.get_from_pixel:4
 #: miniworlds.worlds.world.World.to_pixel:7 of
 msgid "Pixel position as `(x, y)`."
+msgstr ""
+
+#: miniworlds.worlds.world.World.get_from_pixel:6 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`float\\`\\, \\:py\\:class\\:\\`float\\`\\] \\| "
+"\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
 #: miniworlds.worlds.world.World.get_from_pixel:7 of
@@ -485,7 +488,7 @@ msgid ""
 "mutations. The host must dispatch this on the SDL/mainloop thread."
 msgstr ""
 
-#: miniworlds.worlds.world.World.is_in_world:3 of
+#: miniworlds.worlds.world.World.is_in_world:6 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
 msgstr ""
 
@@ -534,7 +537,7 @@ msgid ""
 "for discoverability. Prefer `world.sound.play(...)`."
 msgstr ""
 
-#: miniworlds.worlds.world.World.play_sound:8 of
+#: miniworlds.worlds.world.World.play_sound:7 of
 msgid "Path to the sound."
 msgstr ""
 
@@ -556,7 +559,7 @@ msgstr ""
 msgid "Quit the application and close the game window."
 msgstr ""
 
-#: miniworlds.worlds.world.World.quit:5 of
+#: miniworlds.worlds.world.World.quit:4 of
 msgid "Process exit code."
 msgstr ""
 
@@ -568,7 +571,7 @@ msgstr ""
 msgid "Remove a background."
 msgstr ""
 
-#: miniworlds.worlds.world.World.remove_background:5 of
+#: miniworlds.worlds.world.World.remove_background:4 of
 msgid ""
 "Background index or `Appearance`. If omitted, the last background is "
 "removed."
@@ -594,7 +597,7 @@ msgstr ""
 msgid "Call this once at the end of a Miniworlds program."
 msgstr ""
 
-#: miniworlds.worlds.world.World.run:7 of
+#: miniworlds.worlds.world.World.run:6 of
 msgid "Whether to launch in fullscreen mode."
 msgstr ""
 
@@ -602,19 +605,19 @@ msgstr ""
 msgid "Whether to adapt the window to the desktop."
 msgstr ""
 
-#: miniworlds.worlds.world.World.run:9 of
+#: miniworlds.worlds.world.World.run:10 of
 msgid "Whether to use Replit-specific display adjustments."
 msgstr ""
 
-#: miniworlds.worlds.world.World.run:10 of
+#: miniworlds.worlds.world.World.run:12 of
 msgid "Optional event name to queue at startup."
 msgstr ""
 
-#: miniworlds.worlds.world.World.run:11 of
+#: miniworlds.worlds.world.World.run:14 of
 msgid "Optional data to include with the startup event."
 msgstr ""
 
-#: miniworlds.worlds.world.World.run:12 of
+#: miniworlds.worlds.world.World.run:16 of
 msgid ""
 "Force an SDL video driver, for example `\"x11\"` or `\"wayland\"`. Use it"
 " if the window stays black, e.g. on some Linux systems. It has the same "
@@ -622,7 +625,7 @@ msgid ""
 "`SDL_VIDEODRIVER`, which also works. Ignored in the browser."
 msgstr ""
 
-#: miniworlds.worlds.world.World.run:25 of
+#: miniworlds.worlds.world.World.run:29 of
 msgid "Force the X11 driver::"
 msgstr ""
 
@@ -636,7 +639,7 @@ msgid ""
 "registered message handlers."
 msgstr ""
 
-#: miniworlds.worlds.world.World.send_message:8 of
+#: miniworlds.worlds.world.World.send_message:7 of
 msgid "Message name."
 msgstr ""
 
@@ -661,7 +664,7 @@ msgstr ""
 msgid "Set the visible world width in pixels."
 msgstr ""
 
-#: miniworlds.worlds.world.World.set_columns:5 of
+#: miniworlds.worlds.world.World.set_columns:4 of
 msgid "New width in pixels."
 msgstr ""
 
@@ -669,7 +672,7 @@ msgstr ""
 msgid "Set the visible world height in pixels."
 msgstr ""
 
-#: miniworlds.worlds.world.World.set_rows:5 of
+#: miniworlds.worlds.world.World.set_rows:4 of
 msgid "New height in pixels."
 msgstr ""
 
@@ -699,7 +702,7 @@ msgstr ""
 msgid "Stop world updates immediately or after a number of frames."
 msgstr ""
 
-#: miniworlds.worlds.world.World.stop:5 of
+#: miniworlds.worlds.world.World.stop:4 of
 msgid "Frames to wait before stopping. `0` stops immediately."
 msgstr ""
 
@@ -711,7 +714,7 @@ msgstr ""
 msgid "Pass an index, an existing appearance, or `-1` for the next background."
 msgstr ""
 
-#: miniworlds.worlds.world.World.switch_background:7 of
+#: miniworlds.worlds.world.World.switch_background:6 of
 msgid "Background index, `Appearance`, or `-1`."
 msgstr ""
 
@@ -719,7 +722,7 @@ msgstr ""
 msgid "Switch the active scene to another world."
 msgstr ""
 
-#: miniworlds.worlds.world.World.switch_world:5 of
+#: miniworlds.worlds.world.World.switch_world:4 of
 msgid "The world that should become active."
 msgstr ""
 
@@ -749,7 +752,7 @@ msgstr ""
 msgid "Convert a world position to a screen pixel position."
 msgstr ""
 
-#: miniworlds.worlds.world.World.to_pixel:3 of
+#: miniworlds.worlds.world.World.to_pixel:6 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
 "\\\\\\[\\:py\\:class\\:\\`float\\`\\, \\:py\\:class\\:\\`float\\`\\]`"
@@ -779,4 +782,14 @@ msgstr ""
 #~ " \\\\\\[\\:py\\:class\\:\\`float\\`\\, "
 #~ "\\:py\\:class\\:\\`float\\`\\] \\| "
 #~ "\\:py\\:obj\\:\\`None\\``"
+#~ msgstr ""
+
+#~ msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#~ msgstr ""
+
+#~ msgid ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
+#~ " \\\\\\[\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
+#~ "\\\\\\[\\:py\\:class\\:\\`float\\`\\, "
+#~ "\\:py\\:class\\:\\`float\\`\\]\\]`"
 #~ msgstr ""

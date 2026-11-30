@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-17 05:53+0200\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -45,8 +45,8 @@ msgstr ""
 #: miniworlds.worlds.manager.sound_manager.SoundManager.is_playing:12
 #: miniworlds.worlds.manager.sound_manager.SoundManager.is_registered:12
 #: miniworlds.worlds.manager.sound_manager.SoundManager.play:11
-#: miniworlds.worlds.manager.sound_manager.SoundManager.register:10
-#: miniworlds.worlds.manager.sound_manager.SoundManager.stop:10 of
+#: miniworlds.worlds.manager.sound_manager.SoundManager.register:9
+#: miniworlds.worlds.manager.sound_manager.SoundManager.stop:9 of
 msgid "Examples"
 msgstr ""
 
@@ -54,32 +54,28 @@ msgstr ""
 msgid "Return whether the given sound is currently playing."
 msgstr ""
 
+#: ../../source/api/world_manager_sound.md
 #: miniworlds.worlds.manager.sound_manager.SoundManager.is_playing
-#: miniworlds.worlds.manager.sound_manager.SoundManager.is_registered
-#: miniworlds.worlds.manager.sound_manager.SoundManager.play
-#: miniworlds.worlds.manager.sound_manager.SoundManager.register
-#: miniworlds.worlds.manager.sound_manager.SoundManager.stop of
-msgid "Return type"
-msgstr ""
-
-#: miniworlds.worlds.manager.sound_manager.SoundManager.is_playing:3
-#: miniworlds.worlds.manager.sound_manager.SoundManager.is_registered:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
-msgstr ""
-
-#: miniworlds.worlds.manager.sound_manager.SoundManager.is_playing
-#: miniworlds.worlds.manager.sound_manager.SoundManager.is_registered
-#: miniworlds.worlds.manager.sound_manager.SoundManager.play
-#: miniworlds.worlds.manager.sound_manager.SoundManager.register
-#: miniworlds.worlds.manager.sound_manager.SoundManager.stop of
+#: miniworlds.worlds.manager.sound_manager.SoundManager.is_registered of
 msgid "Parameters"
 msgstr ""
 
-#: miniworlds.worlds.manager.sound_manager.SoundManager.is_playing:5
-#: miniworlds.worlds.manager.sound_manager.SoundManager.is_registered:5
-#: miniworlds.worlds.manager.sound_manager.SoundManager.play:5
-#: miniworlds.worlds.manager.sound_manager.SoundManager.register:5 of
+#: miniworlds.worlds.manager.sound_manager.SoundManager.is_playing:4
+#: miniworlds.worlds.manager.sound_manager.SoundManager.is_registered:4
+#: miniworlds.worlds.manager.sound_manager.SoundManager.play:4
+#: miniworlds.worlds.manager.sound_manager.SoundManager.register:4 of
 msgid "Path to the sound."
+msgstr ""
+
+#: ../../source/api/world_manager_sound.md
+#: miniworlds.worlds.manager.sound_manager.SoundManager.is_playing
+#: miniworlds.worlds.manager.sound_manager.SoundManager.is_registered of
+msgid "Return type"
+msgstr ""
+
+#: miniworlds.worlds.manager.sound_manager.SoundManager.is_playing:6
+#: miniworlds.worlds.manager.sound_manager.SoundManager.is_registered:6 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
 msgstr ""
 
 #: miniworlds.worlds.manager.sound_manager.SoundManager.is_playing
@@ -91,18 +87,16 @@ msgstr ""
 msgid "`True` if the sound is playing."
 msgstr ""
 
+#: ../../source/api/world_manager_sound.md
 #: miniworlds.worlds.manager.sound_manager.SoundManager.is_playing
-#: miniworlds.worlds.manager.sound_manager.SoundManager.is_registered
-#: miniworlds.worlds.manager.sound_manager.SoundManager.play
-#: miniworlds.worlds.manager.sound_manager.SoundManager.register
-#: miniworlds.worlds.manager.sound_manager.SoundManager.stop of
+#: miniworlds.worlds.manager.sound_manager.SoundManager.is_registered of
 msgid "Raises"
 msgstr ""
 
 #: miniworlds.worlds.manager.sound_manager.SoundManager.is_playing:9
 #: miniworlds.worlds.manager.sound_manager.SoundManager.is_registered:9
-#: miniworlds.worlds.manager.sound_manager.SoundManager.register:7
-#: miniworlds.worlds.manager.sound_manager.SoundManager.stop:7 of
+#: miniworlds.worlds.manager.sound_manager.SoundManager.register:6
+#: miniworlds.worlds.manager.sound_manager.SoundManager.stop:6 of
 msgid "If path is empty."
 msgstr ""
 
@@ -118,18 +112,18 @@ msgstr ""
 msgid "Play a sound."
 msgstr ""
 
-#: miniworlds.worlds.manager.sound_manager.SoundManager.play:3
-#: miniworlds.worlds.manager.sound_manager.SoundManager.register:3
-#: miniworlds.worlds.manager.sound_manager.SoundManager.stop:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
-msgstr ""
-
 #: miniworlds.worlds.manager.sound_manager.SoundManager.play:6 of
 msgid "Volume between `0` and `100`."
 msgstr ""
 
 #: miniworlds.worlds.manager.sound_manager.SoundManager.play:8 of
 msgid "If path is empty or volume is out of range."
+msgstr ""
+
+#: miniworlds.worlds.manager.sound_manager.SoundManager.play:16
+#: miniworlds.worlds.manager.sound_manager.SoundManager.register:14
+#: miniworlds.worlds.manager.sound_manager.SoundManager.stop:14 of
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
 #: miniworlds.worlds.manager.sound_manager.SoundManager.register:1 of
@@ -140,7 +134,9 @@ msgstr ""
 msgid "Stop a playing sound."
 msgstr ""
 
-#: miniworlds.worlds.manager.sound_manager.SoundManager.stop:5 of
+#: miniworlds.worlds.manager.sound_manager.SoundManager.stop:4 of
 msgid "Path to the sound to stop."
 msgstr ""
 
+#~ msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#~ msgstr ""

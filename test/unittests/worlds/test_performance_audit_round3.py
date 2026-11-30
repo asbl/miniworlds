@@ -81,8 +81,8 @@ class TestStaticTileLayerViewCandidates(unittest.TestCase):
             expected.blit(image, rect.move(-topleft_px[0], -topleft_px[1]))
 
         self.assertEqual(
-            pygame.image.tostring(layer, "RGBA"),
-            pygame.image.tostring(expected, "RGBA"),
+            pygame.image.tobytes(layer, "RGBA"),
+            pygame.image.tobytes(expected, "RGBA"),
         )
 
 

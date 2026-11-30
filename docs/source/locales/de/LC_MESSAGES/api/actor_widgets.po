@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 06:40+0100\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: gpt-po v1.1.1\n"
 "Language: de\n"
@@ -55,7 +55,7 @@ msgstr ""
 msgid "Parameters"
 msgstr "Parameter"
 
-#: miniworlds.actors.widgets.button.Button:6 of
+#: miniworlds.actors.widgets.button.Button:7 of
 msgid ""
 "The label text shown on the button. This same text is sent as a message "
 "when the button is clicked."
@@ -63,18 +63,18 @@ msgstr ""
 "Der Text, der auf dem Button angezeigt wird. Derselbe Text wird beim "
 "Anklicken als Nachricht gesendet."
 
-#: miniworlds.actors.widgets.button.Button:8 of
+#: miniworlds.actors.widgets.button.Button:10 of
 msgid "Optional path to an image shown on the button."
 msgstr "Optionaler Pfad zu einem Bild, das auf dem Button angezeigt wird."
 
-#: miniworlds.actors.widgets.button.Button:11
-#: miniworlds.actors.widgets.button.Button.on_clicked_left:8
-#: miniworlds.actors.widgets.fps.FPSLabel:12
+#: miniworlds.actors.widgets.button.Button:13
+#: miniworlds.actors.widgets.button.Button.on_clicked_left:6
+#: miniworlds.actors.widgets.fps.FPSLabel:15
 #: miniworlds.actors.widgets.input.Input:12
 #: miniworlds.actors.widgets.input.Input.on_key_down:13
-#: miniworlds.actors.widgets.label.Label:11
-#: miniworlds.actors.widgets.time.TimeLabel:9
-#: miniworlds.actors.widgets.yesno.YesNoButton:10 of
+#: miniworlds.actors.widgets.label.Label:13
+#: miniworlds.actors.widgets.time.TimeLabel:12
+#: miniworlds.actors.widgets.yesno.YesNoButton:12 of
 msgid "Examples"
 msgstr "Beispiele"
 
@@ -82,13 +82,13 @@ msgstr "Beispiele"
 msgid "Create a toolbar button."
 msgstr "Erzeuge einen Toolbar-Button."
 
-#: miniworlds.actors.widgets.button.Button.__init__:3 of
+#: miniworlds.actors.widgets.button.Button.__init__:4 of
 msgid "The button label and the message that will be sent on click."
 msgstr ""
 "Die Button-Beschriftung und zugleich die Nachricht, die beim Anklicken "
 "gesendet wird."
 
-#: miniworlds.actors.widgets.button.Button.__init__:4 of
+#: miniworlds.actors.widgets.button.Button.__init__:6 of
 msgid "Optional image path for the button."
 msgstr "Optionaler Bildpfad für den Button."
 
@@ -105,13 +105,13 @@ msgstr ""
 "wenigen Frames sendet, während die Maustaste noch gedrückt ist."
 
 #: ../../source/api/actor_widgets.md
-#: miniworlds.actors.widgets.button.Button.on_clicked_left of
 msgid "Return type"
 msgstr "Rückgabetyp"
 
-#: miniworlds.actors.widgets.button.Button.act:7
-#: miniworlds.actors.widgets.button.Button.on_clicked_left:5 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#: miniworlds.actors.widgets.button.Button.act:6
+#: miniworlds.actors.widgets.button.Button.on_clicked_left:16 of
+#, fuzzy
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
 
 #: miniworlds.actors.widgets.button.Button.on_clicked_left:1 of
@@ -142,11 +142,11 @@ msgstr ""
 "andere Informationen in einer Toolbar verwendet. Anders als `Button` ist "
 "ein Label nicht anklickbar und sendet keine Nachrichten."
 
-#: miniworlds.actors.widgets.label.Label:7 of
+#: miniworlds.actors.widgets.label.Label:8 of
 msgid "The text to display in the label."
 msgstr "Der Text, der im Label angezeigt wird."
 
-#: miniworlds.actors.widgets.label.Label:8 of
+#: miniworlds.actors.widgets.label.Label:10 of
 msgid "Optional path to an image to show instead of (or alongside) text."
 msgstr ""
 "Optionaler Pfad zu einem Bild, das statt des Textes oder zusätzlich dazu "
@@ -156,11 +156,11 @@ msgstr ""
 msgid "Create a label widget."
 msgstr "Erzeuge ein Label-Widget."
 
-#: miniworlds.actors.widgets.label.Label.__init__:3 of
+#: miniworlds.actors.widgets.label.Label.__init__:4 of
 msgid "The text displayed by the label."
 msgstr "Der vom Label angezeigte Text."
 
-#: miniworlds.actors.widgets.label.Label.__init__:4 of
+#: miniworlds.actors.widgets.label.Label.__init__:6 of
 msgid "Optional image path."
 msgstr "Optionaler Bildpfad."
 
@@ -258,11 +258,11 @@ msgstr ""
 "Buttons zuzugreifen, z. B. um sie zu gestalten oder eigene Klick-Handler "
 "zu registrieren."
 
-#: miniworlds.actors.widgets.yesno.YesNoButton:6 of
+#: miniworlds.actors.widgets.yesno.YesNoButton:7 of
 msgid "Label of the yes button."
 msgstr "Beschriftung des Ja-Buttons."
 
-#: miniworlds.actors.widgets.yesno.YesNoButton:7 of
+#: miniworlds.actors.widgets.yesno.YesNoButton:9 of
 msgid "Label of the no button."
 msgstr "Beschriftung des Nein-Buttons."
 
@@ -307,16 +307,16 @@ msgstr ""
 "ist nicht nötig. Füge es zu einer `Toolbar` hinzu, damit es einmal pro "
 "Frame aktualisiert wird."
 
-#: miniworlds.actors.widgets.fps.FPSLabel:7 of
+#: miniworlds.actors.widgets.fps.FPSLabel:8 of
 msgid "Optional world (ignored; kept for backward compatibility)."
 msgstr "Optionale Welt (wird ignoriert; dient der Abwärtskompatibilität)."
 
-#: miniworlds.actors.widgets.fps.FPSLabel:8 of
+#: miniworlds.actors.widgets.fps.FPSLabel:10 of
 msgid "Prefix displayed before the measured value."
 msgstr "Präfix, das vor dem gemessenen Wert angezeigt wird."
 
-#: miniworlds.actors.widgets.fps.FPSLabel:9
-#: miniworlds.actors.widgets.time.TimeLabel:6 of
+#: miniworlds.actors.widgets.fps.FPSLabel:12
+#: miniworlds.actors.widgets.time.TimeLabel:9 of
 msgid "Optional path to an image shown alongside the text."
 msgstr "Optionaler Pfad zu einem Bild, das neben dem Text angezeigt wird."
 
@@ -328,7 +328,7 @@ msgstr "TimeLabel"
 msgid "Label that displays the current frame number of a world."
 msgstr "Label, das die aktuelle Frame-Nummer einer Welt anzeigt."
 
-#: miniworlds.actors.widgets.time.TimeLabel:3 of
+#: miniworlds.actors.widgets.time.TimeLabel:4 of
 msgid ""
 "The world whose frame counter is displayed. If no world is given, the "
 "world the widget is added to is used."
@@ -336,7 +336,6 @@ msgstr ""
 "Die Welt, deren Frame-Zähler angezeigt wird. Wird keine Welt übergeben, "
 "wird die Welt verwendet, zu der das Widget hinzugefügt wird."
 
-#: miniworlds.actors.widgets.time.TimeLabel:5 of
+#: miniworlds.actors.widgets.time.TimeLabel:7 of
 msgid "Prefix displayed before the frame number."
 msgstr "Präfix, das vor der Frame-Nummer angezeigt wird."
-

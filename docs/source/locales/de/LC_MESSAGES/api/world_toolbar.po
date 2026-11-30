@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 06:40+0100\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: gpt-po v1.1.1\n"
 "Language: de\n"
@@ -100,11 +100,10 @@ msgstr ""
 "kann."
 
 #: ../../source/api/world_toolbar.md
-#: miniworlds.worlds.gui.toolbar.Toolbar.send_message of
 msgid "Parameters"
 msgstr "Parameter"
 
-#: miniworlds.worlds.gui.toolbar.Toolbar.can_scroll_down:3 of
+#: miniworlds.worlds.gui.toolbar.Toolbar.can_scroll_down:4 of
 msgid "Number of pixels to scroll by."
 msgstr "Anzahl der Pixel, um die gescrollt wird."
 
@@ -112,12 +111,11 @@ msgstr "Anzahl der Pixel, um die gescrollt wird."
 msgid "Returns"
 msgstr "Rückgabe"
 
-#: miniworlds.worlds.gui.toolbar.Toolbar.can_scroll_down:5 of
+#: miniworlds.worlds.gui.toolbar.Toolbar.can_scroll_down:6 of
 msgid "True if scrolling is possible, False otherwise."
 msgstr "True, wenn Scrollen möglich ist, sonst False."
 
 #: ../../source/api/world_toolbar.md
-#: miniworlds.worlds.gui.toolbar.Toolbar.send_message of
 msgid "Return type"
 msgstr "Rückgabetyp"
 
@@ -135,13 +133,13 @@ msgstr ""
 "Beim Scrollen nach oben wird immer am oberen Rand angehalten. Daher ist "
 "nur die aktuelle Kameraposition entscheidend, nicht *value*."
 
-#: miniworlds.worlds.gui.toolbar.Toolbar.can_scroll_up:6 of
+#: miniworlds.worlds.gui.toolbar.Toolbar.can_scroll_up:7 of
 msgid "Number of pixels to scroll by (kept for symmetry with `can_scroll_down`)."
 msgstr ""
 "Anzahl der zu scrollenden Pixel. Dieser Parameter bleibt aus Gründen der "
 "Symmetrie mit `can_scroll_down` erhalten."
 
-#: miniworlds.worlds.gui.toolbar.Toolbar.can_scroll_up:9 of
+#: miniworlds.worlds.gui.toolbar.Toolbar.can_scroll_up:10 of
 msgid "True if upward scrolling is possible, otherwise False."
 msgstr "True, wenn Scrollen nach oben möglich ist, sonst False."
 
@@ -149,15 +147,15 @@ msgstr "True, wenn Scrollen nach oben möglich ist, sonst False."
 msgid "Gets widget by key"
 msgstr "Gibt ein Widget anhand seines Schlüssels zurück."
 
-#: miniworlds.worlds.gui.toolbar.Toolbar.get_widget:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.actors.widgets.widget\\_base.BaseWidget\\``"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.actors.widgets.widget\\_base.BaseWidget\\``"
-
-#: miniworlds.worlds.gui.toolbar.Toolbar.get_widget:5 of
+#: miniworlds.worlds.gui.toolbar.Toolbar.get_widget:4 of
 msgid "The key of the widget (integer auto key or custom string key)."
 msgstr ""
 "Der Schlüssel des Widgets (automatischer Integer-Schlüssel oder eigener "
 "String-Schlüssel)."
+
+#: miniworlds.worlds.gui.toolbar.Toolbar.get_widget:6 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.actors.widgets.widget\\_base.BaseWidget\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.actors.widgets.widget\\_base.BaseWidget\\``"
 
 #: miniworlds.worlds.gui.toolbar.Toolbar.get_widget:7 of
 msgid "The widget stored under *key*."
@@ -175,13 +173,13 @@ msgstr "Wenn kein Widget mit dem angegebenen Schlüssel existiert."
 msgid "Checks whether the toolbar contains a widget under *key*."
 msgstr "Prüft, ob die Toolbar unter *key* ein Widget enthält."
 
-#: miniworlds.worlds.gui.toolbar.Toolbar.has_widget:3 of
+#: miniworlds.worlds.gui.toolbar.Toolbar.has_widget:4 of
 msgid "The widget key (integer auto key or custom string key)."
 msgstr ""
 "Der Widget-Schlüssel (automatischer Integer-Schlüssel oder eigener "
 "String-Schlüssel)."
 
-#: miniworlds.worlds.gui.toolbar.Toolbar.has_widget:5 of
+#: miniworlds.worlds.gui.toolbar.Toolbar.has_widget:6 of
 msgid "True if the widget exists, otherwise False."
 msgstr "True, wenn das Widget existiert, sonst False."
 
@@ -224,7 +222,7 @@ msgstr ""
 "hinzufügen, und ein doppelter Eintrag würde das Widget zweimal zeichnen "
 "und die berechnete Toolbar-Höhe vergrößern."
 
-#: miniworlds.worlds.gui.toolbar.Toolbar.on_new_actor:11 of
+#: miniworlds.worlds.gui.toolbar.Toolbar.on_new_actor:12 of
 msgid "The actor that has been added."
 msgstr "Der Actor, der hinzugefügt wurde."
 
@@ -242,7 +240,7 @@ msgstr ""
 "(nicht nur über ``Toolbar.remove()``); so bleibt die interne Widget-Liste"
 " in diesem Fall konsistent."
 
-#: miniworlds.worlds.gui.toolbar.Toolbar.on_remove_actor:7 of
+#: miniworlds.worlds.gui.toolbar.Toolbar.on_remove_actor:8 of
 msgid "The actor that has been removed."
 msgstr "Der Actor, der entfernt wurde."
 
@@ -278,7 +276,7 @@ msgstr ""
 "verbleibenden Inhalt begrenzt, sodass die Ansicht nicht über das "
 "entfernte Widget hinaus gescrollt bleibt."
 
-#: miniworlds.worlds.gui.toolbar.Toolbar.remove:8 of
+#: miniworlds.worlds.gui.toolbar.Toolbar.remove:9 of
 msgid ""
 "The widget to remove – either the widget object itself, its integer "
 "index, or its string key."
@@ -286,7 +284,7 @@ msgstr ""
 "Das zu entfernende Widget: entweder das Widget-Objekt selbst, sein "
 "Integer-Index oder sein String-Schlüssel."
 
-#: miniworlds.worlds.gui.toolbar.Toolbar.remove:11 of
+#: miniworlds.worlds.gui.toolbar.Toolbar.remove:12 of
 msgid ""
 "True if the widget was removed, False if no matching widget or key was "
 "found."
@@ -294,7 +292,7 @@ msgstr ""
 "True, wenn das Widget entfernt wurde, False, wenn kein passendes Widget "
 "oder kein passender Schlüssel gefunden wurde."
 
-#: miniworlds.worlds.gui.toolbar.Toolbar.remove:16 of
+#: miniworlds.worlds.gui.toolbar.Toolbar.remove:17 of
 msgid "Be careful when calling this inside a loop over ``self.widgets``."
 msgstr ""
 "Sei vorsichtig, wenn du dies innerhalb einer Schleife über "
@@ -330,8 +328,8 @@ msgstr ""
 msgid "Scrolls the toolbar view downward by *value* pixels."
 msgstr "Scrollt die Toolbar-Ansicht um *value* Pixel nach unten."
 
-#: miniworlds.worlds.gui.toolbar.Toolbar.scroll_down:3
-#: miniworlds.worlds.gui.toolbar.Toolbar.scroll_up:3 of
+#: miniworlds.worlds.gui.toolbar.Toolbar.scroll_down:4
+#: miniworlds.worlds.gui.toolbar.Toolbar.scroll_up:4 of
 msgid "Number of pixels to scroll."
 msgstr "Anzahl der zu scrollenden Pixel."
 
@@ -351,15 +349,16 @@ msgstr ""
 "Die Nachricht wird über das Ereignissystem verteilt und kann von jeder "
 "registrierten Methode in der Welt oder ihren Actors verarbeitet werden."
 
-#: miniworlds.worlds.gui.toolbar.Toolbar.send_message:6 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
-
-#: miniworlds.worlds.gui.toolbar.Toolbar.send_message:8 of
+#: miniworlds.worlds.gui.toolbar.Toolbar.send_message:7 of
 msgid "The name of the message/event to send."
 msgstr "Name der zu sendenden Nachricht bzw. des Ereignisses."
 
-#: miniworlds.worlds.gui.toolbar.Toolbar.send_message:11 of
+#: miniworlds.worlds.gui.toolbar.Toolbar.send_message:13 of
+#, fuzzy
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+
+#: miniworlds.worlds.gui.toolbar.Toolbar.send_message:10 of
 msgid "Example"
 msgstr "Beispiel"
 
@@ -385,4 +384,3 @@ msgstr "Beispiel"
 #~ "Dieser Hook wird intern beim Andocken"
 #~ " oder Ändern der Toolbar-Größe "
 #~ "verwendet."
-

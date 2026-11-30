@@ -219,7 +219,7 @@ miniworlds==<version>`). Nothing in that build refers to this repository, so a
 new engine release reaches the editor as soon as it is published to PyPI.
 Editor features rely on stable engine interfaces: autocompletion and hints use
 `miniworlds.tools.api_index`, `code_hints` and `class_model`; the Greenfoot-like
-world view uses `ScenarioHost` (available from 4.4.0.15). Changes to those
+world view uses `ScenarioHost` (documented from 4.4.0.14). Changes to those
 interfaces should therefore be made compatible and mentioned in
 [source/CHANGELOG.md](source/CHANGELOG.md).
 

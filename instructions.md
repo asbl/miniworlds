@@ -88,8 +88,8 @@ venv/bin/invoke run-physics-tests
 
 The standalone submodule libraries each have their own GitHub repository and
 publish a separate PyPI package. They are **not** covered by the main repo's
-[publish_to-pypi.yml](.github/workflows/publish_to-pypi.yml) (which handles
-only the `miniworlds` core and `miniworlds-data`), so each release must be
+[publish_to-pypi.yml](.github/workflows/publish_to-pypi.yml), which builds only
+`./source` (the `miniworlds` core). Submodule releases must therefore be
 uploaded manually.
 
 | Submodule                          | GitHub repo                      | PyPI package        |
@@ -99,8 +99,9 @@ uploaded manually.
 
 ### Prerequisites
 
-- `build` and `twine` are not in `requirements.txt`; install them into the
-  project venv first:
+- `build` and `twine` come from `requirements-dev.txt` via `requirements.txt`;
+  after `source prepare.sh` they are available in the project venv. In a bare
+  venv, install them explicitly:
   ```sh
   venv/bin/pip install --upgrade build twine
   ```
@@ -134,7 +135,7 @@ below with the concrete values from that submodule's `pyproject.toml`.
 4. Update the parent repo's submodule pointer so the main repo tracks the new
    release:
    ```sh
-   cd /home/sbl/code-git/miniworlds
+   cd <repo-root>   # e.g. /home/sbl/Dokumente/code/miniworlds
    git add libraries/miniworlds_robot
    git commit -m "Update miniworlds_robot submodule to v<version>"
    ```
@@ -148,7 +149,7 @@ below with the concrete values from that submodule's `pyproject.toml`.
    ```
 6. Upload to PyPI using the token from `.env`:
    ```sh
-   TOKEN=$(awk -F'=' '/^[[:space:]]*pypi_token[[:space:]]*=/{gsub(/^[[:space:]]+|[[:space:]]+$/,"",$2); gsub(/^["'"'"']|["'"'"']$/,"",$2); print $2}' /home/sbl/code-git/miniworlds/.env)
+   TOKEN=$(awk -F'=' '/^[[:space:]]*pypi_token[[:space:]]*=/{gsub(/^[[:space:]]+|[[:space:]]+$/,"",$2); gsub(/^["'"'"']|["'"'"']$/,"",$2); print $2}' <repo-root>/.env)
    TWINE_USERNAME='__token__' TWINE_PASSWORD="$TOKEN" \
      venv/bin/twine upload --non-interactive dist/*
    ```
@@ -172,13 +173,11 @@ below with the concrete values from that submodule's `pyproject.toml`.
 
 ### Status of CI auto-publish
 
-Each submodule has a prepared `publish_to-pypi.yml` workflow that would build
-and upload automatically when a `v*` tag is pushed. These workflows are
-committed locally in `libraries/miniworlds_robot/.github/workflows/` and
-`libraries/miniworlds_turtle/.github/workflows/`, and the matching
-`PYPI_API_TOKEN` secret has been added to both GitHub repos, **but the
-workflow files are not yet pushed to the remotes** because the push needs a
-Personal Access Token with the `workflow` scope. Until that token is available,
-use the manual upload above. To activate CI later: set a PAT with `workflow`
-scope, push the submodule commits, and from then on pushing a `v*` tag will
-publish automatically.
+Several submodules contain a prepared `publish_to-pypi.yml` workflow that
+builds and uploads on a `v*` tag. Whether it is actually active is a property
+of the submodule's remote, not of this checkout: check before releasing, for
+example with `git -C libraries/miniworlds_robot fetch origin` and
+`git -C libraries/miniworlds_robot ls-tree origin/main .github/workflows/`.
+If no publish workflow is active on the remote, use the manual upload above.
+A tag alone never publishes; PyPI also rejects re-uploading an existing
+version.

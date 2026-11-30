@@ -98,8 +98,11 @@ source/dist
 source/dist/*
 audit/
 test/generated/docs_examples/
+# Generated visual-test leftovers (baselines live in test/visualtests/testfiles/)
+test/visualtests/outputfiles/
 .claude/
 temp/
+venv/
 
 #env
 .env

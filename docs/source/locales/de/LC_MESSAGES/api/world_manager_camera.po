@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-22 11:48+0200\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -61,7 +61,6 @@ msgid "Dock a helper world below the current world."
 msgstr ""
 
 #: ../../source/api/world_manager_camera.md
-#: miniworlds.worlds.manager.camera_manager.CameraManager.from_actor
 #: miniworlds.worlds.manager.camera_manager.CameraManager.get_global_coordinates_for_world
 #: miniworlds.worlds.manager.camera_manager.CameraManager.get_local_position
 #: miniworlds.worlds.manager.camera_manager.CameraManager.get_rect
@@ -71,9 +70,9 @@ msgstr ""
 msgid "Return type"
 msgstr ""
 
-#: miniworlds.worlds.manager.camera_manager.CameraManager.add_bottom:4
-#: miniworlds.worlds.manager.camera_manager.CameraManager.add_left:4
-#: miniworlds.worlds.manager.camera_manager.CameraManager.add_right:4 of
+#: miniworlds.worlds.manager.camera_manager.CameraManager.add_bottom:3
+#: miniworlds.worlds.manager.camera_manager.CameraManager.add_left:3
+#: miniworlds.worlds.manager.camera_manager.CameraManager.add_right:3 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.world.World\\``"
 msgstr ""
 
@@ -93,23 +92,23 @@ msgstr ""
 msgid "Move camera to center on a given actor."
 msgstr ""
 
-#: miniworlds.worlds.manager.camera_manager.CameraManager.from_actor:3
-#: miniworlds.worlds.manager.camera_manager.CameraManager.remove_world:4
-#: miniworlds.worlds.manager.camera_manager.CameraManager.switch_world:4 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
-msgstr ""
-
-#: miniworlds.worlds.manager.camera_manager.CameraManager.from_actor:6
+#: miniworlds.worlds.manager.camera_manager.CameraManager.from_actor:4
 #: miniworlds.worlds.manager.camera_manager.CameraManager.get_global_coordinates_for_world:10
 #: miniworlds.worlds.manager.camera_manager.CameraManager.get_local_position:10
-#: miniworlds.worlds.manager.camera_manager.CameraManager.get_rect:8
+#: miniworlds.worlds.manager.camera_manager.CameraManager.get_rect:7
 #: miniworlds.worlds.manager.camera_manager.CameraManager.get_screen_position:10
-#: miniworlds.worlds.manager.camera_manager.CameraManager.get_screen_rect:8
-#: miniworlds.worlds.manager.camera_manager.CameraManager.get_world_rect:8 of
+#: miniworlds.worlds.manager.camera_manager.CameraManager.get_screen_rect:7
+#: miniworlds.worlds.manager.camera_manager.CameraManager.get_world_rect:7 of
 msgid "Examples"
 msgstr ""
 
-#: miniworlds.worlds.manager.camera_manager.CameraManager.get_actors_in_view:2
+#: miniworlds.worlds.manager.camera_manager.CameraManager.from_actor:7
+#: miniworlds.worlds.manager.camera_manager.CameraManager.remove_world:3
+#: miniworlds.worlds.manager.camera_manager.CameraManager.switch_world:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
+msgstr ""
+
+#: miniworlds.worlds.manager.camera_manager.CameraManager.get_actors_in_view:1
 #: of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.Set\\`\\\\ "
@@ -121,14 +120,6 @@ msgstr ""
 msgid "Convert local camera position to global world position."
 msgstr ""
 
-#: miniworlds.worlds.manager.camera_manager.CameraManager.get_global_coordinates_for_world:3
-#: of
-msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
-" \\\\\\[\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
-"\\\\\\[\\:py\\:class\\:\\`int\\`\\, \\:py\\:class\\:\\`int\\`\\]\\]`"
-msgstr ""
-
 #: miniworlds.worlds.manager.camera_manager.CameraManager.get_global_coordinates_for_world
 #: miniworlds.worlds.manager.camera_manager.CameraManager.get_local_position
 #: miniworlds.worlds.manager.camera_manager.CameraManager.get_screen_position
@@ -136,9 +127,17 @@ msgstr ""
 msgid "Parameters"
 msgstr ""
 
-#: miniworlds.worlds.manager.camera_manager.CameraManager.get_global_coordinates_for_world:5
+#: miniworlds.worlds.manager.camera_manager.CameraManager.get_global_coordinates_for_world:4
 #: of
 msgid "Position relative to the camera, or None if no position is available."
+msgstr ""
+
+#: miniworlds.worlds.manager.camera_manager.CameraManager.get_global_coordinates_for_world:6
+#: of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`int\\`\\, \\:py\\:class\\:\\`int\\`\\] \\| "
+"\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
 #: miniworlds.worlds.manager.camera_manager.CameraManager.get_global_coordinates_for_world
@@ -160,17 +159,17 @@ msgstr ""
 msgid "Convert world coordinates to camera-local coordinates."
 msgstr ""
 
-#: miniworlds.worlds.manager.camera_manager.CameraManager.get_local_position:3
-#: miniworlds.worlds.manager.camera_manager.CameraManager.get_screen_position:3
+#: miniworlds.worlds.manager.camera_manager.CameraManager.get_local_position:4
+#: of
+msgid "Global position in the world."
+msgstr ""
+
+#: miniworlds.worlds.manager.camera_manager.CameraManager.get_local_position:6
+#: miniworlds.worlds.manager.camera_manager.CameraManager.get_screen_position:6
 #: of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
 "\\\\\\[\\:py\\:class\\:\\`int\\`\\, \\:py\\:class\\:\\`int\\`\\]`"
-msgstr ""
-
-#: miniworlds.worlds.manager.camera_manager.CameraManager.get_local_position:5
-#: of
-msgid "Global position in the world."
 msgstr ""
 
 #: miniworlds.worlds.manager.camera_manager.CameraManager.get_local_position:7
@@ -188,7 +187,7 @@ msgstr ""
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~pygame.rect.Rect\\``"
 msgstr ""
 
-#: miniworlds.worlds.manager.camera_manager.CameraManager.get_rect:5 of
+#: miniworlds.worlds.manager.camera_manager.CameraManager.get_rect:4 of
 msgid "A pygame.Rect representing the current viewport's world area."
 msgstr ""
 
@@ -197,7 +196,7 @@ msgstr ""
 msgid "Convert world coordinates to screen coordinates."
 msgstr ""
 
-#: miniworlds.worlds.manager.camera_manager.CameraManager.get_screen_position:5
+#: miniworlds.worlds.manager.camera_manager.CameraManager.get_screen_position:4
 #: of
 msgid "Position in world coordinates."
 msgstr ""
@@ -211,7 +210,7 @@ msgstr ""
 msgid "Returns the camera rectangle in screen coordinates."
 msgstr ""
 
-#: miniworlds.worlds.manager.camera_manager.CameraManager.get_screen_rect:5 of
+#: miniworlds.worlds.manager.camera_manager.CameraManager.get_screen_rect:4 of
 msgid "A pygame.Rect representing where the camera appears on screen."
 msgstr ""
 
@@ -219,7 +218,7 @@ msgstr ""
 msgid "Returns the full world rectangle from the camera's current origin."
 msgstr ""
 
-#: miniworlds.worlds.manager.camera_manager.CameraManager.get_world_rect:5 of
+#: miniworlds.worlds.manager.camera_manager.CameraManager.get_world_rect:4 of
 msgid "A pygame.Rect representing the visible and scrolled world area."
 msgstr ""
 
@@ -227,8 +226,8 @@ msgstr ""
 msgid "Height of the camera viewport in pixels."
 msgstr ""
 
-#: miniworlds.worlds.manager.camera_manager.CameraManager.is_actor_in_view:2
-#: miniworlds.worlds.manager.camera_manager.CameraManager.is_in_screen:2 of
+#: miniworlds.worlds.manager.camera_manager.CameraManager.is_actor_in_view:1
+#: miniworlds.worlds.manager.camera_manager.CameraManager.is_in_screen:1 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
 msgstr ""
 
@@ -287,3 +286,12 @@ msgstr ""
 #~ "\\:py\\:class\\:\\`int\\`\\] \\| \\:py\\:obj\\:\\`None\\``"
 #~ msgstr ""
 
+#~ msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#~ msgstr ""
+
+#~ msgid ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
+#~ " \\\\\\[\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
+#~ "\\\\\\[\\:py\\:class\\:\\`int\\`\\, "
+#~ "\\:py\\:class\\:\\`int\\`\\]\\]`"
+#~ msgstr ""

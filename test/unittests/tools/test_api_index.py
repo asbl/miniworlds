@@ -33,6 +33,20 @@ class TestApiIndex:
         assert "self" not in move["signature"]
         assert move["doc"] and "\n" not in move["doc"]
 
+    def test_class_and_static_methods_are_indexed(self):
+        expected = {
+            "Actor": {"create_on_world": "(world)", "from_topleft": None, "from_center": None},
+            "World": {"distance_to": "(pos1, pos2)"},
+        }
+        for cls, names in expected.items():
+            members = self.members(cls)
+            for name, signature in names.items():
+                assert name in members, (cls, name)
+                assert members[name]["kind"] == "method"
+                if signature is not None:
+                    assert members[name]["signature"] == signature
+        assert self.members("Actor")["from_center"]["signature"].startswith("(center_position")
+
     def test_properties_and_privates(self):
         actor = self.members("Actor")
         assert actor["center"]["kind"] == "property"

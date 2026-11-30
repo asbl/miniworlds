@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 11:28+0100\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -50,15 +50,15 @@ msgstr ""
 #: miniworlds.appearances.appearance.Appearance:7
 #: miniworlds.appearances.appearance.Appearance.add_images:6
 #: miniworlds.appearances.appearance.Appearance.after_animation:4
-#: miniworlds.appearances.appearance.Appearance.animate:6
+#: miniworlds.appearances.appearance.Appearance.animate:7
 #: miniworlds.appearances.appearance.Appearance.coloring:4
-#: miniworlds.appearances.appearance.Appearance.from_array:6
+#: miniworlds.appearances.appearance.Appearance.from_array:7
 #: miniworlds.appearances.appearance.Appearance.is_animated:4
 #: miniworlds.appearances.appearance.Appearance.is_flipped:4
 #: miniworlds.appearances.appearance.Appearance.is_textured:4
 #: miniworlds.appearances.appearance.Appearance.orientation:4
 #: miniworlds.appearances.appearance.Appearance.set_image:10
-#: miniworlds.appearances.appearance.Appearance.to_colors_array:8 of
+#: miniworlds.appearances.appearance.Appearance.to_colors_array:7 of
 msgid "Examples"
 msgstr ""
 
@@ -72,7 +72,8 @@ msgstr ""
 msgid "Return type"
 msgstr ""
 
-#: miniworlds.appearances.appearance.Appearance.add_image:4 of
+#: miniworlds.appearances.appearance.Appearance.add_image:3
+#: miniworlds.appearances.appearance.Appearance.border_color:5 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
 msgstr ""
 
@@ -118,7 +119,7 @@ msgstr ""
 msgid "Parameters"
 msgstr ""
 
-#: miniworlds.appearances.appearance.Appearance.animate:3 of
+#: miniworlds.appearances.appearance.Appearance.animate:4 of
 msgid "Whether the animation should repeat."
 msgstr ""
 
@@ -150,6 +151,18 @@ msgstr ""
 
 #: miniworlds.appearances.appearance.Appearance.border:5 of
 msgid "int"
+msgstr ""
+
+#: miniworlds.appearances.appearance.Appearance.border
+#: miniworlds.appearances.appearance.Appearance.border_color
+#: miniworlds.appearances.appearance.Appearance.is_animated of
+msgid "Setter accepts"
+msgstr ""
+
+#: miniworlds.appearances.appearance.Appearance.border:7 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\` \\| "
+"\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
 #: miniworlds.appearances.appearance.Appearance.border_color:1 of
@@ -226,7 +239,7 @@ msgstr ""
 msgid "Replace the appearance image from a color array."
 msgstr ""
 
-#: miniworlds.appearances.appearance.Appearance.from_array:3 of
+#: miniworlds.appearances.appearance.Appearance.from_array:4 of
 msgid "NumPy color array, usually created with `to_colors_array()`."
 msgstr ""
 
@@ -267,6 +280,11 @@ msgstr ""
 #: miniworlds.appearances.appearance.Appearance.is_textured:11
 #: miniworlds.appearances.appearance.Appearance.transparency:5 of
 msgid "bool"
+msgstr ""
+
+#: miniworlds.appearances.appearance.Appearance.is_animated:13
+#: miniworlds.appearances.appearance.Appearance.set_image:6 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
 msgstr ""
 
 #: miniworlds.appearances.appearance.Appearance.is_centered:1 of
@@ -337,11 +355,7 @@ msgstr ""
 msgid "Set the displayed image."
 msgstr ""
 
-#: miniworlds.appearances.appearance.Appearance.set_image:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
-msgstr ""
-
-#: miniworlds.appearances.appearance.Appearance.set_image:5 of
+#: miniworlds.appearances.appearance.Appearance.set_image:4 of
 msgid "Image index, appearance, or color tuple."
 msgstr ""
 
@@ -388,7 +402,7 @@ msgstr ""
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~numpy.ndarray\\``"
 msgstr ""
 
-#: miniworlds.appearances.appearance.Appearance.to_colors_array:5 of
+#: miniworlds.appearances.appearance.Appearance.to_colors_array:4 of
 msgid "A NumPy array containing color data."
 msgstr ""
 

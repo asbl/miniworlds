@@ -101,10 +101,12 @@ class ScreenshotTester:
         if frame not in test_frames:
             return False
         file_test, file_output = self._get_paths(test_title, frame)
-        temp_reference = None
-        if file_test.is_file():
-            reference_path = file_test
-        elif self._should_generate_missing_baselines():
+        if not file_test.is_file() and not self._should_generate_missing_baselines():
+            raise FileNotFoundError(
+                f"Missing visual baseline {file_test}. Add the reference PNG or "
+                "set MINIWORLDS_GENERATE_BASELINES=1 to create it explicitly."
+            )
+        if not file_test.is_file():
             temp_output = self._capture_temp_frame(test_title, frame)
             try:
                 file_test.parent.mkdir(parents=True, exist_ok=True)
@@ -113,13 +115,10 @@ class ScreenshotTester:
                 if temp_output.is_file():
                     temp_output.unlink()
             return True
-        else:
-            temp_reference = self._capture_temp_frame(f"{test_title}_reference", frame)
-            reference_path = temp_reference
 
         temp_output = self._capture_temp_frame(test_title, frame)
         try:
-            self.compare_files(os.fspath(reference_path), os.fspath(temp_output))
+            self.compare_files(os.fspath(file_test), os.fspath(temp_output))
         except AssertionError:
             file_output.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(temp_output, file_output)
@@ -127,8 +126,6 @@ class ScreenshotTester:
         finally:
             if temp_output.is_file():
                 temp_output.unlink()
-            if temp_reference and temp_reference.is_file():
-                temp_reference.unlink()
         return True
 
     def check_quit(

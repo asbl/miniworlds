@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 4.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-22 11:48+0200\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -65,53 +65,54 @@ msgstr ""
 msgid "Constructor parameters"
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:77
 msgid "Parameter"
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:77
+#: ../../source/libraries/data/stepper.md:87
 msgid "Description"
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:77
 msgid "`algorithm`"
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:79
 msgid "Generator that yields `(name, payload)` step tuples."
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:79
 msgid "`world`"
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:80
 msgid "World to register the `act` hook on when `run()` is called."
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:80
 msgid "`on_step`"
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:81
 msgid "Callback `(step) -> None` called when a step is applied."
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:81
 msgid "`on_reset`"
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:82
 msgid ""
 "Callback `() -> None` that restores the visualization to its initial "
 "state. Required for backward navigation."
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:82
 msgid "`frames_per_step`"
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:83
 msgid "Advance one step every N frames (default: 1)."
 msgstr ""
 
@@ -119,40 +120,40 @@ msgstr ""
 msgid "Properties"
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:87
 msgid "Property"
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:87
 msgid "`steps`"
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:89
 #: miniworlds_data.stepper.Stepper.steps:1 of
 msgid "All steps recorded so far, in execution order."
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:89
 msgid "`step_index`"
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:90
 msgid "Index of the currently applied step (`-1` before the first step)."
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:90
 msgid "`finished`"
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:91
 msgid "`True` once the generator has been exhausted."
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:91
 msgid "`auto_advance`"
 msgstr ""
 
-#: ../../source/libraries/data/stepper.md
+#: ../../source/libraries/data/stepper.md:92
 msgid "`True` after `run()` has been called."
 msgstr ""
 
@@ -207,10 +208,10 @@ msgstr ""
 msgid "Return type"
 msgstr ""
 
-#: miniworlds_data.stepper.Stepper.goto:7
-#: miniworlds_data.stepper.Stepper.reset:6
-#: miniworlds_data.stepper.Stepper.run:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#: miniworlds_data.stepper.Stepper.goto:6
+#: miniworlds_data.stepper.Stepper.reset:5
+#: miniworlds_data.stepper.Stepper.run:7 of
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
 #: miniworlds_data.stepper.Stepper.next_step:1 of
@@ -221,13 +222,13 @@ msgstr ""
 msgid "Returns the applied step, or ``None`` when the algorithm is finished."
 msgstr ""
 
-#: miniworlds_data.stepper.Stepper.next_step:6
-#: miniworlds_data.stepper.Stepper.on_frame:7
-#: miniworlds_data.stepper.Stepper.prev_step:9 of
+#: miniworlds_data.stepper.Stepper.next_step:5
+#: miniworlds_data.stepper.Stepper.on_frame:6
+#: miniworlds_data.stepper.Stepper.prev_step:8 of
 msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
-" \\\\\\[\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
-"\\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`object\\`\\]\\]`"
+":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`str\\`\\, \\:py\\:class\\:\\`object\\`\\] \\| "
+"\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
 #: miniworlds_data.stepper.Stepper.on_frame:1 of
@@ -270,7 +271,7 @@ msgstr ""
 msgid "Parameters"
 msgstr ""
 
-#: miniworlds_data.stepper.Stepper.run:5 of
+#: miniworlds_data.stepper.Stepper.run:4 of
 msgid "World to register on. Defaults to the world passed at construction time."
 msgstr ""
 
@@ -296,3 +297,12 @@ msgstr ""
 #~ "\\:py\\:obj\\:\\`None\\``"
 #~ msgstr ""
 
+#~ msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#~ msgstr ""
+
+#~ msgid ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
+#~ " \\\\\\[\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
+#~ "\\\\\\[\\:py\\:class\\:\\`str\\`\\, "
+#~ "\\:py\\:class\\:\\`object\\`\\]\\]`"
+#~ msgstr ""

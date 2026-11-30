@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 4.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-22 11:48+0200\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -62,11 +62,11 @@ msgstr ""
 msgid "Parameters"
 msgstr ""
 
-#: miniworlds.base.app.App.__init__:3 of
+#: miniworlds.base.app.App.__init__:4 of
 msgid "Title for the window."
 msgstr ""
 
-#: miniworlds.base.app.App.__init__:4 of
+#: miniworlds.base.app.App.__init__:6 of
 msgid "The initial world object to be run."
 msgstr ""
 
@@ -78,11 +78,11 @@ msgstr ""
 msgid "Return type"
 msgstr ""
 
-#: miniworlds.base.app.App.add_running_world:2
-#: miniworlds.base.app.App.register_run_check:10
-#: miniworlds.base.app.App.remove_running_world:2
-#: miniworlds.base.app.App.set_running_world:2 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#: miniworlds.base.app.App.add_running_world:1
+#: miniworlds.base.app.App.register_run_check:9
+#: miniworlds.base.app.App.remove_running_world:1
+#: miniworlds.base.app.App.set_running_world:1 of
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
 #: miniworlds.base.app.App.check_for_run_method:1 of
@@ -103,32 +103,32 @@ msgstr ""
 msgid "This could be merged with display_repaint and update_surface."
 msgstr ""
 
-#: miniworlds.base.app.App.get_path:2 of
+#: miniworlds.base.app.App.get_path:1 of
 msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
-" \\\\\\[\\:py\\:class\\:\\`str\\`\\]`"
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`str\\` \\| "
+"\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
-#: miniworlds.base.app.App.get_platform:2 of
+#: miniworlds.base.app.App.get_platform:1 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.base.platform.PlatformAdapter\\``"
 msgstr ""
 
-#: miniworlds.base.app.App.get_running_app:2 of
+#: miniworlds.base.app.App.get_running_app:1 of
 msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
-" \\\\\\[\\:py\\:class\\:\\`\\~miniworlds.base.app.App\\`\\]`"
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.base.app.App\\`"
+" \\| \\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
-#: miniworlds.base.app.App.get_running_world:2 of
+#: miniworlds.base.app.App.get_running_world:1 of
 msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
-" \\\\\\[\\:py\\:class\\:\\`\\~miniworlds.worlds.world.World\\`\\]`"
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.world.World\\`"
+" \\| \\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
-#: miniworlds.base.app.App.get_window:2 of
+#: miniworlds.base.app.App.get_window:1 of
 msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
-" \\\\\\[\\:py\\:class\\:\\`\\~miniworlds.base.window.Window\\`\\]`"
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.base.window.Window\\`"
+" \\| \\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
 #: miniworlds.base.app.App.init_app:1 of
@@ -143,7 +143,7 @@ msgstr ""
 msgid "Signals the mainloop to exit."
 msgstr ""
 
-#: miniworlds.base.app.App.quit:3 of
+#: miniworlds.base.app.App.quit:4 of
 msgid "Exit code to use when quitting."
 msgstr ""
 
@@ -151,7 +151,7 @@ msgstr ""
 msgid "Registers the app path for relative resource access."
 msgstr ""
 
-#: miniworlds.base.app.App.register_path:3 of
+#: miniworlds.base.app.App.register_path:4 of
 msgid "Path to the project directory."
 msgstr ""
 
@@ -173,11 +173,11 @@ msgstr ""
 msgid "Resets all app globals."
 msgstr ""
 
-#: miniworlds.base.app.App.reset:3 of
+#: miniworlds.base.app.App.reset:4 of
 msgid "Whether the reset is being called in a unit test context."
 msgstr ""
 
-#: miniworlds.base.app.App.reset:4 of
+#: miniworlds.base.app.App.reset:6 of
 msgid "Optional file path to use for setting the base path."
 msgstr ""
 
@@ -189,19 +189,19 @@ msgstr ""
 msgid "Starts the app and enters the mainloop."
 msgstr ""
 
-#: miniworlds.base.app.App.run:3 of
+#: miniworlds.base.app.App.run:4 of
 msgid "The background image to display."
 msgstr ""
 
-#: miniworlds.base.app.App.run:4 of
+#: miniworlds.base.app.App.run:6 of
 msgid "Whether to start in fullscreen mode."
 msgstr ""
 
-#: miniworlds.base.app.App.run:5 of
+#: miniworlds.base.app.App.run:8 of
 msgid "Whether to adapt the window to desktop size."
 msgstr ""
 
-#: miniworlds.base.app.App.run:6 of
+#: miniworlds.base.app.App.run:10 of
 msgid "Whether running in replit environment."
 msgstr ""
 
@@ -229,3 +229,25 @@ msgstr ""
 #~ " \\| \\:py\\:obj\\:\\`None\\``"
 #~ msgstr ""
 
+#~ msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#~ msgstr ""
+
+#~ msgid ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
+#~ " \\\\\\[\\:py\\:class\\:\\`str\\`\\]`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
+#~ " \\\\\\[\\:py\\:class\\:\\`\\~miniworlds.base.app.App\\`\\]`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
+#~ " \\\\\\[\\:py\\:class\\:\\`\\~miniworlds.worlds.world.World\\`\\]`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
+#~ " \\\\\\[\\:py\\:class\\:\\`\\~miniworlds.base.window.Window\\`\\]`"
+#~ msgstr ""
