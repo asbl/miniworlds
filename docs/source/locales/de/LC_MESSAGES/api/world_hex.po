@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 4.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 06:40+0100\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -21,6 +21,142 @@ msgstr ""
 #: ../../source/api/world_hex.md:1
 msgid "World > HexWorld"
 msgstr "Welt > HexWorld"
+
+#: ../../source/api/world_hex.md:3
+msgid ""
+"Start with the [Hex Worlds tutorial](../tutorial/hex_world.md) for "
+"runnable examples or the [board game "
+"pattern](../patterns/hex_world_catan.md) for an example that combines "
+"tiles, corners, and edges."
+msgstr ""
+"Im [Tutorial zu Hex-Welten](../tutorial/hex_world.md) findest du "
+"ausführbare Beispiele. Das "
+"[Brettspielbeispiel](../patterns/hex_world_catan.md) kombiniert Felder, "
+"Ecken und Kanten."
+
+#: ../../source/api/world_hex.md:7
+msgid "Common operations"
+msgstr "Häufige Aufgaben"
+
+#: ../../source/api/world_hex.md:9
+msgid "Task"
+msgstr "Aufgabe"
+
+#: ../../source/api/world_hex.md:9
+msgid "API"
+msgstr "API"
+
+#: ../../source/api/world_hex.md:9
+msgid "Look up a tile by grid position"
+msgstr "Feld über seine Rasterposition abfragen"
+
+#: ../../source/api/world_hex.md:9
+msgid "`world.get_tile((column, row))`"
+msgstr "`world.get_tile((column, row))`"
+
+#: ../../source/api/world_hex.md:11
+msgid "Pick a tile, corner, or edge under the mouse"
+msgstr "Feld, Ecke oder Kante mit der Maus auswählen"
+
+#: ../../source/api/world_hex.md:11
+msgid "`get_tile_from_pixel`, `get_corner_from_pixel`, `get_edge_from_pixel`"
+msgstr "`get_tile_from_pixel`, `get_corner_from_pixel`, `get_edge_from_pixel`"
+
+#: ../../source/api/world_hex.md:12
+msgid "Find a neighbor, corner, or edge of a tile"
+msgstr "Nachbarfeld, Ecke oder Kante eines Felds abfragen"
+
+#: ../../source/api/world_hex.md:12
+msgid ""
+"`tile.get_neighbour(direction)`, `tile.get_corner(direction)`, "
+"`tile.get_edge(direction)`"
+msgstr ""
+"`tile.get_neighbour(direction)`, `tile.get_corner(direction)`, "
+"`tile.get_edge(direction)`"
+
+#: ../../source/api/world_hex.md:13
+msgid "Measure distance and get a set of nearby tiles"
+msgstr "Entfernung messen und Felder in der Umgebung ermitteln"
+
+#: ../../source/api/world_hex.md:13
+msgid "`get_distance`, `get_tiles_in_radius`, `get_tiles_in_ring`"
+msgstr "`get_distance`, `get_tiles_in_radius`, `get_tiles_in_ring`"
+
+#: ../../source/api/world_hex.md:14
+msgid "Plan movement with obstacles and a budget"
+msgstr "Bewegung mit Hindernissen und einem Budget planen"
+
+#: ../../source/api/world_hex.md:14
+msgid "`find_path`, `get_reachable_tiles`, `find_nearest`, `get_path_cost`"
+msgstr "`find_path`, `get_reachable_tiles`, `find_nearest`, `get_path_cost`"
+
+#: ../../source/api/world_hex.md:15
+msgid "Test a straight line for blockers"
+msgstr "Gerade Linie auf Hindernisse prüfen"
+
+#: ../../source/api/world_hex.md:15
+msgid "`get_tiles_in_line`, `has_line_of_sight`"
+msgstr "`get_tiles_in_line`, `has_line_of_sight`"
+
+#: ../../source/api/world_hex.md:16
+msgid "Display or remove tile overlays"
+msgstr "Feldmarkierungen anzeigen oder entfernen"
+
+#: ../../source/api/world_hex.md:16
+msgid ""
+"`highlight_tiles`, `clear_highlights`, `tile.highlight()`, "
+"`tile.clear_highlight()`"
+msgstr ""
+"`highlight_tiles`, `clear_highlights`, `tile.highlight()`, "
+"`tile.clear_highlight()`"
+
+#: ../../source/api/world_hex.md:19
+msgid "World and board elements"
+msgstr "Welt und Spielfeldelemente"
+
+#: ../../source/api/world_hex.md:21
+msgid ""
+"`world.tiles`, `world.corners`, and `world.edges` map positions to their "
+"registered objects. Tile positions are `(column, row)` pairs. Corners and"
+" edges use three-number keys. Keep separate dictionaries for corners and "
+"edges because a key can occur in both."
+msgstr ""
+"`world.tiles`, `world.corners` und `world.edges` ordnen Positionen die "
+"registrierten Objekte zu. Feldpositionen sind Paare der Form `(Spalte, "
+"Zeile)`. Ecken und Kanten verwenden Schlüssel aus drei Zahlen. Führe "
+"getrennte Wörterbücher für Ecken und Kanten, weil ein Schlüssel in beiden"
+" vorkommen kann."
+
+#: ../../source/api/world_hex.md:26
+msgid ""
+"If a key occurs in both, actor placement and `world.to_pixel(key)` "
+"resolve it as a corner. To get the midpoint of a specific edge, use "
+"`edge.to_pixel()`. The [board game "
+"example](../patterns/hex_world_catan.md) draws roads between the two "
+"corner objects returned by `edge.get_neighbour_corners()`."
+msgstr ""
+"Wenn ein Schlüssel in beiden vorkommt, verwenden die Platzierung eines "
+"Actors und `world.to_pixel(key)` die Ecke. Mit `edge.to_pixel()` erhältst"
+" du den Mittelpunkt einer bestimmten Kante. Das "
+"[Brettspielbeispiel](../patterns/hex_world_catan.md) zeichnet Straßen "
+"zwischen den beiden Ecken, die `edge.get_neighbour_corners()` liefert."
+
+#: ../../source/api/world_hex.md:32
+msgid ""
+"For a sparse board, create the world with `empty=True`. Add the tiles "
+"with `add_tile_to_world(position)`, then register any needed vertices and"
+" sides with `add_corner_to_world(position, direction)` and "
+"`add_edge_to_world(position, direction)`. To use corner or edge picking, "
+"register all six corners and edges for each tile. Shared vertices and "
+"sides are merged by position."
+msgstr ""
+"Erstelle die Welt für ein Spielfeld mit Lücken mit `empty=True`. Füge die"
+" Felder mit `add_tile_to_world(position)` hinzu. Registriere dann die "
+"benötigten Ecken mit `add_corner_to_world(position, direction)` und "
+"Kanten mit `add_edge_to_world(position, direction)`. Um Ecken und Kanten "
+"mit der Maus auszuwählen, registriere alle sechs Ecken und Kanten pro "
+"Feld. Gemeinsame Ecken und Kanten werden anhand ihrer Position "
+"zusammengeführt."
 
 #: miniworlds.worlds.hex_world.hex_world.HexWorld:1 of
 msgid "A world that consists of hexagonal tiles."
@@ -78,43 +214,43 @@ msgstr ""
 "`\"o\"` und `\"w\"` zeigen immer auf `(Spalte + 1, Zeile)` und `(Spalte -"
 " 1, Zeile)`."
 
-#: miniworlds.worlds.hex_world.hex_camera_manager.HexCameraManager.get_world_rect:8
-#: miniworlds.worlds.hex_world.hex_corner.HexCorner.get_neighbour_corners:10
-#: miniworlds.worlds.hex_world.hex_corner.HexCorner.get_neighbour_edges:8
-#: miniworlds.worlds.hex_world.hex_edge.HexEdge.get_neighbour_corners:6
-#: miniworlds.worlds.hex_world.hex_edge.HexEdge.get_neighbour_edges:9
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_corner:8
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_distance_to:6
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_edge:8
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour:10
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour_corners:6
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour_edges:6
+#: miniworlds.worlds.hex_world.hex_camera_manager.HexCameraManager.get_world_rect:7
+#: miniworlds.worlds.hex_world.hex_corner.HexCorner.get_neighbour_corners:8
+#: miniworlds.worlds.hex_world.hex_corner.HexCorner.get_neighbour_edges:6
+#: miniworlds.worlds.hex_world.hex_edge.HexEdge.get_neighbour_corners:4
+#: miniworlds.worlds.hex_world.hex_edge.HexEdge.get_neighbour_edges:7
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_corner:7
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_distance_to:4
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_edge:7
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour:9
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour_corners:4
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour_edges:4
 #: miniworlds.worlds.hex_world.hex_tile.HexTile.get_tiles_in_radius:13
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_tiles_in_ring:6
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.highlight:11
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_tiles_in_ring:4
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.highlight:10
 #: miniworlds.worlds.hex_world.hex_world.HexWorld:23
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.add_tile_to_world:10
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.clear_highlights:9
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:20
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:25
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_actors_from_pixel:19
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_corner:11
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_corner_from_pixel:15
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_distance:14
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge:11
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge_from_pixel:15
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_from_pixel:13
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.add_tile_to_world:11
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.clear_highlights:8
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:25
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:30
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_actors_from_pixel:20
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_corner:13
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_corner_from_pixel:16
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_distance:15
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge:13
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge_from_pixel:16
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_from_pixel:14
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.get_path_cost:9
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_reachable_tiles:18
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tile_from_pixel:14
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_line:15
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_radius:20
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_ring:18
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.has_line_of_sight:13
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_reachable_tiles:21
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tile_from_pixel:15
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_line:16
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_radius:22
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_ring:19
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.has_line_of_sight:14
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.highlight_tiles:12
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.hovered_tile:7
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.to_pixel:15
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.view_position_ranges:17 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.to_pixel:18
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.view_position_ranges:18 of
 msgid "Examples"
 msgstr "Beispiele"
 
@@ -123,13 +259,7 @@ msgid "Create a hex world."
 msgstr "Erstellt eine Hex-Welt."
 
 #: ../../source/api/world_hex.md
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_corner
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_edge
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_tiles_in_radius
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.highlight
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.add_tile_to_world
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.clear_highlights
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.get_actors_from_pixel
@@ -139,32 +269,29 @@ msgstr "Erstellt eine Hex-Welt."
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge_from_pixel
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.get_from_pixel
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_path_cost
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.get_reachable_tiles
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tile_from_pixel
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_line
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_radius
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_ring
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.has_line_of_sight
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.highlight_tiles
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.to_pixel
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.view_position_ranges of
 msgid "Parameters"
 msgstr "Parameter"
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.__init__:3 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.__init__:4 of
 msgid "Number of columns."
 msgstr "Anzahl der Spalten."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.__init__:4 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.__init__:6 of
 msgid "Number of rows."
 msgstr "Anzahl der Zeilen."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.__init__:5 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.__init__:8 of
 msgid "The hex size in pixels (circumradius of the hex)."
 msgstr "Die Größe eines Hexfelds in Pixeln (Umkreisradius des Hexfelds)."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.__init__:6 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.__init__:10 of
 msgid "If `True`, tiles, edges, and corners are not created automatically."
 msgstr "Wenn `True`, werden Kacheln, Kanten und Ecken nicht automatisch erstellt."
 
@@ -174,7 +301,7 @@ msgstr ""
 "Erzeugt eine Hex-Kachel an einer Rasterposition der Welt und registriert "
 "sie."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.add_tile_to_world:3 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.add_tile_to_world:4 of
 msgid "Tile position as `(column, row)` of whole numbers."
 msgstr "Kachelposition als `(Spalte, Zeile)` mit ganzzahligen Koordinaten."
 
@@ -200,12 +327,11 @@ msgstr "Kachelposition als `(Spalte, Zeile)` mit ganzzahligen Koordinaten."
 msgid "Returns"
 msgstr "Rückgabe"
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.add_tile_to_world:5 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.add_tile_to_world:6 of
 msgid "The created tile instance."
 msgstr "Die erzeugte Kachel-Instanz."
 
 #: ../../source/api/world_hex.md
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.add_tile_to_world
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.get_corner
@@ -216,7 +342,7 @@ msgstr "Die erzeugte Kachel-Instanz."
 msgid "Raises"
 msgstr "Löst aus"
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.add_tile_to_world:7 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.add_tile_to_world:8 of
 msgid "If `position` is not a `(column, row)` pair of     whole numbers."
 msgstr ""
 "Wenn `position` kein Paar `(Spalte, Zeile)` mit ganzzahligen Koordinaten "
@@ -226,43 +352,7 @@ msgstr ""
 msgid "Remove highlights."
 msgstr "Entfernt Hervorhebungen."
 
-#: ../../source/api/world_hex.md
-#: miniworlds.worlds.hex_world.hex_camera_manager.HexCameraManager.get_world_rect
-#: miniworlds.worlds.hex_world.hex_corner.HexCorner.get_neighbour_corners
-#: miniworlds.worlds.hex_world.hex_corner.HexCorner.get_neighbour_edges
-#: miniworlds.worlds.hex_world.hex_edge.HexEdge.get_neighbour_corners
-#: miniworlds.worlds.hex_world.hex_edge.HexEdge.get_neighbour_edges
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_corner
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_distance_to
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_edge
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour_corners
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour_edges
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_tiles_in_radius
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_tiles_in_ring
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.highlight
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.clear_highlights
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_distance
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_path_cost
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_reachable_tiles
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_line
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_radius
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_ring
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.has_line_of_sight
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.highlight_tiles of
-msgid "Return type"
-msgstr "Rückgabetyp"
-
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.clear_highlight:4
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.highlight:6
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.clear_highlights:3
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.highlight_tiles:6 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
-
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.clear_highlights:5 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.clear_highlights:4 of
 msgid ""
 "A single tile or hex position, or a list of them, to clear. Without it, "
 "all highlights are removed."
@@ -270,6 +360,26 @@ msgstr ""
 "Eine einzelne Kachel oder Hex-Position oder eine Liste davon, deren "
 "Hervorhebung entfernt wird. Ohne Angabe werden alle Hervorhebungen "
 "entfernt."
+
+#: ../../source/api/world_hex.md
+#: miniworlds.worlds.hex_world.hex_camera_manager.HexCameraManager.get_world_rect
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_distance
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_reachable_tiles
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_line
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_radius
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_ring of
+msgid "Return type"
+msgstr "Rückgabetyp"
+
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.clear_highlight:3
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.highlight:21
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.clear_highlights:13
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.highlight_tiles:17 of
+#, fuzzy
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
 
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:1 of
 msgid "Return the path to the nearest hex that satisfies `is_target`."
@@ -285,20 +395,57 @@ msgstr ""
 "mit dem kleinsten Hex-Abstand. Ein Ziel darf blockiert sein (zum Beispiel"
 " ein Gegner, der sein Hexfeld blockiert): Der Weg endet dort."
 
-#: miniworlds.worlds.hex_world.hex_corner.HexCorner.get_neighbour_tiles:8
-#: miniworlds.worlds.hex_world.hex_edge.HexEdge.get_neighbour_tiles:8
-#: miniworlds.worlds.hex_world.hex_pathfinding.find_nearest:7
-#: miniworlds.worlds.hex_world.hex_pathfinding.find_path:3
-#: miniworlds.worlds.hex_world.hex_pathfinding.get_reachable_tiles:3
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour_tiles:6
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_tiles_in_radius:7
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_tiles_in_ring:3
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:7
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:7
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_reachable_tiles:7
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_line:7
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_radius:7
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_ring:6 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:8
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:8
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_reachable_tiles:8
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.has_line_of_sight:7 of
+msgid "Start hex as position, tile, or actor."
+msgstr "Startfeld als Position, Kachel oder Actor."
+
+#: miniworlds.worlds.hex_world.hex_pathfinding.find_nearest:12
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:10 of
+msgid "Function `is_target(tile) -> bool`."
+msgstr "Funktion `is_target(tile) -> bool`."
+
+#: miniworlds.worlds.hex_world.hex_pathfinding.find_nearest:14
+#: miniworlds.worlds.hex_world.hex_pathfinding.get_reachable_tiles:11
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:12
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_reachable_tiles:12
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.has_line_of_sight:11 of
+msgid "Optional `blocked(tile) -> bool`, see `find_path`."
+msgstr "Optionales `blocked(tile) -> bool`, siehe `find_path`."
+
+#: miniworlds.worlds.hex_world.hex_pathfinding.find_nearest:16
+#: miniworlds.worlds.hex_world.hex_pathfinding.get_path_cost:6
+#: miniworlds.worlds.hex_world.hex_pathfinding.get_reachable_tiles:13
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:14
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_path_cost:6
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_reachable_tiles:14 of
+msgid "Optional `cost(tile) -> float`, see `find_path`."
+msgstr "Optionales `cost(tile) -> float`, siehe `find_path`."
+
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:16 of
+msgid "Optional budget; more expensive targets are ignored."
+msgstr "Optionales Budget; teurere Ziele werden ignoriert."
+
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:18 of
+msgid "If `True`, the start hex can be the target."
+msgstr "Wenn `True`, kann das Startfeld selbst das Ziel sein."
+
+#: miniworlds.worlds.hex_world.hex_corner.HexCorner.get_neighbour_tiles:7
+#: miniworlds.worlds.hex_world.hex_edge.HexEdge.get_neighbour_tiles:7
+#: miniworlds.worlds.hex_world.hex_pathfinding.find_nearest:22
+#: miniworlds.worlds.hex_world.hex_pathfinding.find_path:22
+#: miniworlds.worlds.hex_world.hex_pathfinding.get_reachable_tiles:15
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour_tiles:5
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_tiles_in_radius:19
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_tiles_in_ring:9
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:20
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:23
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_reachable_tiles:16
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_line:12
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_radius:14
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_ring:11 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\`\\\\ "
 "\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_tile.HexTile\\`\\]`"
@@ -306,45 +453,8 @@ msgstr ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\`\\\\ "
 "\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_tile.HexTile\\`\\]`"
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:9
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:9
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_reachable_tiles:9
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.has_line_of_sight:8 of
-msgid "Start hex as position, tile, or actor."
-msgstr "Startfeld als Position, Kachel oder Actor."
-
-#: miniworlds.worlds.hex_world.hex_pathfinding.find_nearest:11
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:10 of
-msgid "Function `is_target(tile) -> bool`."
-msgstr "Funktion `is_target(tile) -> bool`."
-
-#: miniworlds.worlds.hex_world.hex_pathfinding.find_nearest:12
-#: miniworlds.worlds.hex_world.hex_pathfinding.get_reachable_tiles:9
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:11
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_reachable_tiles:11
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.has_line_of_sight:10 of
-msgid "Optional `blocked(tile) -> bool`, see `find_path`."
-msgstr "Optionales `blocked(tile) -> bool`, siehe `find_path`."
-
-#: miniworlds.worlds.hex_world.hex_pathfinding.find_nearest:13
-#: miniworlds.worlds.hex_world.hex_pathfinding.get_path_cost:6
-#: miniworlds.worlds.hex_world.hex_pathfinding.get_reachable_tiles:10
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:12
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_path_cost:6
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_reachable_tiles:12 of
-msgid "Optional `cost(tile) -> float`, see `find_path`."
-msgstr "Optionales `cost(tile) -> float`, siehe `find_path`."
-
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:13 of
-msgid "Optional budget; more expensive targets are ignored."
-msgstr "Optionales Budget; teurere Ziele werden ignoriert."
-
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:14 of
-msgid "If `True`, the start hex can be the target."
-msgstr "Wenn `True`, kann das Startfeld selbst das Ziel sein."
-
-#: miniworlds.worlds.hex_world.hex_pathfinding.find_nearest:17
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:16 of
+#: miniworlds.worlds.hex_world.hex_pathfinding.find_nearest:23
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_nearest:21 of
 msgid ""
 "The tiles from start to the nearest target, both included, or an empty "
 "list if no target is reachable."
@@ -371,7 +481,7 @@ msgstr ""
 msgid "Goal hex as position, tile, or actor."
 msgstr "Zielfeld als Position, Kachel oder Actor."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:11 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:12 of
 msgid ""
 "Optional function `blocked(tile) -> bool` that replaces the default "
 "blocking rule."
@@ -379,7 +489,7 @@ msgstr ""
 "Optionale Funktion `blocked(tile) -> bool`, die die Standardregel für "
 "blockierte Kacheln ersetzt."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:13 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:15 of
 msgid ""
 "Optional function `cost(tile) -> float` that replaces `tile.cost`. Costs "
 "must not be negative."
@@ -387,11 +497,11 @@ msgstr ""
 "Optionale Funktion `cost(tile) -> float`, die `tile.cost` ersetzt. Kosten"
 " dürfen nicht negativ sein."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:15 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:18 of
 msgid "Optional budget; more expensive paths are not returned."
 msgstr "Optionales Budget; teurere Wege werden nicht zurückgegeben."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:16 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:20 of
 msgid ""
 "Cheapest step cost of a custom `cost` function; speeds up the search. Too"
 " large values can return non-optimal paths."
@@ -399,7 +509,7 @@ msgstr ""
 "Günstigste Schrittkosten einer eigenen `cost`-Funktion; beschleunigt die "
 "Suche. Zu große Werte können einen nicht optimalen Weg liefern."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:19 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:24 of
 msgid ""
 "The tiles from start to goal, both included, or an empty list if there is"
 " no path."
@@ -407,7 +517,7 @@ msgstr ""
 "Die Kacheln vom Start bis zum Ziel, beide eingeschlossen, oder eine leere"
 " Liste, wenn es keinen Weg gibt."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:22 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.find_path:27 of
 msgid "If start or goal is not a tile of the world."
 msgstr "Wenn Start oder Ziel keine Kachel der Welt ist."
 
@@ -439,16 +549,16 @@ msgstr ""
 " unter dem Pixel erkannt, daher bleiben Straßen und Siedlungen am Rand "
 "der Welt anklickbar."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_actors_from_pixel:13
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_corner_from_pixel:9
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge_from_pixel:9
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_from_pixel:7
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tile_from_pixel:7
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.to_pixel:10 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_actors_from_pixel:14
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_corner_from_pixel:10
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge_from_pixel:10
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_from_pixel:8
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tile_from_pixel:8
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.to_pixel:13 of
 msgid "Pixel position as `(x, y)`."
 msgstr "Pixelposition als `(x, y)`."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_actors_from_pixel:15 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_actors_from_pixel:16 of
 msgid ""
 "Actors located under the pixel. An empty list if no actor is under the "
 "pixel."
@@ -460,7 +570,7 @@ msgstr ""
 msgid "Return a mapping of hex positions to their center pixels."
 msgstr "Gibt eine Zuordnung von Hex-Positionen zu ihren Mittelpunkt-Pixeln zurück."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_center_points:4 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_center_points:3 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.Dict\\`\\\\ "
 "\\\\\\[\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
@@ -480,19 +590,19 @@ msgstr ""
 "Gibt eine Ecke über die Eckenposition oder über Hex-Position plus "
 "Richtung zurück."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_corner:3 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_corner:4 of
 msgid "Corner position, or hex position when `direction` is set."
 msgstr "Eckenposition oder Hex-Position, wenn `direction` gesetzt ist."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_corner:4 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_corner:6 of
 msgid "Optional corner direction, e.g. `\"no\"`."
 msgstr "Optionale Eckenrichtung, z. B. `\"no\"`."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_corner:6 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_corner:8 of
 msgid "The matching corner."
 msgstr "Die passende Ecke."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_corner:8 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_corner:10 of
 msgid "If no corner exists at the resolved position."
 msgstr "Wenn an der aufgelösten Position keine Ecke existiert."
 
@@ -514,7 +624,7 @@ msgstr ""
 " aus, daher bleiben Ecken am Rand (Siedlungspositionen auf einem Catan-"
 "Brett) anklickbar."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_corner_from_pixel:11 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_corner_from_pixel:12 of
 msgid ""
 "The nearest corner, or `None` if the pixel is outside the camera view or "
 "outside the world."
@@ -536,25 +646,25 @@ msgstr ""
 "Der Abstand hängt nicht von der Zeilenparität ab und ignoriert blockierte"
 " Kacheln; mit `find_path` zählst du die Schritte um Hindernisse herum."
 
-#: miniworlds.worlds.hex_world.hex_coords.cube_distance:4
-#: miniworlds.worlds.hex_world.hex_coords.hex_distance:7
-#: miniworlds.worlds.hex_world.hex_coords.nearest_axis_degrees:8
-#: miniworlds.worlds.hex_world.hex_corner.HexCorner.start_angle:4
-#: miniworlds.worlds.hex_world.hex_edge.HexEdge.start_angle:4
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.distance_to:8
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_distance_to:3
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_distance:6 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
-
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_distance:8
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_distance:7
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.get_distance:9
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_line:9
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_line:8
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_line:10 of
 msgid "Hex position, tile, or actor."
 msgstr "Hex-Position, Kachel oder Actor."
 
+#: miniworlds.worlds.hex_world.hex_coords.cube_distance:3
+#: miniworlds.worlds.hex_world.hex_coords.hex_distance:6
+#: miniworlds.worlds.hex_world.hex_coords.nearest_axis_degrees:10
+#: miniworlds.worlds.hex_world.hex_corner.HexCorner.start_angle:3
+#: miniworlds.worlds.hex_world.hex_edge.HexEdge.start_angle:3
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.distance_to:7
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_distance_to:9
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.get_distance:11 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
+
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_distance:12 of
 msgid "The number of hexes you have to step from `first` to `second`."
 msgstr "Die Anzahl der Hexfelder, die du von `first` nach `second` gehen musst."
 
@@ -564,19 +674,19 @@ msgstr ""
 "Gibt eine Kante über die Kantenposition oder über Hex-Position plus "
 "Richtung zurück."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge:3 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge:4 of
 msgid "Edge position, or hex position when `direction` is set."
 msgstr "Kantenposition oder Hex-Position, wenn `direction` gesetzt ist."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge:4 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge:6 of
 msgid "Optional edge direction, e.g. `\"o\"`."
 msgstr "Optionale Kantenrichtung, z. B. `\"o\"`."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge:6 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge:8 of
 msgid "The matching edge."
 msgstr "Die passende Kante."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge:8 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge:10 of
 msgid "If no edge exists at the resolved position."
 msgstr "Wenn an der aufgelösten Position keine Kante existiert."
 
@@ -597,7 +707,7 @@ msgstr ""
 " aus, daher bleiben Kanten am Rand (Straßenpositionen auf einem Catan-"
 "Brett) anklickbar."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge_from_pixel:11 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_edge_from_pixel:12 of
 msgid ""
 "The nearest edge, or `None` if the pixel is outside the camera view or "
 "outside the world."
@@ -619,7 +729,7 @@ msgstr ""
 "Abfrage auch bei gescrollter Kamera oder wenn die Welt neben anderen "
 "Welten angedockt ist."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_from_pixel:9 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_from_pixel:10 of
 msgid ""
 "Hex position as `(column, row)`, or `None` if the pixel lies outside the "
 "camera view or outside the world."
@@ -633,19 +743,19 @@ msgstr ""
 "Gibt die Kosten eines Wegs zurück (das erste Hexfeld wird nicht "
 "mitgezählt)."
 
-#: miniworlds.worlds.hex_world.hex_coords.hex_height:4
-#: miniworlds.worlds.hex_world.hex_coords.hex_width:4
-#: miniworlds.worlds.hex_world.hex_pathfinding.get_path_cost:3
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_path_cost:3
-#: miniworlds.worlds.hex_world.hex_world_sensor_manager.HexWorldSensorManager.get_distance_to:9
+#: miniworlds.worlds.hex_world.hex_pathfinding.get_path_cost:4
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_path_cost:4 of
+msgid "A list of tiles, for example the result of `find_path`."
+msgstr "Eine Liste von Kacheln, zum Beispiel das Ergebnis von `find_path`."
+
+#: miniworlds.worlds.hex_world.hex_coords.hex_height:3
+#: miniworlds.worlds.hex_world.hex_coords.hex_width:3
+#: miniworlds.worlds.hex_world.hex_pathfinding.get_path_cost:10
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_path_cost:15
+#: miniworlds.worlds.hex_world.hex_world_sensor_manager.HexWorldSensorManager.get_distance_to:8
 #: of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
 msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
-
-#: miniworlds.worlds.hex_world.hex_pathfinding.get_path_cost:5
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_path_cost:5 of
-msgid "A list of tiles, for example the result of `find_path`."
-msgstr "Eine Liste von Kacheln, zum Beispiel das Ergebnis von `find_path`."
 
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.get_reachable_tiles:1 of
 msgid "Return all hexes reachable within a movement budget."
@@ -666,8 +776,8 @@ msgstr ""
 msgid "Movement budget."
 msgstr "Bewegungsbudget."
 
-#: miniworlds.worlds.hex_world.hex_pathfinding.get_reachable_tiles:12
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_reachable_tiles:14 of
+#: miniworlds.worlds.hex_world.hex_pathfinding.get_reachable_tiles:16
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_reachable_tiles:17 of
 msgid ""
 "The reachable tiles including the start tile, ordered from the cheapest "
 "to the most expensive."
@@ -679,7 +789,7 @@ msgstr ""
 msgid "Return the hex tile under a screen pixel."
 msgstr "Gibt die Hex-Kachel unter einem Bildschirmpixel zurück."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tile_from_pixel:9 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tile_from_pixel:10 of
 msgid ""
 "The registered hex tile under the pixel (the same object as "
 "`world.get_tile(...)`), or `None` if the pixel lies outside the world (no"
@@ -703,7 +813,7 @@ msgstr ""
 "werden übersprungen. Zusammen mit `tile.is_blocking` beantwortet das "
 "Sichtlinien-Fragen."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_line:12 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_line:13 of
 msgid "The tiles from `start` to `end`."
 msgstr "Die Kacheln von `start` bis `end`."
 
@@ -722,8 +832,8 @@ msgstr ""
 "einmal pro Zeilenparität und Radius berechnet, daher sind wiederholte "
 "Abfragen günstig."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_radius:9
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_ring:8 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_radius:8
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_ring:7 of
 msgid "Hex position `(column, row)`, a tile, or an actor."
 msgstr "Hex-Position `(column, row)`, eine Kachel oder ein Actor."
 
@@ -731,11 +841,11 @@ msgstr "Hex-Position `(column, row)`, eine Kachel oder ein Actor."
 msgid "Maximum hex distance (0 includes only the tile itself)."
 msgstr "Maximaler Hex-Abstand (0 enthält nur die Kachel selbst)."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_radius:11 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_radius:12 of
 msgid "If `False`, the tile at `position` is left out."
 msgstr "Bei `False` wird die Kachel an `position` weggelassen."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_radius:13 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_radius:15 of
 msgid ""
 "List of tiles within the radius, ordered from the center outwards in ring"
 " traversal order. Positions outside the world are skipped."
@@ -743,8 +853,8 @@ msgstr ""
 "Liste der Kacheln im Radius, vom Zentrum nach außen in Ring-Reihenfolge "
 "sortiert. Positionen außerhalb der Welt werden übersprungen."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_radius:17
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_ring:15 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_radius:19
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_ring:16 of
 msgid "If `radius` or `position` has the wrong type."
 msgstr "Wenn `radius` oder `position` den falschen Typ hat."
 
@@ -764,7 +874,7 @@ msgstr ""
 msgid "Hex distance."
 msgstr "Hex-Abstand."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_ring:11 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.get_tiles_in_ring:12 of
 msgid ""
 "List of tiles at the given distance, in ring traversal order starting at "
 "the westernmost hex of the ring. Positions outside the world are skipped."
@@ -788,9 +898,9 @@ msgstr ""
 "echt zwischen Start und Ziel; ein blockiertes Ziel kann trotzdem gesehen "
 "werden."
 
-#: miniworlds.worlds.hex_world.hex_pathfinding.has_line_of_sight:7
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.has_line_of_sight:6
-#: miniworlds.worlds.hex_world.hex_world_sensor_manager.HexWorldSensorManager.detect_pixel:2
+#: miniworlds.worlds.hex_world.hex_pathfinding.has_line_of_sight:6
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.has_line_of_sight:20
+#: miniworlds.worlds.hex_world.hex_world_sensor_manager.HexWorldSensorManager.detect_pixel:1
 #: of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
 msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
@@ -807,11 +917,11 @@ msgstr ""
 "Die Hervorhebungen werden im Hintergrund unter den Actors gezeichnet und "
 "bleiben bestehen, bis `clear_highlights` aufgerufen wird."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.highlight_tiles:8 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.highlight_tiles:7 of
 msgid "A single tile or hex position, or a list of them."
 msgstr "Eine einzelne Kachel oder Hex-Position oder eine Liste davon."
 
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.highlight:8
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.highlight:7
 #: miniworlds.worlds.hex_world.hex_world.HexWorld.highlight_tiles:9 of
 msgid "RGB or RGBA color; with RGB a default transparency is used."
 msgstr "RGB- oder RGBA-Farbe; bei RGB wird eine Standard-Transparenz verwendet."
@@ -832,7 +942,7 @@ msgstr ""
 msgid "Convert a hex position to its pixel position."
 msgstr "Rechnet eine Hex-Position in ihre Pixelposition um."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.to_pixel:3 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.to_pixel:4 of
 msgid ""
 "Hex position as `(column, row)`, or a corner/edge key (3-tuple) of this "
 "world, which maps to the corner or edge pixel (e.g. "
@@ -844,15 +954,15 @@ msgstr ""
 "umgerechnet wird. Beispielsweise funktioniert "
 "`world.to_pixel(actor.position)` auch für Actors auf Ecken und Kanten."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.to_pixel:7 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.to_pixel:9 of
 msgid "Reserved for compatibility."
 msgstr "Für Kompatibilität reserviert."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.to_pixel:8 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.to_pixel:11 of
 msgid "Pixel offset added to the converted position."
 msgstr "Pixelversatz, der zur umgerechneten Position addiert wird."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.to_pixel:12 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.to_pixel:15 of
 msgid ""
 "If `position` is neither a `(column, row)` pair nor     a corner/edge key"
 " of this world."
@@ -885,17 +995,29 @@ msgstr ""
 "schneiden kann, wird von einem der Bereiche abgedeckt, während jeder "
 "Bereich auf das sichtbare Fenster begrenzt bleibt."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.view_position_ranges:11 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.view_position_ranges:12 of
 msgid "Camera rectangle in world pixels."
 msgstr "Kamerarechteck in Weltpixeln."
 
-#: miniworlds.worlds.hex_world.hex_world.HexWorld.view_position_ranges:13 of
+#: miniworlds.worlds.hex_world.hex_world.HexWorld.view_position_ranges:14 of
 msgid ""
 "A list of `((min_x, min_y), (max_x, max_y))` position pair ranges, "
 "covering tile, corner, and edge positions."
 msgstr ""
 "Eine Liste von Positionsbereichen `((min_x, min_y), (max_x, max_y))`, die"
 " Kachel-, Ecken- und Kantenpositionen abdecken."
+
+#: ../../source/api/world_hex.md:44
+msgid ""
+"Tiles also provide the inherited attributes `data` (a dictionary for game"
+" data), `terrain` (the value stored under `data[\"terrain\"]`), `cost` "
+"(the nonnegative cost to enter a tile, default 1), and `is_blocking` "
+"(whether the tile blocks pathfinding by default)."
+msgstr ""
+"Felder bieten außerdem die geerbten Attribute `data` (ein Wörterbuch für "
+"Spieldaten), `terrain` (der Wert unter `data[\"terrain\"]`), `cost` "
+"(nichtnegative Kosten für das Betreten des Felds, standardmäßig 1) und "
+"`is_blocking` (ob das Feld bei der Standard-Wegsuche blockiert ist)."
 
 #: miniworlds.worlds.hex_world.hex_tile.HexTile:1 of
 msgid "A hexagonal tile in a HexWorld."
@@ -951,8 +1073,8 @@ msgstr ""
 "`world.get_tile_from_pixel` für eine Abfrage mit Grenzprüfung, die "
 "außerhalb der Welt `None` zurückgibt."
 
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.from_pixel:10
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.from_position:4 of
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.from_pixel:9
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.from_position:3 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_tile.HexTile\\``"
 msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_tile.HexTile\\``"
 
@@ -964,14 +1086,14 @@ msgstr "Erstellt eine Kachel aus einer weltrelativen Position."
 msgid "Return the corner of this hex in the given direction."
 msgstr "Gibt die Ecke dieses Hexfelds in der angegebenen Richtung zurück."
 
-#: miniworlds.worlds.hex_world.hex_corner.HexCorner.from_position:4
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_corner:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_corner.HexCorner\\``"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_corner.HexCorner\\``"
-
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_corner:5 of
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_corner:4 of
 msgid "Corner direction, e.g. `\"no\"`."
 msgstr "Eckenrichtung, z. B. `\"no\"`."
+
+#: miniworlds.worlds.hex_world.hex_corner.HexCorner.from_position:3
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_corner:12 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_corner.HexCorner\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_corner.HexCorner\\``"
 
 #: miniworlds.worlds.hex_world.hex_tile.HexTile.get_distance_to:1 of
 msgid "Return the hex distance (number of steps) to a tile, position, or actor."
@@ -983,14 +1105,14 @@ msgstr ""
 msgid "Return the edge of this hex in the given direction."
 msgstr "Gibt die Kante dieses Hexfelds in der angegebenen Richtung zurück."
 
-#: miniworlds.worlds.hex_world.hex_edge.HexEdge.from_position:4
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_edge:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_edge.HexEdge\\``"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_edge.HexEdge\\``"
-
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_edge:5 of
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_edge:4 of
 msgid "Edge direction, e.g. `\"o\"`."
 msgstr "Kantenrichtung, z. B. `\"o\"`."
+
+#: miniworlds.worlds.hex_world.hex_edge.HexEdge.from_position:3
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_edge:12 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_edge.HexEdge\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_edge.HexEdge\\``"
 
 #: miniworlds.worlds.hex_world.hex_tile.HexTile.get_local_center_coordinate:1
 #: of
@@ -999,16 +1121,16 @@ msgstr ""
 "Gibt den Mittelpunkt-Versatz einer Kachel in lokalen Pixelkoordinaten "
 "zurück."
 
-#: miniworlds.worlds.hex_world.hex_coords.corner_pixel_offset:4
-#: miniworlds.worlds.hex_world.hex_coords.edge_pixel_offset:4
-#: miniworlds.worlds.hex_world.hex_coords.hex_center:9
-#: miniworlds.worlds.hex_world.hex_coords.world_pixel_size:4
-#: miniworlds.worlds.hex_world.hex_corner.HexCorner.to_pixel:4
-#: miniworlds.worlds.hex_world.hex_edge.HexEdge.to_pixel:4
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_local_center_coordinate:4
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.to_center:4
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.to_pixel:4
-#: miniworlds.worlds.hex_world.hex_world_sensor_manager.HexWorldSensorManager.get_destination:3
+#: miniworlds.worlds.hex_world.hex_coords.corner_pixel_offset:3
+#: miniworlds.worlds.hex_world.hex_coords.edge_pixel_offset:3
+#: miniworlds.worlds.hex_world.hex_coords.hex_center:8
+#: miniworlds.worlds.hex_world.hex_coords.world_pixel_size:3
+#: miniworlds.worlds.hex_world.hex_corner.HexCorner.to_pixel:3
+#: miniworlds.worlds.hex_world.hex_edge.HexEdge.to_pixel:3
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_local_center_coordinate:3
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.to_center:3
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.to_pixel:3
+#: miniworlds.worlds.hex_world.hex_world_sensor_manager.HexWorldSensorManager.get_destination:12
 #: of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
@@ -1023,8 +1145,8 @@ msgstr ""
 "Gibt die sechs Eckpixel relativ zur oberen linken Ecke des Hex-"
 "Begrenzungsrechtecks zurück."
 
-#: miniworlds.worlds.hex_world.hex_coords.corner_pixel_points:4
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_local_corner_points:4 of
+#: miniworlds.worlds.hex_world.hex_coords.corner_pixel_points:3
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_local_corner_points:3 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\`\\\\ "
 "\\\\\\[\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
@@ -1040,23 +1162,20 @@ msgstr ""
 "Gibt das benachbarte Hexfeld in einer Richtung zurück, oder `None` am "
 "Rand."
 
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour:3 of
-msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
-" "
-"\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_tile.HexTile\\`\\]`"
-msgstr ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
-" "
-"\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_tile.HexTile\\`\\]`"
-
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour:5 of
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour:4 of
 msgid "One of `\"o\"`, `\"so\"`, `\"sw\"`, `\"w\"`, `\"nw\"`, `\"no\"`."
 msgstr "Eine von `\"o\"`, `\"so\"`, `\"sw\"`, `\"w\"`, `\"nw\"`, `\"no\"`."
 
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour:7 of
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour:6 of
 msgid "If `direction` is not a hex direction."
 msgstr "Wenn `direction` keine Hex-Richtung ist."
+
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour:16 of
+#, fuzzy
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_tile.HexTile\\`"
+" \\| \\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_tile.HexTile\\``"
 
 #: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour_corners:1 of
 msgid "Return the six corners of this hex, clockwise from the top tip."
@@ -1064,9 +1183,9 @@ msgstr ""
 "Gibt die sechs Ecken dieses Hexfelds zurück, im Uhrzeigersinn ab der "
 "oberen Spitze."
 
-#: miniworlds.worlds.hex_world.hex_corner.HexCorner.get_neighbour_corners:7
-#: miniworlds.worlds.hex_world.hex_edge.HexEdge.get_neighbour_corners:3
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour_corners:3 of
+#: miniworlds.worlds.hex_world.hex_corner.HexCorner.get_neighbour_corners:14
+#: miniworlds.worlds.hex_world.hex_edge.HexEdge.get_neighbour_corners:9
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour_corners:10 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\`\\\\ "
 "\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_corner.HexCorner\\`\\]`"
@@ -1080,9 +1199,9 @@ msgstr ""
 "Gibt die sechs Kanten dieses Hexfelds zurück, im Uhrzeigersinn ab der "
 "Nordost-Kante."
 
-#: miniworlds.worlds.hex_world.hex_corner.HexCorner.get_neighbour_edges:5
-#: miniworlds.worlds.hex_world.hex_edge.HexEdge.get_neighbour_edges:6
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour_edges:3 of
+#: miniworlds.worlds.hex_world.hex_corner.HexCorner.get_neighbour_edges:11
+#: miniworlds.worlds.hex_world.hex_edge.HexEdge.get_neighbour_edges:12
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_neighbour_edges:10 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\`\\\\ "
 "\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_edge.HexEdge\\`\\]`"
@@ -1104,7 +1223,7 @@ msgstr ""
 msgid "Returns a mapping of tile positions to pixel coordinates."
 msgstr "Gibt eine Zuordnung von Kachelpositionen zu Pixelkoordinaten zurück."
 
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_position_pixel_dict:4 of
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_position_pixel_dict:3 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\``"
 msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\``"
 
@@ -1125,7 +1244,7 @@ msgstr ""
 "dieselben Kacheln wie `get_neighbour_tiles()` (in Ring- statt "
 "Richtungsreihenfolge)."
 
-#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_tiles_in_radius:9 of
+#: miniworlds.worlds.hex_world.hex_tile.HexTile.get_tiles_in_radius:8 of
 msgid "Maximum hex distance."
 msgstr "Maximaler Hex-Abstand."
 
@@ -1240,6 +1359,12 @@ msgstr "Überschreiben: Start-Winkelversatz für das Layout (z. B. Hex-Rotation)
 msgid "Return the pixel position of the corner."
 msgstr "Gibt die Pixelposition der Ecke zurück."
 
+#: miniworlds.worlds.hex_world.hex_edge.HexEdge:1 of
+msgid "An edge of a hex, shared by two hexes where they meet."
+msgstr ""
+"Eine Kante eines Hexfelds. Wo zwei Felder aneinandergrenzen, teilen sie "
+"sich die Kante."
+
 #: miniworlds.worlds.hex_world.hex_edge.HexEdge:3 of
 msgid ""
 "The edge position is a unique key in doubled cube coordinates: both hexes"
@@ -1286,6 +1411,10 @@ msgstr ""
 #: miniworlds.worlds.hex_world.hex_edge.HexEdge.to_pixel:1 of
 msgid "Return the pixel position of the edge center."
 msgstr "Gibt die Pixelposition des Kantenmittelpunkts zurück."
+
+#: ../../source/api/world_hex.md:64
+msgid "Actor integration and camera"
+msgstr "Actors und Kamera"
 
 #: miniworlds.worlds.hex_world.hex_world_sensor_manager.HexWorldSensorManager:1
 #: of
@@ -1341,22 +1470,22 @@ msgstr ""
 "Berechnet eine neue Position (x, y) ab `start`, indem `distance` "
 "Einheiten in Richtung `direction` (Grad) gegangen wird."
 
-#: miniworlds.worlds.hex_world.hex_world_sensor_manager.HexWorldSensorManager.get_destination:5
+#: miniworlds.worlds.hex_world.hex_world_sensor_manager.HexWorldSensorManager.get_destination:3
 #: of
 msgid "Starting position (x, y)."
 msgstr "Startposition (x, y)."
 
-#: miniworlds.worlds.hex_world.hex_world_sensor_manager.HexWorldSensorManager.get_destination:7
+#: miniworlds.worlds.hex_world.hex_world_sensor_manager.HexWorldSensorManager.get_destination:5
 #: of
 msgid "Direction in degrees (0° = north/up, 90° = east/right)."
 msgstr "Richtung in Grad (0° = Norden/oben, 90° = Osten/rechts)."
 
-#: miniworlds.worlds.hex_world.hex_world_sensor_manager.HexWorldSensorManager.get_destination:9
+#: miniworlds.worlds.hex_world.hex_world_sensor_manager.HexWorldSensorManager.get_destination:7
 #: of
 msgid "Distance to move."
 msgstr "Strecke, die zurückgelegt wird."
 
-#: miniworlds.worlds.hex_world.hex_world_sensor_manager.HexWorldSensorManager.get_destination:12
+#: miniworlds.worlds.hex_world.hex_world_sensor_manager.HexWorldSensorManager.get_destination:10
 #: of
 msgid "New position (x, y)."
 msgstr "Neue Position (x, y)."
@@ -1397,10 +1526,7 @@ msgstr ""
 " `\"o\"`, `\"so\"`, `\"sw\"`, `\"w\"`, `\"nw\"`) werden als Richtungen "
 "akzeptiert und auf ihre Scratch-Grad-Werte abgebildet."
 
-#: miniworlds.worlds.hex_world.hex_coords.cube_destination:3
-#: miniworlds.worlds.hex_world.hex_coords.cube_to_offset:4
-#: miniworlds.worlds.hex_world.hex_coords.to_offset:9
-#: miniworlds.worlds.hex_world.hex_world_position_manager.HexWorldPositionManager.get_size:2
+#: miniworlds.worlds.hex_world.hex_world_position_manager.HexWorldPositionManager.get_size:1
 #: of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
@@ -1418,12 +1544,12 @@ msgstr ""
 "Wandelt einen String-Wert (\"top\", \"left\", \"right\", \"bottom) in "
 "eine Position um"
 
-#: miniworlds.worlds.hex_world.hex_world_position_manager.HexWorldPositionManager.validate_direction:4
+#: miniworlds.worlds.hex_world.hex_world_position_manager.HexWorldPositionManager.validate_direction:5
 #: of
 msgid "The String value (\"top\", \"left\", \"right\", or \"bottom)"
 msgstr "Der String-Wert (\"top\", \"left\", \"right\" oder \"bottom)"
 
-#: miniworlds.worlds.hex_world.hex_world_position_manager.HexWorldPositionManager.validate_direction:6
+#: miniworlds.worlds.hex_world.hex_world_position_manager.HexWorldPositionManager.validate_direction:7
 #: of
 msgid "The position as scratch-style degrees"
 msgstr "Die Position als Scratch-Grad-Wert"
@@ -1452,7 +1578,7 @@ msgstr ""
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~pygame.rect.Rect\\``"
 msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~pygame.rect.Rect\\``"
 
-#: miniworlds.worlds.hex_world.hex_camera_manager.HexCameraManager.get_world_rect:5
+#: miniworlds.worlds.hex_world.hex_camera_manager.HexCameraManager.get_world_rect:4
 #: of
 msgid "A pygame.Rect representing the visible and scrolled world area."
 msgstr ""
@@ -1483,10 +1609,13 @@ msgstr ""
 "Actors auf einer Hex-Kachel werden als Sechsecke statt als Rechtecke "
 "gezeichnet. Actors auf Ecken oder Kanten behalten die rechteckige Form."
 
-#: ../../docstring miniworlds.worlds.hex_world.hex_costume.HexCostume.parent:1
-#: of
+#: miniworlds.worlds.hex_world.hex_costume.HexCostume.parent:1 of
 msgid "the parent of a costume is the associated actor."
 msgstr "Das übergeordnete Element eines Kostüms ist der zugehörige Actor."
+
+#: ../../source/api/world_hex.md:86
+msgid "Geometry and pathfinding functions"
+msgstr "Funktionen für Geometrie und Wegsuche"
 
 #: miniworlds.worlds.hex_world.hex_coords:1 of
 msgid "Coordinate mathematics for hexagonal worlds."
@@ -1525,12 +1654,12 @@ msgstr ""
 "Gibt die Schlüssel der drei Kanten zurück, die an einer Ecke "
 "zusammentreffen."
 
-#: miniworlds.worlds.hex_world.hex_coords.corner_edge_keys:4
-#: miniworlds.worlds.hex_world.hex_coords.corner_neighbour_corner_keys:7
-#: miniworlds.worlds.hex_world.hex_coords.cube_line:8
-#: miniworlds.worlds.hex_world.hex_coords.cube_ring:9
-#: miniworlds.worlds.hex_world.hex_coords.edge_corner_keys:4
-#: miniworlds.worlds.hex_world.hex_coords.edge_neighbour_edge_keys:4 of
+#: miniworlds.worlds.hex_world.hex_coords.corner_edge_keys:3
+#: miniworlds.worlds.hex_world.hex_coords.corner_neighbour_corner_keys:6
+#: miniworlds.worlds.hex_world.hex_coords.cube_line:7
+#: miniworlds.worlds.hex_world.hex_coords.cube_ring:8
+#: miniworlds.worlds.hex_world.hex_coords.edge_corner_keys:3
+#: miniworlds.worlds.hex_world.hex_coords.edge_neighbour_edge_keys:3 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\`\\\\ "
 "\\\\\\[\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
@@ -1566,8 +1695,8 @@ msgstr ""
 "Gibt die Pixelversätze der sechs Hex-Ecken (relativ zum Mittelpunkt) "
 "zurück."
 
-#: miniworlds.worlds.hex_world.hex_coords.corner_pixel_offsets:4
-#: miniworlds.worlds.hex_world.hex_coords.edge_pixel_offsets:4 of
+#: miniworlds.worlds.hex_world.hex_coords.corner_pixel_offsets:3
+#: miniworlds.worlds.hex_world.hex_coords.edge_pixel_offsets:3 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.Dict\\`\\\\ "
 "\\\\\\[\\:py\\:class\\:\\`str\\`\\, "
@@ -1598,20 +1727,15 @@ msgstr ""
 " alle Hexfelder, die sich die Ecke teilen, denselben ganzzahligen "
 "Schlüssel erzeugen."
 
-#: miniworlds.worlds.hex_world.hex_coords.corner_position:7
-#: miniworlds.worlds.hex_world.hex_coords.cube_round:4
-#: miniworlds.worlds.hex_world.hex_coords.direction_vector:4
-#: miniworlds.worlds.hex_world.hex_coords.edge_position:7
-#: miniworlds.worlds.hex_world.hex_coords.offset_to_cube:4
-#: miniworlds.worlds.hex_world.hex_coords.pixel_to_cube:3 of
-msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
-"\\\\\\[\\:py\\:class\\:\\`int\\`\\, \\:py\\:class\\:\\`int\\`\\, "
-"\\:py\\:class\\:\\`int\\`\\]`"
-msgstr ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
-"\\\\\\[\\:py\\:class\\:\\`int\\`\\, \\:py\\:class\\:\\`int\\`\\, "
-"\\:py\\:class\\:\\`int\\`\\]`"
+#: miniworlds.worlds.hex_world.hex_coords.corner_position:6
+#: miniworlds.worlds.hex_world.hex_coords.cube_round:3
+#: miniworlds.worlds.hex_world.hex_coords.direction_vector:3
+#: miniworlds.worlds.hex_world.hex_coords.edge_position:6
+#: miniworlds.worlds.hex_world.hex_coords.offset_to_cube:3
+#: miniworlds.worlds.hex_world.hex_coords.pixel_to_cube:5 of
+#, fuzzy
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_alias\\:\\`f982989cea3237e3\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
 
 #: miniworlds.worlds.hex_world.hex_coords.corner_tile_references:1 of
 msgid "Return `(tile cube, corner direction)` for every hex sharing a corner."
@@ -1629,8 +1753,8 @@ msgstr ""
 "ab und prüft die Teilbarkeit durch drei, findet man die (bis zu) drei "
 "Hexfelder, die die Ecke erreichen, unabhängig von den Weltgrenzen."
 
-#: miniworlds.worlds.hex_world.hex_coords.corner_tile_references:8
-#: miniworlds.worlds.hex_world.hex_coords.edge_tile_references:6 of
+#: miniworlds.worlds.hex_world.hex_coords.corner_tile_references:7
+#: miniworlds.worlds.hex_world.hex_coords.edge_tile_references:5 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\`\\\\ "
 "\\\\\\[\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
@@ -1650,7 +1774,7 @@ msgstr ""
 "Gibt die Hex-Position zurück, die von `start` aus entlang einer Hex-Achse"
 " erreicht wird."
 
-#: miniworlds.worlds.hex_world.hex_coords.cube_destination:5 of
+#: miniworlds.worlds.hex_world.hex_coords.cube_destination:4 of
 msgid "Hex position as `(column, row)`."
 msgstr "Hex-Position als `(Spalte, Zeile)`."
 
@@ -1658,11 +1782,18 @@ msgstr "Hex-Position als `(Spalte, Zeile)`."
 msgid "Neighbor direction, e.g. `\"no\"`."
 msgstr "Nachbarrichtung, z. B. `\"no\"`."
 
-#: miniworlds.worlds.hex_world.hex_coords.cube_destination:7 of
+#: miniworlds.worlds.hex_world.hex_coords.cube_destination:8 of
 msgid "Number of hexes to move."
 msgstr "Anzahl der Hexfelder, die bewegt wird."
 
-#: miniworlds.worlds.hex_world.hex_coords.cube_destination:9 of
+#: miniworlds.worlds.hex_world.hex_coords.cube_destination:10
+#: miniworlds.worlds.hex_world.hex_coords.cube_to_offset:3
+#: miniworlds.worlds.hex_world.hex_coords.to_offset:11 of
+#, fuzzy
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_alias\\:\\`9f351e8cf0c4690b\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\``"
+
+#: miniworlds.worlds.hex_world.hex_coords.cube_destination:11 of
 msgid ""
 "The destination hex position. The destination is not checked against the "
 "world bounds."
@@ -1730,19 +1861,12 @@ msgstr ""
 "Das Zentrum steht zuerst, danach folgen die Ringe von innen nach außen, "
 "jeweils in `cube_ring`-Reihenfolge."
 
-#: miniworlds.worlds.hex_world.hex_coords.disc_offset_deltas:7
-#: miniworlds.worlds.hex_world.hex_coords.neighbour_offset_deltas:8
-#: miniworlds.worlds.hex_world.hex_coords.ring_offset_deltas:8 of
-msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
-"\\\\\\[\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
-"\\\\\\[\\:py\\:class\\:\\`int\\`\\, \\:py\\:class\\:\\`int\\`\\]\\, "
-"\\:py\\:data\\:\\`...\\<Ellipsis\\>\\`\\]`"
-msgstr ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
-"\\\\\\[\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
-"\\\\\\[\\:py\\:class\\:\\`int\\`\\, \\:py\\:class\\:\\`int\\`\\]\\, "
-"\\:py\\:data\\:\\`...\\<Ellipsis\\>\\`\\]`"
+#: miniworlds.worlds.hex_world.hex_coords.disc_offset_deltas:6
+#: miniworlds.worlds.hex_world.hex_coords.neighbour_offset_deltas:7
+#: miniworlds.worlds.hex_world.hex_coords.ring_offset_deltas:7 of
+#, fuzzy
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_alias\\:\\`d192ceb30b63aede\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\``"
 
 #: miniworlds.worlds.hex_world.hex_coords.edge_corner_keys:1 of
 msgid "Return the keys of the two corners at the ends of an edge."
@@ -1852,7 +1976,7 @@ msgstr ""
 "gerundet, daher ist ein Bewegungsschritt immer genau ein Hexfeld. Bei "
 "Gleichstand wird zur nächsthöheren Achse gerundet."
 
-#: miniworlds.worlds.hex_world.hex_coords.nearest_axis_degrees:10 of
+#: miniworlds.worlds.hex_world.hex_coords.nearest_axis_degrees:8 of
 msgid "If `direction` is not a finite number."
 msgstr "Wenn `direction` keine endliche Zahl ist."
 
@@ -1882,7 +2006,7 @@ msgstr ""
 "Gibt die Würfelkoordinaten des Hexfelds zurück, das eine Pixelposition "
 "enthält."
 
-#: miniworlds.worlds.hex_world.hex_coords.pixel_to_cube:5 of
+#: miniworlds.worlds.hex_world.hex_coords.pixel_to_cube:3 of
 msgid ""
 "If `tile_size` is not positive (a zero or negative     tile size would "
 "divide by zero below)."
@@ -1929,7 +2053,7 @@ msgstr ""
 "Positionen auf Ecken und Kanten `world.get_corner(...)` / "
 "`world.get_edge(...)` oder den Sensor-Manager des Actors."
 
-#: miniworlds.worlds.hex_world.hex_coords.to_offset:11 of
+#: miniworlds.worlds.hex_world.hex_coords.to_offset:9 of
 msgid "If `value` is not a `(column, row)` pair of whole numbers."
 msgstr "Wenn `value` kein Paar `(Spalte, Zeile)` mit ganzzahligen Koordinaten ist."
 
@@ -1982,9 +2106,9 @@ msgstr ""
 "Hexfeld blockiert: Der Weg endet auf dem Ziel. Nur die Hexfelder auf dem "
 "Weg müssen passierbar sein."
 
-#: miniworlds.worlds.hex_world.hex_pathfinding.find_nearest:9
-#: miniworlds.worlds.hex_world.hex_pathfinding.find_path:5
-#: miniworlds.worlds.hex_world.hex_pathfinding.get_reachable_tiles:5 of
+#: miniworlds.worlds.hex_world.hex_pathfinding.find_nearest:8
+#: miniworlds.worlds.hex_world.hex_pathfinding.find_path:4
+#: miniworlds.worlds.hex_world.hex_pathfinding.get_reachable_tiles:4 of
 msgid "The hex world."
 msgstr "Die Hex-Welt."
 
@@ -1994,11 +2118,11 @@ msgstr "Die Hex-Welt."
 msgid "Start hex (position, tile, or actor)."
 msgstr "Startfeld (Position, Kachel oder Actor)."
 
-#: miniworlds.worlds.hex_world.hex_pathfinding.find_nearest:14 of
+#: miniworlds.worlds.hex_world.hex_pathfinding.find_nearest:18 of
 msgid "Optional budget; targets that cost more are ignored."
 msgstr "Optionales Budget; Ziele, die mehr kosten, werden ignoriert."
 
-#: miniworlds.worlds.hex_world.hex_pathfinding.find_nearest:15 of
+#: miniworlds.worlds.hex_world.hex_pathfinding.find_nearest:20 of
 msgid "If `True`, the start hex itself can be the target."
 msgstr "Wenn `True`, kann das Startfeld selbst das Ziel sein."
 
@@ -2006,11 +2130,11 @@ msgstr "Wenn `True`, kann das Startfeld selbst das Ziel sein."
 msgid "Return the cheapest path between two hexes (A*)."
 msgstr "Gibt den günstigsten Weg zwischen zwei Hexfeldern zurück (A*)."
 
-#: miniworlds.worlds.hex_world.hex_pathfinding.find_path:7 of
+#: miniworlds.worlds.hex_world.hex_pathfinding.find_path:8 of
 msgid "Goal hex (position, tile, or actor)."
 msgstr "Zielfeld (Position, Kachel oder Actor)."
 
-#: miniworlds.worlds.hex_world.hex_pathfinding.find_path:8 of
+#: miniworlds.worlds.hex_world.hex_pathfinding.find_path:10 of
 msgid ""
 "Optional `blocked(tile) -> bool`; replaces the default rule (tile flag or"
 " blocking actor)."
@@ -2018,7 +2142,7 @@ msgstr ""
 "Optionales `blocked(tile) -> bool`; ersetzt die Standardregel (Kachel-"
 "Flag oder blockierender Actor)."
 
-#: miniworlds.worlds.hex_world.hex_pathfinding.find_path:10 of
+#: miniworlds.worlds.hex_world.hex_pathfinding.find_path:13 of
 msgid ""
 "Optional `cost(tile) -> float` for entering a tile; replaces `tile.cost`."
 " Costs must not be negative."
@@ -2026,11 +2150,11 @@ msgstr ""
 "Optionales `cost(tile) -> float` für das Betreten einer Kachel; ersetzt "
 "`tile.cost`. Kosten dürfen nicht negativ sein."
 
-#: miniworlds.worlds.hex_world.hex_pathfinding.find_path:12 of
+#: miniworlds.worlds.hex_world.hex_pathfinding.find_path:16 of
 msgid "Optional budget; paths that cost more are not returned."
 msgstr "Optionales Budget; Wege, die mehr kosten, werden nicht zurückgegeben."
 
-#: miniworlds.worlds.hex_world.hex_pathfinding.find_path:13 of
+#: miniworlds.worlds.hex_world.hex_pathfinding.find_path:18 of
 msgid ""
 "Cheapest step cost, used to speed up the search. Only needed together "
 "with a custom `cost`; a too large value can return a path that is not the"
@@ -2040,7 +2164,7 @@ msgstr ""
 "einer eigenen `cost`-Funktion nötig; ein zu großer Wert kann einen Weg "
 "liefern, der nicht der günstigste ist."
 
-#: miniworlds.worlds.hex_world.hex_pathfinding.find_path:17 of
+#: miniworlds.worlds.hex_world.hex_pathfinding.find_path:23 of
 msgid ""
 "The tiles from start to goal, both included, or an empty list if the goal"
 " is blocked, unreachable, or too expensive."
@@ -2066,7 +2190,7 @@ msgstr ""
 "Gibt alle Hexfelder zurück, die innerhalb eines Bewegungsbudgets "
 "erreichbar sind (Dijkstra)."
 
-#: miniworlds.worlds.hex_world.hex_pathfinding.get_reachable_tiles:7 of
+#: miniworlds.worlds.hex_world.hex_pathfinding.get_reachable_tiles:8 of
 msgid "Movement budget; with default costs this is the number of steps."
 msgstr "Bewegungsbudget; mit Standardkosten ist das die Anzahl der Schritte."
 
@@ -2082,168 +2206,6 @@ msgstr ""
 "Es zählen nur die Hexfelder echt zwischen Start und Ziel, daher kann ein "
 "blockiertes Ziel (zum Beispiel ein Gegner, der sein eigenes Hexfeld "
 "blockiert) gesehen werden."
-
-#: ../../source/api/world_hex.md:3
-msgid ""
-"Start with the [Hex Worlds tutorial](../tutorial/hex_world.md) for "
-"runnable examples or the [board game "
-"pattern](../patterns/hex_world_catan.md) for an example that combines "
-"tiles, corners, and edges."
-msgstr ""
-"Im [Tutorial zu Hex-Welten](../tutorial/hex_world.md) findest du "
-"ausführbare Beispiele. Das "
-"[Brettspielbeispiel](../patterns/hex_world_catan.md) kombiniert Felder, "
-"Ecken und Kanten."
-
-#: ../../source/api/world_hex.md:7
-msgid "Common operations"
-msgstr "Häufige Aufgaben"
-
-#: ../../source/api/world_hex.md
-msgid "Task"
-msgstr "Aufgabe"
-
-#: ../../source/api/world_hex.md
-msgid "API"
-msgstr "API"
-
-#: ../../source/api/world_hex.md
-msgid "Look up a tile by grid position"
-msgstr "Feld über seine Rasterposition abfragen"
-
-#: ../../source/api/world_hex.md
-msgid "`world.get_tile((column, row))`"
-msgstr "`world.get_tile((column, row))`"
-
-#: ../../source/api/world_hex.md
-msgid "Pick a tile, corner, or edge under the mouse"
-msgstr "Feld, Ecke oder Kante mit der Maus auswählen"
-
-#: ../../source/api/world_hex.md
-msgid "`get_tile_from_pixel`, `get_corner_from_pixel`, `get_edge_from_pixel`"
-msgstr "`get_tile_from_pixel`, `get_corner_from_pixel`, `get_edge_from_pixel`"
-
-#: ../../source/api/world_hex.md
-msgid "Find a neighbor, corner, or edge of a tile"
-msgstr "Nachbarfeld, Ecke oder Kante eines Felds abfragen"
-
-#: ../../source/api/world_hex.md
-msgid ""
-"`tile.get_neighbour(direction)`, `tile.get_corner(direction)`, "
-"`tile.get_edge(direction)`"
-msgstr ""
-"`tile.get_neighbour(direction)`, `tile.get_corner(direction)`, "
-"`tile.get_edge(direction)`"
-
-#: ../../source/api/world_hex.md
-msgid "Measure distance and get a set of nearby tiles"
-msgstr "Entfernung messen und Felder in der Umgebung ermitteln"
-
-#: ../../source/api/world_hex.md
-msgid "`get_distance`, `get_tiles_in_radius`, `get_tiles_in_ring`"
-msgstr "`get_distance`, `get_tiles_in_radius`, `get_tiles_in_ring`"
-
-#: ../../source/api/world_hex.md
-msgid "Plan movement with obstacles and a budget"
-msgstr "Bewegung mit Hindernissen und einem Budget planen"
-
-#: ../../source/api/world_hex.md
-msgid "`find_path`, `get_reachable_tiles`, `find_nearest`, `get_path_cost`"
-msgstr "`find_path`, `get_reachable_tiles`, `find_nearest`, `get_path_cost`"
-
-#: ../../source/api/world_hex.md
-msgid "Test a straight line for blockers"
-msgstr "Gerade Linie auf Hindernisse prüfen"
-
-#: ../../source/api/world_hex.md
-msgid "`get_tiles_in_line`, `has_line_of_sight`"
-msgstr "`get_tiles_in_line`, `has_line_of_sight`"
-
-#: ../../source/api/world_hex.md
-msgid "Display or remove tile overlays"
-msgstr "Feldmarkierungen anzeigen oder entfernen"
-
-#: ../../source/api/world_hex.md
-msgid ""
-"`highlight_tiles`, `clear_highlights`, `tile.highlight()`, "
-"`tile.clear_highlight()`"
-msgstr ""
-"`highlight_tiles`, `clear_highlights`, `tile.highlight()`, "
-"`tile.clear_highlight()`"
-
-#: ../../source/api/world_hex.md:19
-msgid "World and board elements"
-msgstr "Welt und Spielfeldelemente"
-
-#: ../../source/api/world_hex.md:21
-msgid ""
-"`world.tiles`, `world.corners`, and `world.edges` map positions to their "
-"registered objects. Tile positions are `(column, row)` pairs. Corners and"
-" edges use three-number keys. Keep separate dictionaries for corners and "
-"edges because a key can occur in both."
-msgstr ""
-"`world.tiles`, `world.corners` und `world.edges` ordnen Positionen die "
-"registrierten Objekte zu. Feldpositionen sind Paare der Form `(Spalte, "
-"Zeile)`. Ecken und Kanten verwenden Schlüssel aus drei Zahlen. Führe "
-"getrennte Wörterbücher für Ecken und Kanten, weil ein Schlüssel in beiden"
-" vorkommen kann."
-
-#: ../../source/api/world_hex.md:26
-msgid ""
-"If a key occurs in both, actor placement and `world.to_pixel(key)` "
-"resolve it as a corner. To get the midpoint of a specific edge, use "
-"`edge.to_pixel()`. The [board game "
-"example](../patterns/hex_world_catan.md) draws roads between the two "
-"corner objects returned by `edge.get_neighbour_corners()`."
-msgstr ""
-"Wenn ein Schlüssel in beiden vorkommt, verwenden die Platzierung eines "
-"Actors und `world.to_pixel(key)` die Ecke. Mit `edge.to_pixel()` erhältst"
-" du den Mittelpunkt einer bestimmten Kante. Das "
-"[Brettspielbeispiel](../patterns/hex_world_catan.md) zeichnet Straßen "
-"zwischen den beiden Ecken, die `edge.get_neighbour_corners()` liefert."
-
-#: ../../source/api/world_hex.md:32
-msgid ""
-"For a sparse board, create the world with `empty=True`. Add the tiles "
-"with `add_tile_to_world(position)`, then register any needed vertices and"
-" sides with `add_corner_to_world(position, direction)` and "
-"`add_edge_to_world(position, direction)`. To use corner or edge picking, "
-"register all six corners and edges for each tile. Shared vertices and "
-"sides are merged by position."
-msgstr ""
-"Erstelle die Welt für ein Spielfeld mit Lücken mit `empty=True`. Füge die"
-" Felder mit `add_tile_to_world(position)` hinzu. Registriere dann die "
-"benötigten Ecken mit `add_corner_to_world(position, direction)` und "
-"Kanten mit `add_edge_to_world(position, direction)`. Um Ecken und Kanten "
-"mit der Maus auszuwählen, registriere alle sechs Ecken und Kanten pro "
-"Feld. Gemeinsame Ecken und Kanten werden anhand ihrer Position "
-"zusammengeführt."
-
-#: ../../source/api/world_hex.md:44
-msgid ""
-"Tiles also provide the inherited attributes `data` (a dictionary for game"
-" data), `terrain` (the value stored under `data[\"terrain\"]`), `cost` "
-"(the nonnegative cost to enter a tile, default 1), and `is_blocking` "
-"(whether the tile blocks pathfinding by default)."
-msgstr ""
-"Felder bieten außerdem die geerbten Attribute `data` (ein Wörterbuch für "
-"Spieldaten), `terrain` (der Wert unter `data[\"terrain\"]`), `cost` "
-"(nichtnegative Kosten für das Betreten des Felds, standardmäßig 1) und "
-"`is_blocking` (ob das Feld bei der Standard-Wegsuche blockiert ist)."
-
-#: miniworlds.worlds.hex_world.hex_edge.HexEdge:1 of
-msgid "An edge of a hex, shared by two hexes where they meet."
-msgstr ""
-"Eine Kante eines Hexfelds. Wo zwei Felder aneinandergrenzen, teilen sie "
-"sich die Kante."
-
-#: ../../source/api/world_hex.md:64
-msgid "Actor integration and camera"
-msgstr "Actors und Kamera"
-
-#: ../../source/api/world_hex.md:86
-msgid "Geometry and pathfinding functions"
-msgstr "Funktionen für Geometrie und Wegsuche"
 
 #~ msgid "The nearest corner."
 #~ msgstr ""
@@ -2331,3 +2293,33 @@ msgstr "Funktionen für Geometrie und Wegsuche"
 #~ " actor."
 #~ msgstr ""
 
+#~ msgid ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
+#~ " "
+#~ "\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_tile.HexTile\\`\\]`"
+#~ msgstr ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
+#~ " "
+#~ "\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.worlds.hex\\_world.hex\\_tile.HexTile\\`\\]`"
+
+#~ msgid ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\"
+#~ " \\\\\\[\\:py\\:class\\:\\`int\\`\\, "
+#~ "\\:py\\:class\\:\\`int\\`\\, \\:py\\:class\\:\\`int\\`\\]`"
+#~ msgstr ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\"
+#~ " \\\\\\[\\:py\\:class\\:\\`int\\`\\, "
+#~ "\\:py\\:class\\:\\`int\\`\\, \\:py\\:class\\:\\`int\\`\\]`"
+
+#~ msgid ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\"
+#~ " \\\\\\[\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
+#~ "\\\\\\[\\:py\\:class\\:\\`int\\`\\, "
+#~ "\\:py\\:class\\:\\`int\\`\\]\\, "
+#~ "\\:py\\:data\\:\\`...\\<Ellipsis\\>\\`\\]`"
+#~ msgstr ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\"
+#~ " \\\\\\[\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
+#~ "\\\\\\[\\:py\\:class\\:\\`int\\`\\, "
+#~ "\\:py\\:class\\:\\`int\\`\\]\\, "
+#~ "\\:py\\:data\\:\\`...\\<Ellipsis\\>\\`\\]`"

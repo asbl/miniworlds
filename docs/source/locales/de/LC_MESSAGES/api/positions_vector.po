@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-22 11:48+0200\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: gpt-po v1.1.1\n"
 "Language: de\n"
@@ -38,9 +38,9 @@ msgstr "Unterstützt Rechenoperationen mit anderen Vectors und mit 2D-Tupeln."
 #: miniworlds.positions.vector.Vector:6
 #: miniworlds.positions.vector.Vector.angle_to:10
 #: miniworlds.positions.vector.Vector.distance_to:10
-#: miniworlds.positions.vector.Vector.from_actor_and_position:11
+#: miniworlds.positions.vector.Vector.from_actor_and_position:12
 #: miniworlds.positions.vector.Vector.from_actor_direction:10
-#: miniworlds.positions.vector.Vector.from_actors:11
+#: miniworlds.positions.vector.Vector.from_actors:12
 #: miniworlds.positions.vector.Vector.from_direction:12
 #: miniworlds.positions.vector.Vector.from_position:10
 #: miniworlds.positions.vector.Vector.limit:10
@@ -65,17 +65,22 @@ msgstr "Erzeugt einen 2D-Vektor."
 msgid "Parameters"
 msgstr "Parameter"
 
-#: miniworlds.positions.vector.Vector.__init__:3 of
+#: miniworlds.positions.vector.Vector.__init__:4 of
 msgid "Horizontal component."
 msgstr "Horizontale Komponente."
 
-#: miniworlds.positions.vector.Vector.__init__:4 of
+#: miniworlds.positions.vector.Vector.__init__:6 of
 msgid "Vertical component."
 msgstr "Vertikale Komponente."
 
 #: miniworlds.positions.vector.Vector.add_to_position:1 of
 msgid "Add the vector to a position."
 msgstr "Addiert den Vektor zu einer Position."
+
+#: miniworlds.positions.vector.Vector.add_to_position:4
+#: miniworlds.positions.vector.Vector.from_position:4 of
+msgid "Position as `(x, y)`."
+msgstr "Position als `(x, y)`."
 
 #: ../../source/api/positions_vector.md
 #: miniworlds.positions.vector.Vector.angle_to
@@ -90,19 +95,14 @@ msgstr "Addiert den Vektor zu einer Position."
 msgid "Return type"
 msgstr "Rückgabetyp"
 
-#: miniworlds.positions.vector.Vector.add_to_position:3
-#: miniworlds.positions.vector.Vector.to_position:4 of
+#: miniworlds.positions.vector.Vector.add_to_position:6
+#: miniworlds.positions.vector.Vector.to_position:3 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
 "\\\\\\[\\:py\\:class\\:\\`float\\`\\, \\:py\\:class\\:\\`float\\`\\]`"
 msgstr ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
 "\\\\\\[\\:py\\:class\\:\\`float\\`\\, \\:py\\:class\\:\\`float\\`\\]`"
-
-#: miniworlds.positions.vector.Vector.add_to_position:5
-#: miniworlds.positions.vector.Vector.from_position:5 of
-msgid "Position as `(x, y)`."
-msgstr "Position als `(x, y)`."
 
 #: ../../source/api/positions_vector.md
 #: miniworlds.positions.vector.Vector.angle_to
@@ -141,18 +141,18 @@ msgstr "float"
 msgid "Compute the angle to another vector or position."
 msgstr "Berechnet den Winkel zu einem anderen Vektor oder zu einer Position."
 
-#: miniworlds.positions.vector.Vector.angle_to:3
-#: miniworlds.positions.vector.Vector.distance_to:3
-#: miniworlds.positions.vector.Vector.dot:3
+#: miniworlds.positions.vector.Vector.angle_to:4
+#: miniworlds.positions.vector.Vector.distance_to:4 of
+msgid "A Vector or tuple."
+msgstr "Ein Vector oder Tupel."
+
+#: miniworlds.positions.vector.Vector.angle_to:6
+#: miniworlds.positions.vector.Vector.distance_to:6
+#: miniworlds.positions.vector.Vector.dot:6
 #: miniworlds.positions.vector.Vector.length:3
 #: miniworlds.positions.vector.Vector.to_direction:3 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
 msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
-
-#: miniworlds.positions.vector.Vector.angle_to:5
-#: miniworlds.positions.vector.Vector.distance_to:5 of
-msgid "A Vector or tuple."
-msgstr "Ein Vector oder Tupel."
 
 #: miniworlds.positions.vector.Vector.angle_to:7 of
 msgid "Angle in degrees between 0 and 180."
@@ -172,7 +172,7 @@ msgstr "Der Abstand als Float."
 msgid "Compute the dot product."
 msgstr "Berechnet das Skalarprodukt."
 
-#: miniworlds.positions.vector.Vector.dot:5 of
+#: miniworlds.positions.vector.Vector.dot:4 of
 msgid "The other Vector."
 msgstr "Der andere Vector."
 
@@ -184,13 +184,7 @@ msgstr "Skalarprodukt als Float."
 msgid "Create a vector from an actor center to a target position."
 msgstr "Erzeugt einen Vektor vom Actor-Mittelpunkt zu einer Zielposition."
 
-#: miniworlds.positions.vector.Vector.from_actor_and_position:3
-#: miniworlds.positions.vector.Vector.from_actor_direction:3
-#: miniworlds.positions.vector.Vector.from_actors:3 of
-msgid ":sphinx_autodoc_typehints_type:`Vector`"
-msgstr ":sphinx_autodoc_typehints_type:`Vector`"
-
-#: miniworlds.positions.vector.Vector.from_actor_and_position:5 of
+#: miniworlds.positions.vector.Vector.from_actor_and_position:4 of
 msgid "The start actor."
 msgstr "Der Start-Actor."
 
@@ -198,7 +192,20 @@ msgstr "Der Start-Actor."
 msgid "Target position as `(x, y)`."
 msgstr "Zielposition als `(x, y)`."
 
-#: miniworlds.positions.vector.Vector.from_actor_and_position:8 of
+#: miniworlds.positions.vector.Vector.from_actor_and_position:8
+#: miniworlds.positions.vector.Vector.from_actor_direction:6
+#: miniworlds.positions.vector.Vector.from_actors:8
+#: miniworlds.positions.vector.Vector.from_direction:8
+#: miniworlds.positions.vector.Vector.from_position:6
+#: miniworlds.positions.vector.Vector.from_positions:8
+#: miniworlds.positions.vector.Vector.get_normal:3
+#: miniworlds.positions.vector.Vector.limit:6
+#: miniworlds.positions.vector.Vector.normalize:3
+#: miniworlds.positions.vector.Vector.rotate:6 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.positions.vector.Vector\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.positions.vector.Vector\\``"
+
+#: miniworlds.positions.vector.Vector.from_actor_and_position:9 of
 msgid "A vector equal to `pos - t1.center`."
 msgstr "Ein Vektor, der `pos - t1.center` entspricht."
 
@@ -206,7 +213,7 @@ msgstr "Ein Vektor, der `pos - t1.center` entspricht."
 msgid "Create a unit vector from an actor direction."
 msgstr "Erzeugt einen Einheitsvektor aus der Richtung eines Actors."
 
-#: miniworlds.positions.vector.Vector.from_actor_direction:5 of
+#: miniworlds.positions.vector.Vector.from_actor_direction:4 of
 msgid "Actor whose direction is used."
 msgstr "Actor, dessen Richtung verwendet wird."
 
@@ -218,7 +225,7 @@ msgstr "Ein Einheitsvektor, der in die Actor-Richtung zeigt."
 msgid "Create a vector from one actor to another actor."
 msgstr "Erzeugt einen Vektor von einem Actor zu einem anderen Actor."
 
-#: miniworlds.positions.vector.Vector.from_actors:5 of
+#: miniworlds.positions.vector.Vector.from_actors:4 of
 msgid "Start actor."
 msgstr "Start-Actor."
 
@@ -226,7 +233,7 @@ msgstr "Start-Actor."
 msgid "Target actor."
 msgstr "Ziel-Actor."
 
-#: miniworlds.positions.vector.Vector.from_actors:8 of
+#: miniworlds.positions.vector.Vector.from_actors:9 of
 msgid "A vector equal to `t2.center - t1.center`."
 msgstr "Ein Vektor, der `t2.center - t1.center` entspricht."
 
@@ -234,17 +241,7 @@ msgstr "Ein Vektor, der `t2.center - t1.center` entspricht."
 msgid "Create a unit vector from a Miniworlds direction."
 msgstr "Erzeugt einen Einheitsvektor aus einer Miniworlds-Richtung."
 
-#: miniworlds.positions.vector.Vector.from_direction:3
-#: miniworlds.positions.vector.Vector.from_position:3
-#: miniworlds.positions.vector.Vector.from_positions:3
-#: miniworlds.positions.vector.Vector.get_normal:3
-#: miniworlds.positions.vector.Vector.limit:3
-#: miniworlds.positions.vector.Vector.normalize:3
-#: miniworlds.positions.vector.Vector.rotate:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.positions.vector.Vector\\``"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.positions.vector.Vector\\``"
-
-#: miniworlds.positions.vector.Vector.from_direction:5 of
+#: miniworlds.positions.vector.Vector.from_direction:4 of
 msgid ""
 "Direction in Miniworlds convention. Common values are `0` or `\"up\"`, "
 "`90` or `\"right\"`, `-90` or `\"left\"`, and `180` or `\"down\"`."
@@ -269,7 +266,7 @@ msgstr "Ein neuer Vector mit denselben x- und y-Komponenten."
 msgid "Create a vector pointing from `p1` to `p2`."
 msgstr "Erzeugt einen Vektor, der von `p1` nach `p2` zeigt."
 
-#: miniworlds.positions.vector.Vector.from_positions:5 of
+#: miniworlds.positions.vector.Vector.from_positions:4 of
 msgid "Start position as `(x, y)`."
 msgstr "Startposition als `(x, y)`."
 
@@ -277,7 +274,7 @@ msgstr "Startposition als `(x, y)`."
 msgid "End position as `(x, y)`."
 msgstr "Endposition als `(x, y)`."
 
-#: miniworlds.positions.vector.Vector.from_positions:8 of
+#: miniworlds.positions.vector.Vector.from_positions:9 of
 msgid "Vector equal to `p2 - p1`."
 msgstr "Vektor, der `p2 - p1` entspricht."
 
@@ -285,7 +282,7 @@ msgstr "Vektor, der `p2 - p1` entspricht."
 msgid "Return a vector perpendicular to this one."
 msgstr "Gibt einen Vektor zurück, der senkrecht zu diesem Vektor steht."
 
-#: miniworlds.positions.vector.Vector.get_normal:5 of
+#: miniworlds.positions.vector.Vector.get_normal:4 of
 msgid "A new Vector rotated 90° counter-clockwise."
 msgstr "Ein neuer Vector, der um 90° gegen den Uhrzeigersinn gedreht ist."
 
@@ -293,7 +290,7 @@ msgstr "Ein neuer Vector, der um 90° gegen den Uhrzeigersinn gedreht ist."
 msgid "Return the Euclidean length of the vector."
 msgstr "Gibt die euklidische Länge des Vektors zurück."
 
-#: miniworlds.positions.vector.Vector.length:5 of
+#: miniworlds.positions.vector.Vector.length:4 of
 msgid "Length as a float."
 msgstr "Länge als Float."
 
@@ -301,7 +298,7 @@ msgstr "Länge als Float."
 msgid "Cap the vector length without changing its direction."
 msgstr "Begrenzt die Vektorlänge, ohne seine Richtung zu ändern."
 
-#: miniworlds.positions.vector.Vector.limit:5 of
+#: miniworlds.positions.vector.Vector.limit:4 of
 msgid "Maximum allowed length."
 msgstr "Maximal erlaubte Länge."
 
@@ -314,19 +311,16 @@ msgstr "Der Vektor selbst."
 msgid "Multiply by a scalar or compute a dot product."
 msgstr "Multipliziert mit einem Skalar oder berechnet ein Skalarprodukt."
 
-#: miniworlds.positions.vector.Vector.multiply:3 of
-msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Union\\`\\\\ "
-"\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.positions.vector.Vector\\`\\, "
-"\\:py\\:class\\:\\`float\\`\\]`"
-msgstr ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Union\\`\\\\ "
-"\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.positions.vector.Vector\\`\\, "
-"\\:py\\:class\\:\\`float\\`\\]`"
-
-#: miniworlds.positions.vector.Vector.multiply:5 of
+#: miniworlds.positions.vector.Vector.multiply:4 of
 msgid "Scalar value or another `Vector`."
 msgstr "Skalarwert oder ein anderer `Vector`."
+
+#: miniworlds.positions.vector.Vector.multiply:6 of
+#, fuzzy
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.positions.vector.Vector\\`"
+" \\| \\:py\\:class\\:\\`float\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.positions.vector.Vector\\``"
 
 #: miniworlds.positions.vector.Vector.multiply:7 of
 msgid "A scaled `Vector` for scalar input, or a dot product for vectors."
@@ -338,7 +332,7 @@ msgstr ""
 msgid "Normalize the vector to length 1 in-place."
 msgstr "Normalisiert den Vektor direkt auf die Länge 1."
 
-#: miniworlds.positions.vector.Vector.normalize:5 of
+#: miniworlds.positions.vector.Vector.normalize:4 of
 msgid "The vector itself. A zero-length vector is returned unchanged."
 msgstr "Der Vektor selbst. Ein Vektor der Länge 0 wird unverändert zurückgegeben."
 
@@ -346,7 +340,7 @@ msgstr "Der Vektor selbst. Ein Vektor der Länge 0 wird unverändert zurückgege
 msgid "Rotate the vector in-place."
 msgstr "Dreht den Vektor an Ort und Stelle."
 
-#: miniworlds.positions.vector.Vector.rotate:5 of
+#: miniworlds.positions.vector.Vector.rotate:4 of
 msgid "Rotation angle in degrees."
 msgstr "Drehwinkel in Grad."
 
@@ -354,7 +348,7 @@ msgstr "Drehwinkel in Grad."
 msgid "Convert the vector to a Miniworlds direction."
 msgstr "Wandelt den Vektor in eine Miniworlds-Richtung um."
 
-#: miniworlds.positions.vector.Vector.to_direction:5 of
+#: miniworlds.positions.vector.Vector.to_direction:4 of
 msgid "Direction in degrees. Returns `0` for a zero-length vector."
 msgstr "Richtung in Grad. Gibt bei einem Vektor der Länge 0 den Wert `0` zurück."
 
@@ -377,3 +371,16 @@ msgstr "Die y-Komponente des Vektors."
 #~ ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.positions.vector.Vector\\`"
 #~ " \\| \\:py\\:class\\:\\`float\\``"
 
+#~ msgid ":sphinx_autodoc_typehints_type:`Vector`"
+#~ msgstr ":sphinx_autodoc_typehints_type:`Vector`"
+
+#~ msgid ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Union\\`\\\\"
+#~ " "
+#~ "\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.positions.vector.Vector\\`\\,"
+#~ " \\:py\\:class\\:\\`float\\`\\]`"
+#~ msgstr ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Union\\`\\\\"
+#~ " "
+#~ "\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.positions.vector.Vector\\`\\,"
+#~ " \\:py\\:class\\:\\`float\\`\\]`"

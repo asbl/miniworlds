@@ -215,7 +215,7 @@ async def benchmark_dense_canvas_updates() -> list[dict]:
         measurements.append(_measurement(
             f"pyodide dense canvas {mode}", sum(frame_times), len(frame_times)
         ))
-        outputs.append(pygame.image.tostring(world.app.window.surface, "RGB"))
+        outputs.append(pygame.image.tobytes(world.app.window.surface, "RGB"))
     assert outputs[0] == outputs[1], "adaptive redraw changed canvas pixels"
     return measurements
 

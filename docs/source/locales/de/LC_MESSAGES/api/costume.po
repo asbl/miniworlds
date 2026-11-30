@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-17 05:53+0200\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: gpt-po v1.1.1\n"
 "Language: de\n"
@@ -25,11 +25,11 @@ msgstr "Actor > Kostüm"
 
 #: ../../source/api/costume.md:3
 msgid ""
-"A `Costume` is a child class of `Appearance`. Most methods and attributes "
-"are inherited from the `Appearance` base class."
+"A `Costume` is a child class of `Appearance`. Most methods and attributes"
+" are inherited from the `Appearance` base class."
 msgstr ""
-"Ein `Costume` ist eine Unterklasse von `Appearance`. Die meisten Methoden "
-"und Attribute werden von der Basisklasse `Appearance` geerbt."
+"Ein `Costume` ist eine Unterklasse von `Appearance`. Die meisten Methoden"
+" und Attribute werden von der Basisklasse `Appearance` geerbt."
 
 #: ../../source/api/costume.md:7
 msgid "API Reference"
@@ -43,11 +43,12 @@ msgstr "Index, Aussehen oder Farbe."
 #: miniworlds.appearances.costume.Costume:3 of
 #, fuzzy
 msgid ""
-"A costume contains one or more images and defines how an actor looks. You "
-"can switch images in a costume to animate the actor."
+"A costume contains one or more images and defines how an actor looks. You"
+" can switch images in a costume to animate the actor."
 msgstr ""
-"Jeder Actor hat ein Kostüm, das das \"Aussehen\" des Actors definiert. Sie "
-"können die Bilder in einem Kostüm wechseln, um den Actor zu animieren."
+"Jeder Actor hat ein Kostüm, das das \"Aussehen\" des Actors definiert. "
+"Sie können die Bilder in einem Kostüm wechseln, um den Actor zu "
+"animieren."
 
 #: ../../source/api/costume.md miniworlds.appearances.costume.Costume.set_image
 #: of
@@ -55,15 +56,15 @@ msgstr ""
 msgid "Parameters"
 msgstr "Parameter"
 
-#: miniworlds.appearances.costume.Costume:6 of
+#: miniworlds.appearances.costume.Costume:7 of
 msgid "Optional actor to attach the costume to."
 msgstr ""
 
-#: miniworlds.appearances.costume.Costume:7 of
+#: miniworlds.appearances.costume.Costume:9 of
 msgid "Optional image path, surface, color tuple, or list of image sources."
 msgstr ""
 
-#: miniworlds.appearances.costume.Costume:11
+#: miniworlds.appearances.costume.Costume:13
 #: miniworlds.appearances.costume.Costume.info_overlay:4
 #: miniworlds.appearances.costume.Costume.set_image:10 of
 msgid "Examples"
@@ -78,8 +79,8 @@ msgstr "Wendet nach der Konstruktion die Standardwerte von Actor und Welt an."
 msgid "Return type"
 msgstr ""
 
-#: miniworlds.appearances.costume.Costume.bind_to_actor:2 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#: miniworlds.appearances.costume.Costume.bind_to_actor:1 of
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
 #: miniworlds.appearances.costume.Costume.get_manager:1 of
@@ -108,7 +109,7 @@ msgstr ""
 msgid "Mark rendering as dirty after an origin change."
 msgstr "Markiert Rendering nach einer Ursprungsänderung als dirty."
 
-#: ../../docstring miniworlds.appearances.costume.Costume.parent:1 of
+#: miniworlds.appearances.costume.Costume.parent:1 of
 msgid "the parent of a costume is the associated actor."
 msgstr "Das übergeordnete Element eines Kostüms ist der zugehörige Actor."
 
@@ -119,7 +120,8 @@ msgstr "Markiert skalierungsabhängiges Rendering als dirty."
 #: miniworlds.appearances.costume.Costume.rotated:1 of
 msgid "Mark rotation-dependent rendering as dirty after actor rotation."
 msgstr ""
-"Markiert rotationsabhängiges Rendering nach einer Actor-Rotation als dirty."
+"Markiert rotationsabhängiges Rendering nach einer Actor-Rotation als "
+"dirty."
 
 #: miniworlds.appearances.costume.Costume.set_dirty:1 of
 msgid "Set dirty flags and keep actor rect/mask caches in sync."
@@ -129,14 +131,14 @@ msgstr "Setzt Dirty-Flags und hält Actor-Rect-/Masken-Caches synchron."
 msgid "Select the active costume image."
 msgstr ""
 
-#: miniworlds.appearances.costume.Costume.set_image:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
-msgstr ""
-
-#: miniworlds.appearances.costume.Costume.set_image:5 of
+#: miniworlds.appearances.costume.Costume.set_image:4 of
 #, fuzzy
 msgid "Image index, appearance, or color tuple."
 msgstr "Index, Aussehen oder Farbe."
+
+#: miniworlds.appearances.costume.Costume.set_image:6 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
+msgstr ""
 
 #: miniworlds.appearances.costume.Costume.set_image of
 msgid "Returns"
@@ -150,8 +152,12 @@ msgstr "Wahr, wenn das Bild existiert"
 #: miniworlds.appearances.costume.Costume.visibility_changed:1 of
 msgid "Mark full rendering as dirty after visibility updates."
 msgstr ""
-"Markiert nach Sichtbarkeitsänderungen das vollständige Rendering als dirty."
+"Markiert nach Sichtbarkeitsänderungen das vollständige Rendering als "
+"dirty."
 
 #: miniworlds.appearances.costume.Costume.world:1 of
 msgid "Owning world of this costume."
 msgstr "Zugehörige Welt dieses Kostüms."
+
+#~ msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#~ msgstr ""

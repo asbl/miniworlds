@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.abspath('../../libraries/miniworlds_turtle/source'))
 # -- Project information -----------------------------------------------------
 
 project = 'miniworlds'
-copyright = '5, Andreas Siebel'
+copyright = '2015-2026, Andreas Siebel'
 author = 'Andreas Siebel'
 
 def _read_project_version() -> str:
@@ -75,8 +75,6 @@ extensions = [
     'myst_parser',
     'sphinxcontrib.mermaid',
     'sphinx.ext.autosummary',
-    'autoclasstoc',
-    'sphinx_toolbox.collapse',
 ]
 
 myst_enable_extensions = [
@@ -283,7 +281,7 @@ intersphinx_mapping = {'python': ('https://docs.python.org/3', None)}
 # If true, `todo` and `todoList` produce output, else they produce nothing.
 todo_include_todos = True
 
-napoleon_google_dochstring = True
+napoleon_google_docstring = True
 napoleon_include_init_with_doc = True
 
 # At the bottom of conf.py

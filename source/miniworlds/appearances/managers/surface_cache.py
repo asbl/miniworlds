@@ -24,7 +24,7 @@ class SurfaceCache:
         self.bytes_used = 0
 
     def transform(self, stage, image, parameters, render):
-        digest = hashlib.sha256(pygame.image.tostring(image, "RGBA")).digest()
+        digest = hashlib.sha256(pygame.image.tobytes(image, "RGBA")).digest()
         colorkey = image.get_colorkey()
         key = (stage, image.get_size(), digest, image.get_alpha(),
                tuple(colorkey) if colorkey is not None else None, parameters)

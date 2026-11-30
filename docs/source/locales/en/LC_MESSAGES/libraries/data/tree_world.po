@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 4.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-02 10:35+0200\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -38,104 +38,105 @@ msgstr ""
 msgid "TreeWorld operations"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:23
 msgid "Method"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:23
+#: ../../source/libraries/data/tree_world.md:39
 msgid "Description"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:23
 msgid "`set_root(value)`"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:25
 msgid "Create and return the root node. Can only be called once."
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:25
 msgid "`add_left(parent, value)`"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:26
 msgid "Add a left child to `parent`; return the new node."
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:26
 msgid "`add_right(parent, value)`"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:27
 msgid "Add a right child to `parent`; return the new node."
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:27
 msgid "`highlight(node, state)`"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:28
 msgid ""
 "Highlight a node with a named state. States: `default`, `visited`, "
 "`current`, `root`."
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:28
 msgid "`highlight_edge(parent, child, visited)`"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:29
 msgid "Color the edge between `parent` and `child`."
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:29
 msgid "`reset_colors()`"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:30
 msgid "Reset all nodes and edges to their default colors."
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:30
 msgid "`inorder()`"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:31
 #: miniworlds_data.tree_world.TreeWorld.inorder:1 of
 msgid "Return nodes in in-order sequence."
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:31
 msgid "`preorder()`"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:32
 #: miniworlds_data.tree_world.TreeWorld.preorder:1 of
 msgid "Return nodes in pre-order sequence."
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:32
 msgid "`postorder()`"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:33
 #: miniworlds_data.tree_world.TreeWorld.postorder:1 of
 msgid "Return nodes in post-order sequence."
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:33
 msgid "`root`"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:34
 msgid "The root `TreeNode` (property, `None` if not yet set)."
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:34
 msgid "`nodes`"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:35
 msgid "List of all `TreeNode` instances (property)."
 msgstr ""
 
@@ -143,47 +144,47 @@ msgstr ""
 msgid "TreeNode attributes"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:39
 msgid "Attribute"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:39
 msgid "`value`"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:41
 msgid "The stored value."
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:41
 msgid "`left`"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:42
 msgid "Left child `TreeNode` or `None`."
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:42
 msgid "`right`"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:43
 msgid "Right child `TreeNode` or `None`."
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:43
 msgid "`state`"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:44
 msgid "Current highlight state string."
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:44
 msgid "`set_state(state)`"
 msgstr ""
 
-#: ../../source/libraries/data/tree_world.md
+#: ../../source/libraries/data/tree_world.md:45
 msgid "Change the highlight state and update the color."
 msgstr ""
 
@@ -214,9 +215,9 @@ msgstr ""
 msgid "Return type"
 msgstr ""
 
-#: miniworlds_data.tree_world.TreeWorld.add_left:4
-#: miniworlds_data.tree_world.TreeWorld.add_right:4
-#: miniworlds_data.tree_world.TreeWorld.set_root:4 of
+#: miniworlds_data.tree_world.TreeWorld.add_left:3
+#: miniworlds_data.tree_world.TreeWorld.add_right:3
+#: miniworlds_data.tree_world.TreeWorld.set_root:3 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds\\_data.tree\\_world.TreeNode\\``"
 msgstr ""
 
@@ -228,20 +229,11 @@ msgstr ""
 msgid "Highlight a node with the given state."
 msgstr ""
 
-#: miniworlds_data.tree_world.TreeNode.center_on:2
-#: miniworlds_data.tree_world.TreeNode.remove_label:2
-#: miniworlds_data.tree_world.TreeNode.set_state:2
-#: miniworlds_data.tree_world.TreeWorld.highlight:3
-#: miniworlds_data.tree_world.TreeWorld.highlight_edge:4
-#: miniworlds_data.tree_world.TreeWorld.reset_colors:4 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
-msgstr ""
-
 #: ../../source/libraries/data/tree_world.md
 msgid "Parameters"
 msgstr ""
 
-#: miniworlds_data.tree_world.TreeWorld.highlight:5 of
+#: miniworlds_data.tree_world.TreeWorld.highlight:4 of
 msgid "Node to highlight."
 msgstr ""
 
@@ -249,13 +241,22 @@ msgstr ""
 msgid "One of ``default``, ``visited``, ``current``, ``root``."
 msgstr ""
 
+#: miniworlds_data.tree_world.TreeNode.center_on:1
+#: miniworlds_data.tree_world.TreeNode.remove_label:1
+#: miniworlds_data.tree_world.TreeNode.set_state:1
+#: miniworlds_data.tree_world.TreeWorld.highlight:8
+#: miniworlds_data.tree_world.TreeWorld.highlight_edge:3
+#: miniworlds_data.tree_world.TreeWorld.reset_colors:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
+msgstr ""
+
 #: miniworlds_data.tree_world.TreeWorld.highlight_edge:1 of
 msgid "Color the edge between ``parent`` and ``child`` as visited/unvisited."
 msgstr ""
 
-#: miniworlds_data.tree_world.TreeWorld.inorder:4
-#: miniworlds_data.tree_world.TreeWorld.postorder:4
-#: miniworlds_data.tree_world.TreeWorld.preorder:4 of
+#: miniworlds_data.tree_world.TreeWorld.inorder:3
+#: miniworlds_data.tree_world.TreeWorld.postorder:3
+#: miniworlds_data.tree_world.TreeWorld.preorder:3 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\`\\\\ "
 "\\\\\\[\\:py\\:class\\:\\`\\~miniworlds\\_data.tree\\_world.TreeNode\\`\\]`"
@@ -278,3 +279,6 @@ msgid ""
 "Each node stores a value, optional left/right children, and a highlight "
 "state used during traversals. Edges to its children are drawn as lines."
 msgstr ""
+
+#~ msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#~ msgstr ""

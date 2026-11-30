@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 4.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-21 19:35+0200\n"
+"POT-Creation-Date: 2026-11-30 06:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -24,14 +24,11 @@ msgid "Tutorials"
 msgstr ""
 
 #: ../../source/tutorial/index.md:3
-msgid ""
-"Die interaktiven miniworlds Tutorials findest du jetzt im "
-"[miniworlds_examples Kurs](https://github.com/copilotstudent/course-"
-"sync/tree/main/courses/miniworlds_examples)."
+msgid "Kapitel in dieser Dokumentation"
 msgstr ""
 
 #: ../../source/tutorial/index.md:5
-msgid "Kursinhalte"
+msgid "Diese Kapitel sind frei verfügbar:"
 msgstr ""
 
 #: ../../source/tutorial/index.md
@@ -40,6 +37,69 @@ msgstr ""
 
 #: ../../source/tutorial/index.md
 msgid "Thema"
+msgstr ""
+
+#: ../../source/tutorial/index.md
+msgid "[Konzepte und erste Schritte](../concepts/concept_imports.md)"
+msgstr ""
+
+#: ../../source/tutorial/index.md
+msgid "Imports, Schleifen, Funktionen, `self`"
+msgstr ""
+
+#: ../../source/tutorial/index.md
+msgid "[Zeichnen mit Processing](../processing/01_first_steps_drawing.md)"
+msgstr ""
+
+#: ../../source/tutorial/index.md
+msgid "Formen, Farben, Variablen, Bewegung, Listen, Bildverarbeitung"
+msgstr ""
+
+#: ../../source/tutorial/index.md
+msgid "[Hex-Welten](hex_world.md)"
+msgstr ""
+
+#: ../../source/tutorial/index.md
+msgid "Sechseckige Welten für Brettspiele wie Catan"
+msgstr ""
+
+#: ../../source/tutorial/index.md
+msgid "[API-Referenz: World](../api/world.md)"
+msgstr ""
+
+#: ../../source/tutorial/index.md
+msgid "Alle Eigenschaften und Methoden einer Welt"
+msgstr ""
+
+#: ../../source/tutorial/index.md:14
+msgid ""
+"Vollständige, lauffähige Programme liegen in der Beispielsammlung "
+"[miniworlds_examples](https://github.com/asbl/miniworlds_examples)."
+msgstr ""
+
+#: ../../source/tutorial/index.md:17
+msgid "Hex-Welten"
+msgstr ""
+
+#: ../../source/tutorial/index.md:19
+msgid ""
+"Ein Schritt-für-Schritt-Tutorial für sechseckige Welten (für Brettspiele "
+"wie Catan) findest du hier: [Tutorial: Hex Worlds](hex_world.md)."
+msgstr ""
+
+#: ../../source/tutorial/index.md:22
+msgid "Interaktiver Kurs (Objects First)"
+msgstr ""
+
+#: ../../source/tutorial/index.md:24
+msgid ""
+"Der interaktive Kurs \"Objects First\" liegt außerhalb dieser "
+"Dokumentation im Kurs-Ordner `courses/miniworlds_examples` des Werkzeugs "
+"`course-sync`. Er ist nur mit Zugriff auf dieses Repository erreichbar."
+msgstr ""
+
+#: ../../source/tutorial/index.md:28
+msgid "Kursinhalte:"
 msgstr ""
 
 #: ../../source/tutorial/index.md
@@ -106,21 +166,20 @@ msgstr ""
 msgid "Tiled Worlds"
 msgstr ""
 
-#: ../../source/tutorial/index.md:18
-msgid "Hex-Welten"
-msgstr ""
-
-#: ../../source/tutorial/index.md:20
-msgid ""
-"Ein Schritt-für-Schritt-Tutorial für sechseckige Welten (für Brettspiele "
-"wie Catan) findest du hier: [Tutorial: Hex Worlds](hex_world.md)."
-msgstr ""
-
-#: ../../source/tutorial/index.md:22
+#: ../../source/tutorial/index.md:41
 msgid "Lokale Vorschau"
 msgstr ""
 
-#: ../../source/tutorial/index.md:29
+#: ../../source/tutorial/index.md:48
 msgid "Danach ist die Vorschau unter <http://127.0.0.1:8765/> erreichbar."
 msgstr ""
 
+#~ msgid ""
+#~ "Die interaktiven miniworlds Tutorials findest"
+#~ " du jetzt im [miniworlds_examples "
+#~ "Kurs](https://github.com/copilotstudent/course-"
+#~ "sync/tree/main/courses/miniworlds_examples)."
+#~ msgstr ""
+
+#~ msgid "Kursinhalte"
+#~ msgstr ""

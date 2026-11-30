@@ -372,6 +372,6 @@ class TestStaticLayerBackground(HexScrollTestBase):
                 expected = world.background.image.copy()
                 world._rebuild_static_tile_layer()
                 self.assertEqual(
-                    pygame.image.tostring(world._static_tile_layer, "RGBA"),
-                    pygame.image.tostring(expected, "RGBA"),
+                    pygame.image.tobytes(world._static_tile_layer, "RGBA"),
+                    pygame.image.tobytes(expected, "RGBA"),
                 )

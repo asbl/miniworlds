@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-17 05:53+0200\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -36,14 +36,14 @@ msgid "Access via `world.music`."
 msgstr ""
 
 #: miniworlds.worlds.manager.music_manager.MusicManager:6
-#: miniworlds.worlds.manager.music_manager.MusicManager.get_path:8
-#: miniworlds.worlds.manager.music_manager.MusicManager.get_volume:8
-#: miniworlds.worlds.manager.music_manager.MusicManager.is_playing:8
-#: miniworlds.worlds.manager.music_manager.MusicManager.pause:6
+#: miniworlds.worlds.manager.music_manager.MusicManager.get_path:7
+#: miniworlds.worlds.manager.music_manager.MusicManager.get_volume:7
+#: miniworlds.worlds.manager.music_manager.MusicManager.is_playing:7
+#: miniworlds.worlds.manager.music_manager.MusicManager.pause:4
 #: miniworlds.worlds.manager.music_manager.MusicManager.play:9
-#: miniworlds.worlds.manager.music_manager.MusicManager.set_volume:10
-#: miniworlds.worlds.manager.music_manager.MusicManager.stop:6
-#: miniworlds.worlds.manager.music_manager.MusicManager.toggle_pause:8 of
+#: miniworlds.worlds.manager.music_manager.MusicManager.set_volume:9
+#: miniworlds.worlds.manager.music_manager.MusicManager.stop:4
+#: miniworlds.worlds.manager.music_manager.MusicManager.toggle_pause:6 of
 msgid "Examples"
 msgstr ""
 
@@ -51,14 +51,10 @@ msgstr ""
 msgid "Return the path of the currently loaded music file."
 msgstr ""
 
+#: ../../source/api/world_manager_music.md
 #: miniworlds.worlds.manager.music_manager.MusicManager.get_path
 #: miniworlds.worlds.manager.music_manager.MusicManager.get_volume
-#: miniworlds.worlds.manager.music_manager.MusicManager.is_playing
-#: miniworlds.worlds.manager.music_manager.MusicManager.pause
-#: miniworlds.worlds.manager.music_manager.MusicManager.play
-#: miniworlds.worlds.manager.music_manager.MusicManager.set_volume
-#: miniworlds.worlds.manager.music_manager.MusicManager.stop
-#: miniworlds.worlds.manager.music_manager.MusicManager.toggle_pause of
+#: miniworlds.worlds.manager.music_manager.MusicManager.is_playing of
 msgid "Return type"
 msgstr ""
 
@@ -72,7 +68,7 @@ msgstr ""
 msgid "Returns"
 msgstr ""
 
-#: miniworlds.worlds.manager.music_manager.MusicManager.get_path:5 of
+#: miniworlds.worlds.manager.music_manager.MusicManager.get_path:4 of
 msgid "Path to the current music file."
 msgstr ""
 
@@ -84,7 +80,7 @@ msgstr ""
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
 msgstr ""
 
-#: miniworlds.worlds.manager.music_manager.MusicManager.get_volume:5 of
+#: miniworlds.worlds.manager.music_manager.MusicManager.get_volume:4 of
 msgid "Volume level as a float between 0.0 and 100.0."
 msgstr ""
 
@@ -96,7 +92,7 @@ msgstr ""
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
 msgstr ""
 
-#: miniworlds.worlds.manager.music_manager.MusicManager.is_playing:5 of
+#: miniworlds.worlds.manager.music_manager.MusicManager.is_playing:4 of
 msgid "`True` if music is playing."
 msgstr ""
 
@@ -104,24 +100,23 @@ msgstr ""
 msgid "Pause the currently playing music."
 msgstr ""
 
-#: miniworlds.worlds.manager.music_manager.MusicManager.pause:3
-#: miniworlds.worlds.manager.music_manager.MusicManager.play:3
-#: miniworlds.worlds.manager.music_manager.MusicManager.set_volume:3
-#: miniworlds.worlds.manager.music_manager.MusicManager.stop:3
-#: miniworlds.worlds.manager.music_manager.MusicManager.toggle_pause:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#: miniworlds.worlds.manager.music_manager.MusicManager.pause:9
+#: miniworlds.worlds.manager.music_manager.MusicManager.play:16
+#: miniworlds.worlds.manager.music_manager.MusicManager.set_volume:14
+#: miniworlds.worlds.manager.music_manager.MusicManager.stop:9
+#: miniworlds.worlds.manager.music_manager.MusicManager.toggle_pause:11 of
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
 #: miniworlds.worlds.manager.music_manager.MusicManager.play:1 of
 msgid "Play a music file."
 msgstr ""
 
-#: miniworlds.worlds.manager.music_manager.MusicManager.play
-#: miniworlds.worlds.manager.music_manager.MusicManager.set_volume of
+#: ../../source/api/world_manager_music.md
 msgid "Parameters"
 msgstr ""
 
-#: miniworlds.worlds.manager.music_manager.MusicManager.play:5 of
+#: miniworlds.worlds.manager.music_manager.MusicManager.play:4 of
 msgid "Path to the music file. If None, replays the last used music."
 msgstr ""
 
@@ -133,15 +128,15 @@ msgstr ""
 msgid "Set the playback volume."
 msgstr ""
 
-#: miniworlds.worlds.manager.music_manager.MusicManager.set_volume:5 of
+#: miniworlds.worlds.manager.music_manager.MusicManager.set_volume:4 of
 msgid "Volume level from 0.0 (silent) to 100.0 (maximum)."
 msgstr ""
 
-#: miniworlds.worlds.manager.music_manager.MusicManager.set_volume of
+#: ../../source/api/world_manager_music.md
 msgid "Raises"
 msgstr ""
 
-#: miniworlds.worlds.manager.music_manager.MusicManager.set_volume:7 of
+#: miniworlds.worlds.manager.music_manager.MusicManager.set_volume:6 of
 msgid "If volume is outside the 0-100 range."
 msgstr ""
 
@@ -153,6 +148,9 @@ msgstr ""
 msgid "Toggle the pause state of the music."
 msgstr ""
 
-#: miniworlds.worlds.manager.music_manager.MusicManager.toggle_pause:5 of
+#: miniworlds.worlds.manager.music_manager.MusicManager.toggle_pause:3 of
 msgid "This assumes that the internal music manager has a `resume()` method."
 msgstr ""
+
+#~ msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#~ msgstr ""

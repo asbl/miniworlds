@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 4.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-02 10:35+0200\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -35,65 +35,66 @@ msgstr ""
 msgid "World-level properties"
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:9
 msgid "Property"
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:9
 msgid "Default"
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:9
+#: ../../source/libraries/physics/physics_world.md:18
 msgid "Description"
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:9
 msgid "`gravity`"
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:11
 msgid "`(0, 900)`"
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:11
 msgid "Global gravity as `(x, y)` acceleration tuple."
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:11
 msgid "`damping`"
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:12
 msgid "`0.9`"
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:12
 msgid "Velocity decay factor applied each second. `0.9` = lose 10 % per second."
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:12
 msgid "`accuracy`"
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:13
 msgid "`1`"
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:13
 msgid ""
 "Number of physics sub-steps per frame. Higher values improve simulation "
 "accuracy at the cost of performance."
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:13
 msgid "`debug`"
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:14
 msgid "`False`"
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:14
 msgid "When `True`, pymunk debug shapes are drawn on top of the world."
 msgstr ""
 
@@ -101,35 +102,35 @@ msgstr ""
 msgid "Methods"
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:18
 msgid "Method"
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:18
 msgid "`connect(actor1, actor2)`"
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:20
 msgid ""
 "Draw a dynamic line between two actors that updates its endpoints every "
 "frame. Returns the `Line` actor."
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:20
 msgid "`on_new_actor(actor)`"
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:21
 msgid ""
 "Called automatically when an actor is added; removes non-simulated actors"
 " from the physics space."
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:21
 msgid "`get_physics_collision_type(actor_class)`"
 msgstr ""
 
-#: ../../source/libraries/physics/physics_world.md
+#: ../../source/libraries/physics/physics_world.md:22
 msgid ""
 "Return a stable pymunk collision-type integer for an actor class. Used "
 "internally for collision dispatch."
@@ -183,11 +184,20 @@ msgstr ""
 msgid "Default: 1"
 msgstr ""
 
+#: miniworlds_physics.physics_world.PhysicsWorld.accuracy
+#: miniworlds_physics.physics_world.PhysicsWorld.damping of
+msgid "Setter accepts"
+msgstr ""
+
+#: miniworlds_physics.physics_world.PhysicsWorld.accuracy:5 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
+msgstr ""
+
 #: ../../source/libraries/physics/physics_world.md
 msgid "Return type"
 msgstr ""
 
-#: miniworlds_physics.physics_world.PhysicsWorld.connect:2 of
+#: miniworlds_physics.physics_world.PhysicsWorld.connect:1 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.actors.shapes.shapes.Line\\``"
 msgstr ""
 
@@ -200,6 +210,10 @@ msgstr ""
 msgid ""
 "A value of 0.9 means that each body will lose 10% of its velocity per "
 "second. Defaults to 1."
+msgstr ""
+
+#: miniworlds_physics.physics_world.PhysicsWorld.damping:5 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
 msgstr ""
 
 #: miniworlds_physics.physics_world.PhysicsWorld.get_physics_collision_type:1
@@ -241,6 +255,6 @@ msgstr ""
 msgid "Parameters"
 msgstr ""
 
-#: miniworlds_physics.physics_world.PhysicsWorld.on_new_actor:6 of
+#: miniworlds_physics.physics_world.PhysicsWorld.on_new_actor:7 of
 msgid "The newly added actor."
 msgstr ""

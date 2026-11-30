@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 4.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-20 13:05+0200\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -34,87 +34,88 @@ msgstr ""
 msgid "Operations"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:9
 msgid "Method"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:9
+#: ../../source/libraries/data/queue_world.md:23
 msgid "Description"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:9
 msgid "`enqueue(value)`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:11
 msgid "Add a value to the back. Raises `OverflowError` when at capacity."
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:11
 msgid "`dequeue()`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:12
 msgid "Remove and return the front value. Raises `IndexError` on empty queue."
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:12
 msgid "`front()`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:13
 msgid ""
 "Return the front value without removing it. Raises `IndexError` on empty "
 "queue."
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:13
 msgid "`back()`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:14
 msgid ""
 "Return the back value without removing it. Raises `IndexError` on empty "
 "queue."
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:14
 msgid "`values()`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:15
 msgid "Return all current elements, front-to-back order."
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:15
 msgid "`is_empty()`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:16
 msgid "Return `True` when the queue has no elements."
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:16
 msgid "`is_full()`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:17
 msgid "Return `True` when the queue has reached its capacity."
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:17
 msgid "`clear()`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:18
 msgid "Remove all elements."
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:18
 msgid "`size`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:19
 msgid "Number of elements currently in the queue (property)."
 msgstr ""
 
@@ -122,71 +123,71 @@ msgstr ""
 msgid "Constructor parameters"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:23
 msgid "Parameter"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:23
 msgid "Default"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:23
 msgid "`capacity`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:25
 msgid "`8`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:25
 msgid "Maximum number of elements."
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:25
 msgid "`box_width`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:26
 msgid "`80`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:26
 msgid "Width of each element box in pixels."
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:26
 msgid "`box_height`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:27
 msgid "`50`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:27
 msgid "Height of each element box in pixels."
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:27
 msgid "`margin`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:28
 msgid "`10`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:28
 msgid "Margin around the queue in pixels."
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:28
 msgid "`background`"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:29
 msgid "light grey"
 msgstr ""
 
-#: ../../source/libraries/data/queue_world.md
+#: ../../source/libraries/data/queue_world.md:29
 msgid "Background fill color."
 msgstr ""
 
@@ -214,32 +215,32 @@ msgid "Return the back element without removing it."
 msgstr ""
 
 #: ../../source/libraries/data/queue_world.md
-msgid "Return type"
+msgid "Raises"
 msgstr ""
 
 #: miniworlds_data.queue_world.QueueWorld.back:3
 #: miniworlds_data.queue_world.QueueWorld.dequeue:3
 #: miniworlds_data.queue_world.QueueWorld.front:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`object\\``"
+msgid "when the queue is empty."
 msgstr ""
 
 #: ../../source/libraries/data/queue_world.md
-msgid "Raises"
+msgid "Return type"
 msgstr ""
 
 #: miniworlds_data.queue_world.QueueWorld.back:5
 #: miniworlds_data.queue_world.QueueWorld.dequeue:5
 #: miniworlds_data.queue_world.QueueWorld.front:5 of
-msgid "when the queue is empty."
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`object\\``"
 msgstr ""
 
 #: miniworlds_data.queue_world.QueueWorld.clear_elements:1 of
 msgid "Remove every element from the queue."
 msgstr ""
 
-#: miniworlds_data.queue_world.QueueWorld.clear_elements:4
-#: miniworlds_data.queue_world.QueueWorld.enqueue:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#: miniworlds_data.queue_world.QueueWorld.clear_elements:3
+#: miniworlds_data.queue_world.QueueWorld.enqueue:5 of
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
 #: miniworlds_data.queue_world.QueueWorld.dequeue:1 of
@@ -250,7 +251,7 @@ msgstr ""
 msgid "Add ``value`` to the back of the queue."
 msgstr ""
 
-#: miniworlds_data.queue_world.QueueWorld.enqueue:5 of
+#: miniworlds_data.queue_world.QueueWorld.enqueue:3 of
 msgid "when the queue is already at capacity."
 msgstr ""
 
@@ -258,8 +259,8 @@ msgstr ""
 msgid "Return the front element without removing it."
 msgstr ""
 
-#: miniworlds_data.queue_world.QueueWorld.is_empty:2
-#: miniworlds_data.queue_world.QueueWorld.is_full:2 of
+#: miniworlds_data.queue_world.QueueWorld.is_empty:1
+#: miniworlds_data.queue_world.QueueWorld.is_full:1 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
 msgstr ""
 
@@ -267,7 +268,7 @@ msgstr ""
 msgid "Return the current elements, front-to-back order."
 msgstr ""
 
-#: miniworlds_data.queue_world.QueueWorld.values:4 of
+#: miniworlds_data.queue_world.QueueWorld.values:3 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\`\\\\ "
 "\\\\\\[\\:py\\:class\\:\\`object\\`\\]`"
@@ -276,3 +277,5 @@ msgstr ""
 #~ msgid "Number of elements currently in the queue."
 #~ msgstr ""
 
+#~ msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#~ msgstr ""

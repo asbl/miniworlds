@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 4.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-02 10:35+0200\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -44,47 +44,51 @@ msgid ""
 "**before** the world starts running, or after a geometry change."
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:18
 msgid "Value"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:18
+#: ../../source/libraries/physics/actor_physics.md:27
+#: ../../source/libraries/physics/actor_physics.md:40
+#: ../../source/libraries/physics/actor_physics.md:47
+#: ../../source/libraries/physics/actor_physics.md:54
 msgid "Description"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:18
 msgid "`\"simulated\"`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:20
 msgid "Fully simulated: affected by gravity, collisions, impulses."
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:20
 msgid "`\"manual\"`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:21
 msgid ""
 "Kinematic: not affected by gravity, but can be moved manually and "
 "collides with others."
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:21
 msgid "`\"static\"`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:22
 msgid ""
 "Not moved by the engine; other actors can collide with it (e.g. floors, "
 "walls)."
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:22
 msgid "`None`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:23
 msgid "Completely removed from the physics space; no collisions possible."
 msgstr ""
 
@@ -92,113 +96,115 @@ msgstr ""
 msgid "Physical properties"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:27
+#: ../../source/libraries/physics/actor_physics.md:40
 msgid "Property"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:27
 msgid "Default"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:27
 msgid "`density`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:29
 msgid "`10`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:29
 msgid ""
 "Mass density. Higher value = heavier object. Re-adds actor to physics "
 "space when changed."
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:29
 msgid "`friction`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:30
+#: ../../source/libraries/physics/actor_physics.md:31
 msgid "`0.5`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:30
 msgid ""
 "Surface friction (0 = frictionless, 1 = very rough). Re-adds actor to "
 "physics space."
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:30
 msgid "`elasticity`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:31
 msgid ""
 "Bounciness (0 = no bounce, 1 = perfect bounce). Re-adds actor to physics "
 "space."
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:31
 msgid "`shape_type`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:32
 msgid "`\"rect\"`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:32
 msgid ""
 "Collision shape: `\"rect\"` or `\"circle\"`. Re-adds actor to physics "
 "space."
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:32
 msgid "`size`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:33
 msgid "`(1, 1)`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:33
 msgid ""
 "Scale factor for the physics collision box relative to the actor's visual"
 " size."
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:33
 msgid "`is_rotatable`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:34
 msgid "depends on mode"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:34
 msgid "Whether the physics engine may rotate the actor."
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:34
 msgid "`damping`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:35
 msgid "`1`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:35
 msgid "Per-actor damping multiplied with the world's damping."
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:35
 msgid "`max_velocity_x`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:36
 msgid "`inf`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:36
 msgid "Clamp the horizontal velocity to this maximum."
 msgstr ""
 
@@ -206,19 +212,19 @@ msgstr ""
 msgid "Velocity control (manual / simulated)"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:40
 msgid "`velocity_x`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:42
 msgid "Horizontal velocity in pixels per second. Positive = right."
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:42
 msgid "`velocity_y`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:43
 msgid "Vertical velocity in pixels per second. Positive = down."
 msgstr ""
 
@@ -226,23 +232,24 @@ msgstr ""
 msgid "Impulses and forces"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:47
+#: ../../source/libraries/physics/actor_physics.md:54
 msgid "Method"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:47
 msgid "`impulse_in_direction(direction, power)`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:49
 msgid "Apply an instantaneous impulse in the given direction."
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:49
 msgid "`force_in_direction(direction, power)`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:50
 msgid "Apply a continuous force in the given direction."
 msgstr ""
 
@@ -250,21 +257,21 @@ msgstr ""
 msgid "Joints"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:54
 msgid "`join(other, type=\"pin\")`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:56
 msgid ""
 "Create a pin joint between this actor and `other`, connecting their "
 "centers."
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:56
 msgid "`remove_join(other)`"
 msgstr ""
 
-#: ../../source/libraries/physics/actor_physics.md
+#: ../../source/libraries/physics/actor_physics.md:57
 msgid "Remove the joint to `other`."
 msgstr ""
 
@@ -316,6 +323,26 @@ msgid ""
 "impulses are lost."
 msgstr ""
 
+#: miniworlds_physics.actor_physics.ActorPhysics.density
+#: miniworlds_physics.actor_physics.ActorPhysics.elasticity
+#: miniworlds_physics.actor_physics.ActorPhysics.friction
+#: miniworlds_physics.actor_physics.ActorPhysics.is_rotatable
+#: miniworlds_physics.actor_physics.ActorPhysics.shape_type
+#: miniworlds_physics.actor_physics.ActorPhysics.simulation
+#: miniworlds_physics.actor_physics.ActorPhysics.size
+#: miniworlds_physics.actor_physics.ActorPhysics.velocity_x
+#: miniworlds_physics.actor_physics.ActorPhysics.velocity_y of
+msgid "Setter accepts"
+msgstr "Der Setter akzeptiert"
+
+#: miniworlds_physics.actor_physics.ActorPhysics.density:7
+#: miniworlds_physics.actor_physics.ActorPhysics.elasticity:7
+#: miniworlds_physics.actor_physics.ActorPhysics.friction:7
+#: miniworlds_physics.actor_physics.ActorPhysics.velocity_x:15
+#: miniworlds_physics.actor_physics.ActorPhysics.velocity_y:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
+msgstr ""
+
 #: miniworlds_physics.actor_physics.ActorPhysics.elasticity:1 of
 msgid "Sets elasticity of actor"
 msgstr ""
@@ -328,12 +355,12 @@ msgstr ""
 msgid "Parameters"
 msgstr ""
 
-#: miniworlds_physics.actor_physics.ActorPhysics.force_in_direction:3 of
+#: miniworlds_physics.actor_physics.ActorPhysics.force_in_direction:4 of
 msgid "The power-value of the force."
 msgstr ""
 
-#: miniworlds_physics.actor_physics.ActorPhysics.force_in_direction:4
-#: miniworlds_physics.actor_physics.ActorPhysics.impulse_in_direction:27 of
+#: miniworlds_physics.actor_physics.ActorPhysics.force_in_direction:6
+#: miniworlds_physics.actor_physics.ActorPhysics.impulse_in_direction:29 of
 msgid "pymunk direction"
 msgstr ""
 
@@ -345,12 +372,16 @@ msgstr ""
 msgid "Adds an impulse in actor-direction"
 msgstr ""
 
-#: miniworlds_physics.actor_physics.ActorPhysics.impulse_in_direction:26 of
+#: miniworlds_physics.actor_physics.ActorPhysics.impulse_in_direction:27 of
 msgid "The power-value of the impulse."
 msgstr ""
 
 #: miniworlds_physics.actor_physics.ActorPhysics.is_rotatable:1 of
 msgid "defines, if actor will be rotated by physics-engine."
+msgstr ""
+
+#: miniworlds_physics.actor_physics.ActorPhysics.is_rotatable:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
 msgstr ""
 
 #: miniworlds_physics.actor_physics.ActorPhysics.join:1 of
@@ -397,6 +428,10 @@ msgstr ""
 msgid "Demonstrate different shape types:"
 msgstr ""
 
+#: miniworlds_physics.actor_physics.ActorPhysics.shape_type:36 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`str\\``"
+msgstr ""
+
 #: miniworlds_physics.actor_physics.ActorPhysics.simulation:1 of
 msgid "Sets simulation type for actor (`static`, `manual`, `simulated` or `None`)"
 msgstr ""
@@ -425,6 +460,12 @@ msgid ""
 "collide with actor."
 msgstr ""
 
+#: miniworlds_physics.actor_physics.ActorPhysics.simulation:10 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`str\\` \\| "
+"\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
+msgstr ""
+
 #: miniworlds_physics.actor_physics.ActorPhysics.size:1 of
 msgid "Sets size of physics_object in relation to object"
 msgstr ""
@@ -439,6 +480,10 @@ msgstr ""
 
 #: miniworlds_physics.actor_physics.ActorPhysics.size:5 of
 msgid "> 1: Physics object is larger than actor."
+msgstr ""
+
+#: miniworlds_physics.actor_physics.ActorPhysics.size:11 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`tuple\\``"
 msgstr ""
 
 #: miniworlds_physics.actor_physics.ActorPhysics.velocity_x:1 of

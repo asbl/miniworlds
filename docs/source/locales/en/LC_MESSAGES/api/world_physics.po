@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-17 05:51+0200\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -25,14 +25,14 @@ msgstr ""
 
 #: ../../source/api/world_physics.md:3
 msgid ""
-"`PhysicsWorld` extends the regular world with a `pymunk` space. Use it when "
-"actors should fall, collide, bounce, or be connected with joints."
+"`PhysicsWorld` extends the regular world with a `pymunk` space. Use it "
+"when actors should fall, collide, bounce, or be connected with joints."
 msgstr ""
 
 #: ../../source/api/world_physics.md:5
 msgid ""
-"Install `miniworlds_physics` alongside `miniworlds` and import it from the "
-"separate package:"
+"Install `miniworlds_physics` alongside `miniworlds` and import it from "
+"the separate package:"
 msgstr ""
 
 #: ../../source/api/world_physics.md:28
@@ -49,8 +49,8 @@ msgstr ""
 
 #: ../../source/api/world_physics.md:32
 msgid ""
-"`actor.physics.simulation` chooses how an actor participates: `simulated`, "
-"`manual`, `static`, or `None`."
+"`actor.physics.simulation` chooses how an actor participates: "
+"`simulated`, `manual`, `static`, or `None`."
 msgstr ""
 
 #: ../../source/api/world_physics.md:33
@@ -84,8 +84,8 @@ msgstr ""
 msgid ""
 "Physics support is intentionally separate from the main `miniworlds` "
 "package. Desktop Python environments are the recommended target. Browser-"
-"based runtimes such as Pyodide/H5P may not provide the same physics package "
-"support."
+"based runtimes such as Pyodide/H5P may not provide the same physics "
+"package support."
 msgstr ""
 
 #: ../../source/api/world_physics.md:47
@@ -93,20 +93,19 @@ msgid "API Reference"
 msgstr ""
 
 #: miniworlds_physics.physics_world.PhysicsWorld:1 of
-msgid ""
-"A PhysicsWorld is a playing field on which objects follow physical laws."
+msgid "A PhysicsWorld is a playing field on which objects follow physical laws."
 msgstr ""
 
 #: miniworlds_physics.physics_world.PhysicsWorld:3 of
 msgid ""
-"The PhysicsWorld itself defines some values with which the physics engine "
-"can be influenced, e.g. the gravity in the world."
+"The PhysicsWorld itself defines some values with which the physics engine"
+" can be influenced, e.g. the gravity in the world."
 msgstr ""
 
 #: miniworlds_physics.physics_world.PhysicsWorld:6 of
 msgid ""
-"All actors on a PhysicsWorld have an attribute ``actor.physics``, with which "
-"you can change the physical properties of the object."
+"All actors on a PhysicsWorld have an attribute ``actor.physics``, with "
+"which you can change the physical properties of the object."
 msgstr ""
 
 #: miniworlds_physics.physics_world.PhysicsWorld.accuracy:1 of
@@ -117,14 +116,21 @@ msgstr ""
 msgid "Default: 1"
 msgstr ""
 
+#: miniworlds_physics.physics_world.PhysicsWorld.accuracy
+#: miniworlds_physics.physics_world.PhysicsWorld.damping of
+msgid "Setter accepts"
+msgstr ""
+
+#: miniworlds_physics.physics_world.PhysicsWorld.accuracy:5 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
+msgstr ""
+
 #: ../../source/api/world_physics.md
 msgid "Return type"
 msgstr ""
 
-#: miniworlds_physics.physics_world.PhysicsWorld.connect:2 of
-msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:class\\:"
-"\\`\\~miniworlds.actors.shapes.shapes.Line\\``"
+#: miniworlds_physics.physics_world.PhysicsWorld.connect:1 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.actors.shapes.shapes.Line\\``"
 msgstr ""
 
 #: miniworlds_physics.physics_world.PhysicsWorld.damping:1 of
@@ -136,6 +142,10 @@ msgstr ""
 msgid ""
 "A value of 0.9 means that each body will lose 10% of its velocity per "
 "second. Defaults to 1."
+msgstr ""
+
+#: miniworlds_physics.physics_world.PhysicsWorld.damping:5 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
 msgstr ""
 
 #: miniworlds_physics.physics_world.PhysicsWorld.get_physics_collision_type:1
@@ -169,14 +179,14 @@ msgstr ""
 
 #: miniworlds_physics.physics_world.PhysicsWorld.on_new_actor:3 of
 msgid ""
-"Actors that have physics disabled are removed from pymunk so they stay as "
-"non-simulated world objects."
+"Actors that have physics disabled are removed from pymunk so they stay as"
+" non-simulated world objects."
 msgstr ""
 
 #: ../../source/api/world_physics.md
 msgid "Parameters"
 msgstr ""
 
-#: miniworlds_physics.physics_world.PhysicsWorld.on_new_actor:6 of
+#: miniworlds_physics.physics_world.PhysicsWorld.on_new_actor:7 of
 msgid "The newly added actor."
 msgstr ""

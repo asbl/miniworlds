@@ -450,6 +450,7 @@ hidden: true
 ---
 api/app
 api/world
+api/experiment
 api/background
 api/costume
 api/appearance

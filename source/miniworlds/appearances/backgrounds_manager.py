@@ -5,7 +5,7 @@ import miniworlds.appearances.background as background_mod
 import miniworlds.appearances.appearance as appearance_mod
 
 if TYPE_CHECKING:
-    from miniworlds.base.world import World
+    from miniworlds.worlds.world import World
 
 
 class BackgroundsManager(appearances_manager.AppearancesManager):

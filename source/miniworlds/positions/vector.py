@@ -1,7 +1,10 @@
 import math
-from typing import Union, Tuple, Any
+from typing import TYPE_CHECKING, Union, Tuple, Any
 
 import numpy as np
+
+if TYPE_CHECKING:
+    from miniworlds.actors.actor import Actor
 
 
 class Vector:
@@ -142,7 +145,7 @@ class Vector:
         return cls(x, y)
 
     @classmethod
-    def from_actors(cls, t1: "actor_mod.Actor", t2: "actor_mod.Actor") -> "Vector":
+    def from_actors(cls, t1: "Actor", t2: "Actor") -> "Vector":
         """Create a vector from one actor to another actor.
 
         Args:
@@ -164,7 +167,7 @@ class Vector:
         return cls(x, y)
 
     @classmethod
-    def from_actor_and_position(cls, t1: "actor_mod.Actor", pos) -> "Vector":
+    def from_actor_and_position(cls, t1: "Actor", pos) -> "Vector":
         """Create a vector from an actor center to a target position.
 
         Args:
@@ -184,7 +187,7 @@ class Vector:
         return cls(x, y)
 
     @classmethod
-    def from_actor_direction(cls, actor: "actor_mod.Actor") -> "Vector":
+    def from_actor_direction(cls, actor: "Actor") -> "Vector":
         """Create a unit vector from an actor direction.
 
         Args:

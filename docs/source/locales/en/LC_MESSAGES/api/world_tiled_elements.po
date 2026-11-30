@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 4.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 13:39+0100\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -103,27 +103,18 @@ msgid ""
 msgstr ""
 
 #: ../../source/api/world_tiled_elements.md
-msgid "Return type"
-msgstr ""
-
-#: miniworlds.worlds.tiled_world.tile_elements.TileBase.from_pixel:8
-#: miniworlds.worlds.tiled_world.tile_elements.TileBase.from_position:4 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.tiled\\_world.tile\\_elements.TileBase\\``"
-msgstr ""
-
-#: ../../source/api/world_tiled_elements.md
 msgid "Parameters"
 msgstr ""
 
 #: miniworlds.worlds.tiled_world.corner.Corner.from_pixel:8
-#: miniworlds.worlds.tiled_world.tile.Tile.from_pixel:10
-#: miniworlds.worlds.tiled_world.tile_elements.TileBase.from_pixel:10 of
+#: miniworlds.worlds.tiled_world.tile.Tile.from_pixel:8
+#: miniworlds.worlds.tiled_world.tile_elements.TileBase.from_pixel:8 of
 msgid "The (x, y) pixel position."
 msgstr ""
 
 #: miniworlds.worlds.tiled_world.corner.Corner.from_pixel:10
-#: miniworlds.worlds.tiled_world.tile.Tile.from_pixel:12
-#: miniworlds.worlds.tiled_world.tile_elements.TileBase.from_pixel:12 of
+#: miniworlds.worlds.tiled_world.tile.Tile.from_pixel:10
+#: miniworlds.worlds.tiled_world.tile_elements.TileBase.from_pixel:10 of
 msgid "The world instance containing the tile layout."
 msgstr ""
 
@@ -132,9 +123,18 @@ msgid "Returns"
 msgstr ""
 
 #: miniworlds.worlds.tiled_world.corner.Corner.from_pixel:13
-#: miniworlds.worlds.tiled_world.tile.Tile.from_pixel:15
-#: miniworlds.worlds.tiled_world.tile_elements.TileBase.from_pixel:15 of
+#: miniworlds.worlds.tiled_world.tile.Tile.from_pixel:13
+#: miniworlds.worlds.tiled_world.tile_elements.TileBase.from_pixel:13 of
 msgid "The tile object closest to the given pixel position."
+msgstr ""
+
+#: ../../source/api/world_tiled_elements.md
+msgid "Return type"
+msgstr ""
+
+#: miniworlds.worlds.tiled_world.tile_elements.TileBase.from_pixel:15
+#: miniworlds.worlds.tiled_world.tile_elements.TileBase.from_position:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.tiled\\_world.tile\\_elements.TileBase\\``"
 msgstr ""
 
 #: miniworlds.worlds.tiled_world.tile.Tile.from_position:1
@@ -146,7 +146,7 @@ msgstr ""
 msgid "Returns all actors currently on this tile."
 msgstr ""
 
-#: miniworlds.worlds.tiled_world.tile_elements.TileBase.get_actors:4 of
+#: miniworlds.worlds.tiled_world.tile_elements.TileBase.get_actors:3 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\``"
 msgstr ""
 
@@ -155,9 +155,9 @@ msgstr ""
 msgid "Returns the center point offset for a tile, in local pixel coordinates."
 msgstr ""
 
-#: miniworlds.worlds.tiled_world.tile.Tile.to_center:2
-#: miniworlds.worlds.tiled_world.tile.Tile.to_pixel:2
-#: miniworlds.worlds.tiled_world.tile_elements.TileBase.get_local_center_coordinate:4
+#: miniworlds.worlds.tiled_world.tile.Tile.to_center:1
+#: miniworlds.worlds.tiled_world.tile.Tile.to_pixel:1
+#: miniworlds.worlds.tiled_world.tile_elements.TileBase.get_local_center_coordinate:3
 #: of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\`\\\\ "
@@ -174,7 +174,7 @@ msgstr ""
 msgid "Returns neighboring tiles around this tile."
 msgstr ""
 
-#: miniworlds.worlds.tiled_world.tile_elements.TileBase.get_neighbour_tiles:4
+#: miniworlds.worlds.tiled_world.tile_elements.TileBase.get_neighbour_tiles:3
 #: of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\`\\\\ "
@@ -188,8 +188,8 @@ msgstr ""
 msgid "Returns a mapping of tile positions to pixel coordinates."
 msgstr ""
 
-#: miniworlds.worlds.tiled_world.tile.Tile.get_position_pixel_dict:4
-#: miniworlds.worlds.tiled_world.tile_elements.TileBase.get_position_pixel_dict:4
+#: miniworlds.worlds.tiled_world.tile.Tile.get_position_pixel_dict:3
+#: miniworlds.worlds.tiled_world.tile_elements.TileBase.get_position_pixel_dict:3
 #: of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\``"
 msgstr ""
@@ -207,9 +207,9 @@ msgid ""
 "or removed, otherwise lookups return stale positions."
 msgstr ""
 
-#: miniworlds.worlds.tiled_world.tile_elements.TileBase.invalidate_position_pixel_cache:9
+#: miniworlds.worlds.tiled_world.tile_elements.TileBase.invalidate_position_pixel_cache:8
 #: of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
 #: miniworlds.worlds.tiled_world.tile_elements.TileBase.is_blocking:1 of
@@ -238,17 +238,17 @@ msgstr ""
 msgid "Tile"
 msgstr ""
 
-#: miniworlds.worlds.tiled_world.tile.Tile.distance_to:2 of
+#: miniworlds.worlds.tiled_world.tile.Tile.distance_to:1 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
 msgstr ""
 
-#: miniworlds.worlds.tiled_world.tile.Tile.from_actor:2
-#: miniworlds.worlds.tiled_world.tile.Tile.from_pixel:8
-#: miniworlds.worlds.tiled_world.tile.Tile.from_position:4 of
+#: miniworlds.worlds.tiled_world.tile.Tile.from_actor:1
+#: miniworlds.worlds.tiled_world.tile.Tile.from_pixel:15
+#: miniworlds.worlds.tiled_world.tile.Tile.from_position:3 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.tiled\\_world.tile.Tile\\``"
 msgstr ""
 
-#: miniworlds.worlds.tiled_world.tile.Tile.get_neighbour_corners:2 of
+#: miniworlds.worlds.tiled_world.tile.Tile.get_neighbour_corners:1 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\`\\\\ "
 "\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.worlds.tiled\\_world.corner.Corner\\`\\]`"
@@ -277,3 +277,5 @@ msgstr ""
 msgid "Corner"
 msgstr ""
 
+#~ msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#~ msgstr ""

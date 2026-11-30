@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-30 17:02+0100\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -83,59 +83,59 @@ msgstr ""
 #: miniworlds.actors.actor.Actor:7 miniworlds.actors.actor.Actor.act:10
 #: miniworlds.actors.actor.Actor.add_costume:11
 #: miniworlds.actors.actor.Actor.add_costumes:10
-#: miniworlds.actors.actor.Actor.animate:6
-#: miniworlds.actors.actor.Actor.animate_costume:7
-#: miniworlds.actors.actor.Actor.animate_loop:6
-#: miniworlds.actors.actor.Actor.bounce_from_actor:6
+#: miniworlds.actors.actor.Actor.animate:7
+#: miniworlds.actors.actor.Actor.animate_costume:9
+#: miniworlds.actors.actor.Actor.animate_loop:7
+#: miniworlds.actors.actor.Actor.bounce_from_actor:7
 #: miniworlds.actors.actor.Actor.bounce_from_border:10
 #: miniworlds.actors.actor.Actor.center:4
 #: miniworlds.actors.actor.Actor.collision_type:12
 #: miniworlds.actors.actor.Actor.costume:4
 #: miniworlds.actors.actor.Actor.costume_count:4
 #: miniworlds.actors.actor.Actor.costumes:4
-#: miniworlds.actors.actor.Actor.create_on_world:8
-#: miniworlds.actors.actor.Actor.detect:11
-#: miniworlds.actors.actor.Actor.detect_actor_at:12
-#: miniworlds.actors.actor.Actor.detect_actor_in_front:11
-#: miniworlds.actors.actor.Actor.detect_actors_at:12
-#: miniworlds.actors.actor.Actor.detect_actors_in_front:11
-#: miniworlds.actors.actor.Actor.detect_all:12
+#: miniworlds.actors.actor.Actor.create_on_world:9
+#: miniworlds.actors.actor.Actor.detect:12
+#: miniworlds.actors.actor.Actor.detect_actor_at:14
+#: miniworlds.actors.actor.Actor.detect_actor_in_front:12
+#: miniworlds.actors.actor.Actor.detect_actors_at:14
+#: miniworlds.actors.actor.Actor.detect_actors_in_front:12
+#: miniworlds.actors.actor.Actor.detect_all:14
 #: miniworlds.actors.actor.Actor.detect_borders:11
 #: miniworlds.actors.actor.Actor.detect_color:11
-#: miniworlds.actors.actor.Actor.detect_color_at:11
+#: miniworlds.actors.actor.Actor.detect_color_at:12
 #: miniworlds.actors.actor.Actor.detect_pixel:10
 #: miniworlds.actors.actor.Actor.detect_point:10
 #: miniworlds.actors.actor.Actor.direction:7
 #: miniworlds.actors.actor.Actor.direction_at_unit_circle:6
-#: miniworlds.actors.actor.Actor.flip_x:8
-#: miniworlds.actors.actor.Actor.from_center:8
-#: miniworlds.actors.actor.Actor.from_topleft:8
+#: miniworlds.actors.actor.Actor.flip_x:7
+#: miniworlds.actors.actor.Actor.from_center:9
+#: miniworlds.actors.actor.Actor.from_topleft:9
 #: miniworlds.actors.actor.Actor.height:4
 #: miniworlds.actors.actor.Actor.is_blockable:4
 #: miniworlds.actors.actor.Actor.is_blocking:4
 #: miniworlds.actors.actor.Actor.is_flipped:4
 #: miniworlds.actors.actor.Actor.is_rotatable:7
 #: miniworlds.actors.actor.Actor.last_position:4
-#: miniworlds.actors.actor.Actor.move:10
-#: miniworlds.actors.actor.Actor.move_away:9
-#: miniworlds.actors.actor.Actor.move_back:8
-#: miniworlds.actors.actor.Actor.move_in_direction:11
-#: miniworlds.actors.actor.Actor.move_to:8
-#: miniworlds.actors.actor.Actor.move_towards:9
-#: miniworlds.actors.actor.Actor.move_vector:8
+#: miniworlds.actors.actor.Actor.move:12
+#: miniworlds.actors.actor.Actor.move_away:11
+#: miniworlds.actors.actor.Actor.move_back:9
+#: miniworlds.actors.actor.Actor.move_in_direction:13
+#: miniworlds.actors.actor.Actor.move_to:9
+#: miniworlds.actors.actor.Actor.move_towards:11
+#: miniworlds.actors.actor.Actor.move_vector:9
 #: miniworlds.actors.actor.Actor.next_costume:6
-#: miniworlds.actors.actor.Actor.on_clicked_left:6
-#: miniworlds.actors.actor.Actor.on_clicked_right:6
-#: miniworlds.actors.actor.Actor.on_detecting_actor:6
-#: miniworlds.actors.actor.Actor.on_detecting_borders:6
+#: miniworlds.actors.actor.Actor.on_clicked_left:7
+#: miniworlds.actors.actor.Actor.on_clicked_right:7
+#: miniworlds.actors.actor.Actor.on_detecting_actor:7
+#: miniworlds.actors.actor.Actor.on_detecting_borders:7
 #: miniworlds.actors.actor.Actor.on_detecting_not_on_world:7
 #: miniworlds.actors.actor.Actor.on_detecting_world:4
-#: miniworlds.actors.actor.Actor.on_key_down:13
-#: miniworlds.actors.actor.Actor.on_key_pressed:11
-#: miniworlds.actors.actor.Actor.on_key_up:6
-#: miniworlds.actors.actor.Actor.on_mouse_leave:6
-#: miniworlds.actors.actor.Actor.on_mouse_left_up:6
-#: miniworlds.actors.actor.Actor.on_mouse_over:6
+#: miniworlds.actors.actor.Actor.on_key_down:14
+#: miniworlds.actors.actor.Actor.on_key_pressed:12
+#: miniworlds.actors.actor.Actor.on_key_up:7
+#: miniworlds.actors.actor.Actor.on_mouse_leave:7
+#: miniworlds.actors.actor.Actor.on_mouse_left_up:7
+#: miniworlds.actors.actor.Actor.on_mouse_over:7
 #: miniworlds.actors.actor.Actor.on_not_detecting_world:6
 #: miniworlds.actors.actor.Actor.on_setup:10
 #: miniworlds.actors.actor.Actor.orientation:4
@@ -143,19 +143,19 @@ msgstr ""
 #: miniworlds.actors.actor.Actor.point_towards_actor:10
 #: miniworlds.actors.actor.Actor.point_towards_position:10
 #: miniworlds.actors.actor.Actor.remove:17
-#: miniworlds.actors.actor.Actor.remove_costume:7
-#: miniworlds.actors.actor.Actor.scale_height:6
-#: miniworlds.actors.actor.Actor.scale_width:6
-#: miniworlds.actors.actor.Actor.send_message:6
+#: miniworlds.actors.actor.Actor.remove_costume:8
+#: miniworlds.actors.actor.Actor.scale_height:7
+#: miniworlds.actors.actor.Actor.scale_width:7
+#: miniworlds.actors.actor.Actor.send_message:7
 #: miniworlds.actors.actor.Actor.set_direction:11
-#: miniworlds.actors.actor.Actor.set_size:6
+#: miniworlds.actors.actor.Actor.set_size:7
 #: miniworlds.actors.actor.Actor.size:4
 #: miniworlds.actors.actor.Actor.stop_animation:4
 #: miniworlds.actors.actor.Actor.switch_costume:10
-#: miniworlds.actors.actor.Actor.switch_origin:6
+#: miniworlds.actors.actor.Actor.switch_origin:7
 #: miniworlds.actors.actor.Actor.topleft:4
 #: miniworlds.actors.actor.Actor.turn_left:10
-#: miniworlds.actors.actor.Actor.turn_right:8
+#: miniworlds.actors.actor.Actor.turn_right:9
 #: miniworlds.actors.actor.Actor.undo_move:6
 #: miniworlds.actors.actor.Actor.width:4 of
 msgid "Examples"
@@ -179,37 +179,6 @@ msgstr ""
 
 #: miniworlds.actors.actor.Actor.add_costume:1 of
 msgid "Add a costume to the actor."
-msgstr ""
-
-#: ../../source/api/actor.md miniworlds.actors.actor.Actor.add_costume
-#: miniworlds.actors.actor.Actor.add_costumes
-#: miniworlds.actors.actor.Actor.bounce_from_border
-#: miniworlds.actors.actor.Actor.detect
-#: miniworlds.actors.actor.Actor.detect_actor_at
-#: miniworlds.actors.actor.Actor.detect_actor_in_front
-#: miniworlds.actors.actor.Actor.detect_actors_at
-#: miniworlds.actors.actor.Actor.detect_actors_in_front
-#: miniworlds.actors.actor.Actor.detect_all
-#: miniworlds.actors.actor.Actor.detect_borders
-#: miniworlds.actors.actor.Actor.detect_color
-#: miniworlds.actors.actor.Actor.detect_color_at
-#: miniworlds.actors.actor.Actor.detect_pixel
-#: miniworlds.actors.actor.Actor.detect_point
-#: miniworlds.actors.actor.Actor.flip_x
-#: miniworlds.actors.actor.Actor.point_towards
-#: miniworlds.actors.actor.Actor.point_towards_actor
-#: miniworlds.actors.actor.Actor.point_towards_position
-#: miniworlds.actors.actor.Actor.remove
-#: miniworlds.actors.actor.Actor.set_direction
-#: miniworlds.actors.actor.Actor.switch_costume
-#: miniworlds.actors.actor.Actor.turn_left of
-msgid "Return type"
-msgstr ""
-
-#: miniworlds.actors.actor.Actor.add_costume:3
-#: miniworlds.actors.actor.Actor.add_costumes:3
-#: miniworlds.actors.actor.Actor.switch_costume:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.appearances.costume.Costume\\``"
 msgstr ""
 
 #: ../../source/api/actor.md miniworlds.actors.actor.Actor.add_costume
@@ -266,10 +235,41 @@ msgstr ""
 msgid "Parameters"
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.add_costume:5 of
+#: miniworlds.actors.actor.Actor.add_costume:4 of
 msgid ""
 "Image path, color tuple, list of image sources, existing `Costume`, or "
 "`None` for an empty costume."
+msgstr ""
+
+#: ../../source/api/actor.md miniworlds.actors.actor.Actor.add_costume
+#: miniworlds.actors.actor.Actor.add_costumes
+#: miniworlds.actors.actor.Actor.bounce_from_border
+#: miniworlds.actors.actor.Actor.detect
+#: miniworlds.actors.actor.Actor.detect_actor_at
+#: miniworlds.actors.actor.Actor.detect_actor_in_front
+#: miniworlds.actors.actor.Actor.detect_actors_at
+#: miniworlds.actors.actor.Actor.detect_actors_in_front
+#: miniworlds.actors.actor.Actor.detect_all
+#: miniworlds.actors.actor.Actor.detect_borders
+#: miniworlds.actors.actor.Actor.detect_color
+#: miniworlds.actors.actor.Actor.detect_color_at
+#: miniworlds.actors.actor.Actor.detect_pixel
+#: miniworlds.actors.actor.Actor.detect_point
+#: miniworlds.actors.actor.Actor.flip_x
+#: miniworlds.actors.actor.Actor.point_towards
+#: miniworlds.actors.actor.Actor.point_towards_actor
+#: miniworlds.actors.actor.Actor.point_towards_position
+#: miniworlds.actors.actor.Actor.remove
+#: miniworlds.actors.actor.Actor.set_direction
+#: miniworlds.actors.actor.Actor.switch_costume
+#: miniworlds.actors.actor.Actor.turn_left of
+msgid "Return type"
+msgstr ""
+
+#: miniworlds.actors.actor.Actor.add_costume:7
+#: miniworlds.actors.actor.Actor.add_costumes:6
+#: miniworlds.actors.actor.Actor.switch_costume:6 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.appearances.costume.Costume\\``"
 msgstr ""
 
 #: ../../source/api/actor.md miniworlds.actors.actor.Actor.add_costume
@@ -317,7 +317,7 @@ msgstr ""
 msgid "Add several costumes."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.add_costumes:5 of
+#: miniworlds.actors.actor.Actor.add_costumes:4 of
 msgid "List of image paths, color tuples, or costume sources."
 msgstr ""
 
@@ -329,9 +329,9 @@ msgstr ""
 msgid "Animate the current costume."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.animate:3
-#: miniworlds.actors.actor.Actor.animate_costume:4
-#: miniworlds.actors.actor.Actor.animate_loop:3 of
+#: miniworlds.actors.actor.Actor.animate:4
+#: miniworlds.actors.actor.Actor.animate_costume:6
+#: miniworlds.actors.actor.Actor.animate_loop:4 of
 msgid "Frames between animation steps."
 msgstr ""
 
@@ -339,7 +339,7 @@ msgstr ""
 msgid "Animate a specific costume."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.animate_costume:3 of
+#: miniworlds.actors.actor.Actor.animate_costume:4 of
 msgid "Costume to animate."
 msgstr ""
 
@@ -398,7 +398,7 @@ msgstr ""
 msgid "Reflect movement direction after colliding with another actor."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.bounce_from_actor:3 of
+#: miniworlds.actors.actor.Actor.bounce_from_actor:4 of
 msgid "Actor to bounce from."
 msgstr ""
 
@@ -406,19 +406,19 @@ msgstr ""
 msgid "Bounce the actor away from world borders."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.bounce_from_border:3
-#: miniworlds.actors.actor.Actor.detect_actor_at:3
-#: miniworlds.actors.actor.Actor.detect_actor_in_front:3
-#: miniworlds.actors.actor.Actor.set_world:4 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.actors.actor.Actor\\``"
-msgstr ""
-
-#: miniworlds.actors.actor.Actor.bounce_from_border:5 of
+#: miniworlds.actors.actor.Actor.bounce_from_border:4 of
 msgid "Border names such as `\"left\"` or `\"top\"`."
 msgstr ""
 
+#: miniworlds.actors.actor.Actor.bounce_from_border:6
+#: miniworlds.actors.actor.Actor.detect_actor_at:10
+#: miniworlds.actors.actor.Actor.detect_actor_in_front:8
+#: miniworlds.actors.actor.Actor.set_world:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.actors.actor.Actor\\``"
+msgstr ""
+
 #: miniworlds.actors.actor.Actor.bounce_from_border:7
-#: miniworlds.actors.actor.Actor.move_back:5 of
+#: miniworlds.actors.actor.Actor.move_back:6 of
 msgid "The actor itself."
 msgstr ""
 
@@ -550,13 +550,13 @@ msgstr ""
 msgid "Create an actor on a specific world."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.create_on_world:3 of
+#: miniworlds.actors.actor.Actor.create_on_world:4 of
 msgid "World to place the actor on."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.create_on_world:5
-#: miniworlds.actors.actor.Actor.from_center:5
-#: miniworlds.actors.actor.Actor.from_topleft:5 of
+#: miniworlds.actors.actor.Actor.create_on_world:6
+#: miniworlds.actors.actor.Actor.from_center:6
+#: miniworlds.actors.actor.Actor.from_topleft:6 of
 msgid "The created actor."
 msgstr ""
 
@@ -564,13 +564,7 @@ msgstr ""
 msgid "Return the first detected actor."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect:3 of
-msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
-" \\\\\\[\\:py\\:class\\:\\`\\~miniworlds.actors.actor.Actor\\`\\]`"
-msgstr ""
-
-#: miniworlds.actors.actor.Actor.detect:5 of
+#: miniworlds.actors.actor.Actor.detect:4 of
 msgid "Positional arguments forwarded to `detect_all()`."
 msgstr ""
 
@@ -578,9 +572,15 @@ msgstr ""
 msgid "Keyword arguments forwarded to `detect_all()`."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect:8
-#: miniworlds.actors.actor.Actor.detect_actor_at:9
-#: miniworlds.actors.actor.Actor.detect_actor_in_front:8 of
+#: miniworlds.actors.actor.Actor.detect:8 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.actors.actor.Actor\\`"
+" \\| \\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
+msgstr ""
+
+#: miniworlds.actors.actor.Actor.detect:9
+#: miniworlds.actors.actor.Actor.detect_actor_at:11
+#: miniworlds.actors.actor.Actor.detect_actor_in_front:9 of
 msgid "First matching actor, or `None`."
 msgstr ""
 
@@ -588,22 +588,22 @@ msgstr ""
 msgid "Return the first actor at an offset from this actor."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_actor_at:5
+#: miniworlds.actors.actor.Actor.detect_actor_at:4
 #: miniworlds.actors.actor.Actor.detect_all:6 of
 msgid "Direction to check."
 msgstr ""
 
 #: miniworlds.actors.actor.Actor.detect_actor_at:6
 #: miniworlds.actors.actor.Actor.detect_actors_at:6
-#: miniworlds.actors.actor.Actor.detect_all:7
+#: miniworlds.actors.actor.Actor.detect_all:8
 #: miniworlds.actors.actor.Actor.detect_color_at:6 of
 msgid "Distance from the actor center."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_actor_at:7
-#: miniworlds.actors.actor.Actor.detect_actor_in_front:5
-#: miniworlds.actors.actor.Actor.detect_actors_at:7
-#: miniworlds.actors.actor.Actor.detect_actors_in_front:5 of
+#: miniworlds.actors.actor.Actor.detect_actor_at:8
+#: miniworlds.actors.actor.Actor.detect_actor_in_front:4
+#: miniworlds.actors.actor.Actor.detect_actors_at:8
+#: miniworlds.actors.actor.Actor.detect_actors_in_front:4 of
 msgid "Optional actor filter."
 msgstr ""
 
@@ -620,17 +620,17 @@ msgstr ""
 msgid "Return all actors at an offset from this actor."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_actors_at:3
-#: miniworlds.actors.actor.Actor.detect_actors_in_front:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\``"
-msgstr ""
-
-#: miniworlds.actors.actor.Actor.detect_actors_at:5
-#: miniworlds.actors.actor.Actor.detect_color_at:5 of
+#: miniworlds.actors.actor.Actor.detect_actors_at:4
+#: miniworlds.actors.actor.Actor.detect_color_at:4 of
 msgid "Direction to check; omit it to use the actor position."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_actors_at:9 of
+#: miniworlds.actors.actor.Actor.detect_actors_at:10
+#: miniworlds.actors.actor.Actor.detect_actors_in_front:8 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`list\\``"
+msgstr ""
+
+#: miniworlds.actors.actor.Actor.detect_actors_at:11 of
 msgid "List of matching actors."
 msgstr ""
 
@@ -638,7 +638,7 @@ msgstr ""
 msgid "Return all actors directly in front of this actor."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_actors_in_front:8 of
+#: miniworlds.actors.actor.Actor.detect_actors_in_front:9 of
 msgid "Matching actors."
 msgstr ""
 
@@ -646,17 +646,17 @@ msgstr ""
 msgid "Return all actors detected at an offset from this actor."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_all:3 of
+#: miniworlds.actors.actor.Actor.detect_all:4 of
+msgid "Optional actor filter; use `None` for all actors."
+msgstr ""
+
+#: miniworlds.actors.actor.Actor.detect_all:10 of
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\`\\\\ "
 "\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.actors.actor.Actor\\`\\]`"
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_all:5 of
-msgid "Optional actor filter; use `None` for all actors."
-msgstr ""
-
-#: miniworlds.actors.actor.Actor.detect_all:9 of
+#: miniworlds.actors.actor.Actor.detect_all:11 of
 msgid "All matching actors found by the sensor."
 msgstr ""
 
@@ -664,12 +664,12 @@ msgstr ""
 msgid "Return borders detected near the actor."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_borders:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\``"
+#: miniworlds.actors.actor.Actor.detect_borders:4 of
+msgid "Distance in front of the actor to check."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_borders:5 of
-msgid "Distance in front of the actor to check."
+#: miniworlds.actors.actor.Actor.detect_borders:6 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\``"
 msgstr ""
 
 #: miniworlds.actors.actor.Actor.detect_borders:7 of
@@ -684,22 +684,24 @@ msgid "Return whether the actor touches the bottom border."
 msgstr ""
 
 #: miniworlds.actors.actor.Actor.detect_bottom_border:3
-#: miniworlds.actors.actor.Actor.detect_color:3
+#: miniworlds.actors.actor.Actor.detect_color:7
 #: miniworlds.actors.actor.Actor.detect_left_border:3
-#: miniworlds.actors.actor.Actor.detect_pixel:3
-#: miniworlds.actors.actor.Actor.detect_point:3
+#: miniworlds.actors.actor.Actor.detect_pixel:6
+#: miniworlds.actors.actor.Actor.detect_point:6
 #: miniworlds.actors.actor.Actor.detect_right_border:3
 #: miniworlds.actors.actor.Actor.detect_top_border:3
 #: miniworlds.actors.actor.Actor.detecting_bottom_border:3
 #: miniworlds.actors.actor.Actor.detecting_left_border:3
 #: miniworlds.actors.actor.Actor.detecting_right_border:3
 #: miniworlds.actors.actor.Actor.detecting_top_border:3
-#: miniworlds.actors.actor.Actor.has_costume:4 of
+#: miniworlds.actors.actor.Actor.has_costume:3
+#: miniworlds.actors.actor.Actor.is_blockable:12
+#: miniworlds.actors.actor.Actor.is_blocking:11 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`bool\\``"
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_bottom_border:5
-#: miniworlds.actors.actor.Actor.detecting_bottom_border:5 of
+#: miniworlds.actors.actor.Actor.detect_bottom_border:4
+#: miniworlds.actors.actor.Actor.detecting_bottom_border:4 of
 msgid "`True` if the bottom border is detected."
 msgstr ""
 
@@ -707,7 +709,7 @@ msgstr ""
 msgid "Return whether the actor detects a background color."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_color:5 of
+#: miniworlds.actors.actor.Actor.detect_color:4 of
 msgid "Optional RGB/RGBA color tuple. If omitted, any color is detected."
 msgstr ""
 
@@ -719,14 +721,13 @@ msgstr ""
 msgid "Return background colors at an offset from the actor."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_color_at:3 of
+#: miniworlds.actors.actor.Actor.detect_color_at:8 of
 msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Union\\`\\\\ "
-"\\\\\\[\\:py\\:data\\:\\`\\~typing.Tuple\\`\\, "
-"\\:py\\:class\\:\\`\\~typing.List\\`\\]`"
+":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Tuple\\` \\| "
+"\\:py\\:class\\:\\`\\~typing.List\\``"
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_color_at:8 of
+#: miniworlds.actors.actor.Actor.detect_color_at:9 of
 msgid "Color or colors found by the sensor."
 msgstr ""
 
@@ -735,8 +736,8 @@ msgstr ""
 msgid "Return whether the actor touches the left border."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_left_border:5
-#: miniworlds.actors.actor.Actor.detecting_left_border:5 of
+#: miniworlds.actors.actor.Actor.detect_left_border:4
+#: miniworlds.actors.actor.Actor.detecting_left_border:4 of
 msgid "`True` if the left border is detected."
 msgstr ""
 
@@ -744,7 +745,7 @@ msgstr ""
 msgid "Return whether the actor overlaps a screen pixel."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_pixel:5 of
+#: miniworlds.actors.actor.Actor.detect_pixel:4 of
 msgid "Pixel position as `(x, y)`."
 msgstr ""
 
@@ -756,7 +757,7 @@ msgstr ""
 msgid "Return whether the actor overlaps a world point."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_point:5 of
+#: miniworlds.actors.actor.Actor.detect_point:4 of
 msgid "World position as `(x, y)`."
 msgstr ""
 
@@ -768,11 +769,11 @@ msgstr ""
 msgid "Return whether the actor overlaps a rectangle."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_rect:3 of
+#: miniworlds.actors.actor.Actor.detect_rect:4 of
 msgid "Rectangle as `(x, y, width, height)` or `pygame.Rect`."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_rect:5 of
+#: miniworlds.actors.actor.Actor.detect_rect:6 of
 msgid "`True` if the actor overlaps the rectangle."
 msgstr ""
 
@@ -781,8 +782,8 @@ msgstr ""
 msgid "Return whether the actor touches the right border."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_right_border:5
-#: miniworlds.actors.actor.Actor.detecting_right_border:5 of
+#: miniworlds.actors.actor.Actor.detect_right_border:4
+#: miniworlds.actors.actor.Actor.detecting_right_border:4 of
 msgid "`True` if the right border is detected."
 msgstr ""
 
@@ -791,8 +792,8 @@ msgstr ""
 msgid "Return whether the actor touches the top border."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.detect_top_border:5
-#: miniworlds.actors.actor.Actor.detecting_top_border:5 of
+#: miniworlds.actors.actor.Actor.detect_top_border:4
+#: miniworlds.actors.actor.Actor.detecting_top_border:4 of
 msgid "`True` if the top border is detected."
 msgstr ""
 
@@ -827,12 +828,12 @@ msgid "Flip the costume horizontally and turn the actor around."
 msgstr ""
 
 #: miniworlds.actors.actor.Actor.flip_x:3
-#: miniworlds.actors.actor.Actor.point_towards_actor:3
-#: miniworlds.actors.actor.Actor.turn_left:3 of
+#: miniworlds.actors.actor.Actor.point_towards_actor:6
+#: miniworlds.actors.actor.Actor.turn_left:6 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.flip_x:5 of
+#: miniworlds.actors.actor.Actor.flip_x:4 of
 msgid "The new actor direction."
 msgstr ""
 
@@ -840,7 +841,7 @@ msgstr ""
 msgid "Create an actor positioned by its center."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.from_center:3 of
+#: miniworlds.actors.actor.Actor.from_center:4 of
 msgid "Center position as `(x, y)`."
 msgstr ""
 
@@ -848,7 +849,7 @@ msgstr ""
 msgid "Create an actor positioned by its top-left corner."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.from_topleft:3 of
+#: miniworlds.actors.actor.Actor.from_topleft:4 of
 msgid "Top-left position as `(x, y)`."
 msgstr ""
 
@@ -856,26 +857,26 @@ msgstr ""
 msgid "Gets the distance to another actor or a position"
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.get_distance_to:3
-#: miniworlds.actors.actor.Actor.set_direction:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
-msgstr ""
-
-#: miniworlds.actors.actor.Actor.get_distance_to:5 of
+#: miniworlds.actors.actor.Actor.get_distance_to:4 of
 msgid "Actor or Position"
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.get_distance_to:7 of
+#: miniworlds.actors.actor.Actor.get_distance_to:6 of
 msgid ""
 "The distance between actor (measured from actor.center) to actor or "
 "position."
+msgstr ""
+
+#: miniworlds.actors.actor.Actor.get_distance_to:8
+#: miniworlds.actors.actor.Actor.set_direction:7 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`float\\``"
 msgstr ""
 
 #: miniworlds.actors.actor.Actor.get_local_rect:1 of
 msgid "Return actor rect in camera-local coordinates."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.get_local_rect:4 of
+#: miniworlds.actors.actor.Actor.get_local_rect:3 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~pygame.rect.Rect\\``"
 msgstr ""
 
@@ -904,6 +905,12 @@ msgstr ""
 #: miniworlds.actors.actor.Actor.is_flipped:9
 #: miniworlds.actors.actor.Actor.is_rotatable:13 of
 msgid "bool"
+msgstr ""
+
+#: miniworlds.actors.actor.Actor.is_blockable
+#: miniworlds.actors.actor.Actor.is_blocking
+#: miniworlds.actors.actor.Actor.origin of
+msgid "Setter accepts"
 msgstr ""
 
 #: miniworlds.actors.actor.Actor.is_blocking:1 of
@@ -966,21 +973,21 @@ msgstr ""
 msgid "Move the actor."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.move:3
-#: miniworlds.actors.actor.Actor.move_in_direction:6 of
+#: miniworlds.actors.actor.Actor.move:4
+#: miniworlds.actors.actor.Actor.move_in_direction:8 of
 msgid "Number of steps to move."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.move:4 of
+#: miniworlds.actors.actor.Actor.move:6 of
 msgid "Optional direction. If omitted, the current actor direction is used."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.move:7
-#: miniworlds.actors.actor.Actor.move_away:6
-#: miniworlds.actors.actor.Actor.move_in_direction:8
-#: miniworlds.actors.actor.Actor.move_to:5
-#: miniworlds.actors.actor.Actor.move_towards:6
-#: miniworlds.actors.actor.Actor.move_vector:5
+#: miniworlds.actors.actor.Actor.move:9
+#: miniworlds.actors.actor.Actor.move_away:8
+#: miniworlds.actors.actor.Actor.move_in_direction:10
+#: miniworlds.actors.actor.Actor.move_to:6
+#: miniworlds.actors.actor.Actor.move_towards:8
+#: miniworlds.actors.actor.Actor.move_vector:6
 #: miniworlds.actors.actor.Actor.undo_move:3 of
 msgid "The moved actor."
 msgstr ""
@@ -989,13 +996,13 @@ msgstr ""
 msgid "Move away from a target actor or position."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.move_away:3
-#: miniworlds.actors.actor.Actor.move_towards:3 of
+#: miniworlds.actors.actor.Actor.move_away:4
+#: miniworlds.actors.actor.Actor.move_towards:4 of
 msgid "Target actor or position."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.move_away:4
-#: miniworlds.actors.actor.Actor.move_towards:4 of
+#: miniworlds.actors.actor.Actor.move_away:6
+#: miniworlds.actors.actor.Actor.move_towards:6 of
 msgid "Step size."
 msgstr ""
 
@@ -1003,7 +1010,7 @@ msgstr ""
 msgid "Move the actor backward."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.move_back:3 of
+#: miniworlds.actors.actor.Actor.move_back:4 of
 msgid "Number of steps to move backward."
 msgstr ""
 
@@ -1019,7 +1026,7 @@ msgstr ""
 msgid "`direction` may be a number, a direction string, or a target position."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.move_in_direction:5 of
+#: miniworlds.actors.actor.Actor.move_in_direction:6 of
 msgid "Direction angle, direction name, or target position."
 msgstr ""
 
@@ -1027,8 +1034,8 @@ msgstr ""
 msgid "Move the actor to a world position."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.move_to:3
-#: miniworlds.actors.actor.Actor.point_towards_position:5 of
+#: miniworlds.actors.actor.Actor.move_to:4
+#: miniworlds.actors.actor.Actor.point_towards_position:4 of
 msgid "Target position as `(x, y)`."
 msgstr ""
 
@@ -1040,7 +1047,7 @@ msgstr ""
 msgid "Move the actor by a vector."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.move_vector:3 of
+#: miniworlds.actors.actor.Actor.move_vector:4 of
 msgid "Vector-like movement delta."
 msgstr ""
 
@@ -1061,16 +1068,16 @@ msgstr ""
 msgid "Called when the actor is clicked with the left mouse button."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.on_clicked_left:3
-#: miniworlds.actors.actor.Actor.on_clicked_right:3
-#: miniworlds.actors.actor.Actor.on_mouse_left:7
-#: miniworlds.actors.actor.Actor.on_mouse_left_down:3
-#: miniworlds.actors.actor.Actor.on_mouse_left_up:3
-#: miniworlds.actors.actor.Actor.on_mouse_motion:6
-#: miniworlds.actors.actor.Actor.on_mouse_over:3
-#: miniworlds.actors.actor.Actor.on_mouse_right:6
-#: miniworlds.actors.actor.Actor.on_mouse_right_down:3
-#: miniworlds.actors.actor.Actor.on_mouse_right_up:3 of
+#: miniworlds.actors.actor.Actor.on_clicked_left:4
+#: miniworlds.actors.actor.Actor.on_clicked_right:4
+#: miniworlds.actors.actor.Actor.on_mouse_left:8
+#: miniworlds.actors.actor.Actor.on_mouse_left_down:4
+#: miniworlds.actors.actor.Actor.on_mouse_left_up:4
+#: miniworlds.actors.actor.Actor.on_mouse_motion:7
+#: miniworlds.actors.actor.Actor.on_mouse_over:4
+#: miniworlds.actors.actor.Actor.on_mouse_right:7
+#: miniworlds.actors.actor.Actor.on_mouse_right_down:4
+#: miniworlds.actors.actor.Actor.on_mouse_right_up:4 of
 msgid "Current mouse position as `(x, y)`."
 msgstr ""
 
@@ -1082,7 +1089,7 @@ msgstr ""
 msgid "Called when this actor detects another actor."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.on_detecting_actor:3 of
+#: miniworlds.actors.actor.Actor.on_detecting_actor:4 of
 msgid "Detected actor."
 msgstr ""
 
@@ -1090,7 +1097,7 @@ msgstr ""
 msgid "Called when the actor detects one or more world borders."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.on_detecting_borders:3 of
+#: miniworlds.actors.actor.Actor.on_detecting_borders:4 of
 msgid "Border names, for example `[\"left\", \"top\"]`."
 msgstr ""
 
@@ -1124,7 +1131,7 @@ msgid ""
 "`on_key_down_up`, or `on_key_down_down`."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.on_key_down:9 of
+#: miniworlds.actors.actor.Actor.on_key_down:10 of
 msgid "List of key name variants, for example `[\"A\", \"a\"]` or `[\"left\"]`."
 msgstr ""
 
@@ -1139,7 +1146,7 @@ msgid ""
 "`on_key_pressed_w` or `on_key_pressed_left`."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.on_key_pressed:7 of
+#: miniworlds.actors.actor.Actor.on_key_pressed:8 of
 msgid ""
 "List of key name variants currently held, for example `[\"W\", \"w\"]` or"
 " `[\"up\"]`."
@@ -1149,7 +1156,7 @@ msgstr ""
 msgid "Called once when a previously pressed key is released."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.on_key_up:3 of
+#: miniworlds.actors.actor.Actor.on_key_up:4 of
 msgid "List of key name variants, same format as in `on_key_down()`."
 msgstr ""
 
@@ -1157,7 +1164,7 @@ msgstr ""
 msgid "Called when the mouse cursor leaves the actor area."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.on_mouse_leave:3 of
+#: miniworlds.actors.actor.Actor.on_mouse_leave:4 of
 msgid "The mouse position when it left the actor."
 msgstr ""
 
@@ -1248,19 +1255,23 @@ msgstr ""
 msgid "Current origin mode used for size and position operations."
 msgstr ""
 
+#: miniworlds.actors.actor.Actor.origin:3 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`str\\``"
+msgstr ""
+
 #: miniworlds.actors.actor.Actor.point_towards:1 of
 msgid "Point the actor toward a target actor or position, without moving."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.point_towards:3
-#: miniworlds.actors.actor.Actor.point_towards_position:3 of
-msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Union\\`\\\\ "
-"\\\\\\[\\:py\\:class\\:\\`int\\`\\, \\:py\\:class\\:\\`float\\`\\]`"
+#: miniworlds.actors.actor.Actor.point_towards:4 of
+msgid "Target actor or position as `(x, y)`."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.point_towards:5 of
-msgid "Target actor or position as `(x, y)`."
+#: miniworlds.actors.actor.Actor.point_towards:6
+#: miniworlds.actors.actor.Actor.point_towards_position:6 of
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\` \\| "
+"\\:py\\:class\\:\\`float\\``"
 msgstr ""
 
 #: miniworlds.actors.actor.Actor.point_towards:7
@@ -1268,7 +1279,7 @@ msgstr ""
 #: miniworlds.actors.actor.Actor.point_towards_position:7
 #: miniworlds.actors.actor.Actor.set_direction:8
 #: miniworlds.actors.actor.Actor.turn_left:7
-#: miniworlds.actors.actor.Actor.turn_right:5 of
+#: miniworlds.actors.actor.Actor.turn_right:6 of
 msgid "The new direction."
 msgstr ""
 
@@ -1276,7 +1287,7 @@ msgstr ""
 msgid "Point the actor toward another actor."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.point_towards_actor:5 of
+#: miniworlds.actors.actor.Actor.point_towards_actor:4 of
 msgid "Target actor."
 msgstr ""
 
@@ -1296,12 +1307,12 @@ msgstr ""
 msgid "Remove this actor from its world."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.remove:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~collections.defaultdict\\``"
+#: miniworlds.actors.actor.Actor.remove:4 of
+msgid "Whether to remove the underlying pygame sprite too."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.remove:5 of
-msgid "Whether to remove the underlying pygame sprite too."
+#: miniworlds.actors.actor.Actor.remove:6 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~collections.defaultdict\\``"
 msgstr ""
 
 #: miniworlds.actors.actor.Actor.remove:7 of
@@ -1319,7 +1330,7 @@ msgstr ""
 msgid "Remove a costume."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.remove_costume:3 of
+#: miniworlds.actors.actor.Actor.remove_costume:4 of
 msgid ""
 "Costume index or costume object. If omitted, the current costume is "
 "removed."
@@ -1333,8 +1344,8 @@ msgstr ""
 msgid "Scale actor height by a factor."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.scale_height:3
-#: miniworlds.actors.actor.Actor.scale_width:3 of
+#: miniworlds.actors.actor.Actor.scale_height:4
+#: miniworlds.actors.actor.Actor.scale_width:4 of
 msgid "Scale factor."
 msgstr ""
 
@@ -1346,7 +1357,7 @@ msgstr ""
 msgid "Send a message through the world event system."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.send_message:3 of
+#: miniworlds.actors.actor.Actor.send_message:4 of
 msgid "Message name."
 msgstr ""
 
@@ -1362,7 +1373,7 @@ msgstr ""
 msgid "Point the actor in a direction."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.set_direction:5 of
+#: miniworlds.actors.actor.Actor.set_direction:4 of
 msgid ""
 "Direction as an angle or string such as `\"up\"`, `\"right\"`, "
 "`\"down\"`, or `\"left\"`."
@@ -1376,7 +1387,7 @@ msgstr ""
 msgid "Set actor size."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.set_size:3 of
+#: miniworlds.actors.actor.Actor.set_size:4 of
 msgid "Size as `(width, height)` or a scalar size."
 msgstr ""
 
@@ -1406,7 +1417,7 @@ msgstr ""
 msgid "Switch to another costume."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.switch_costume:5 of
+#: miniworlds.actors.actor.Actor.switch_costume:4 of
 msgid "Costume index or costume object."
 msgstr ""
 
@@ -1414,7 +1425,7 @@ msgstr ""
 msgid "Switch the actor origin while preserving its screen position."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.switch_origin:3 of
+#: miniworlds.actors.actor.Actor.switch_origin:4 of
 msgid "`\"center\"` or `\"topleft\"`."
 msgstr ""
 
@@ -1446,8 +1457,8 @@ msgstr ""
 msgid "Turn the actor left."
 msgstr ""
 
-#: miniworlds.actors.actor.Actor.turn_left:5
-#: miniworlds.actors.actor.Actor.turn_right:3 of
+#: miniworlds.actors.actor.Actor.turn_left:4
+#: miniworlds.actors.actor.Actor.turn_right:4 of
 msgid "Degrees to turn."
 msgstr ""
 
@@ -1490,3 +1501,19 @@ msgstr ""
 #~ " \\:py\\:class\\:\\`float\\``"
 #~ msgstr ""
 
+#~ msgid ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
+#~ " \\\\\\[\\:py\\:class\\:\\`\\~miniworlds.actors.actor.Actor\\`\\]`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Union\\`\\\\"
+#~ " \\\\\\[\\:py\\:data\\:\\`\\~typing.Tuple\\`\\, "
+#~ "\\:py\\:class\\:\\`\\~typing.List\\`\\]`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Union\\`\\\\"
+#~ " \\\\\\[\\:py\\:class\\:\\`int\\`\\, "
+#~ "\\:py\\:class\\:\\`float\\`\\]`"
+#~ msgstr ""

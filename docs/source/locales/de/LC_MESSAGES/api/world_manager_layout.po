@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-22 07:16+0200\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -66,28 +66,27 @@ msgstr ""
 msgid "Initialize a LayoutManager for a given world and application."
 msgstr ""
 
+#: ../../source/api/world_manager_layout.md
 #: miniworlds.worlds.manager.layout_manager.LayoutManager.__init__
 #: miniworlds.worlds.manager.layout_manager.LayoutManager.add_bottom
 #: miniworlds.worlds.manager.layout_manager.LayoutManager.add_left
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_right
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.remove_world
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.switch_world of
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_right of
 msgid "Parameters"
 msgstr ""
 
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.__init__:3 of
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.__init__:4 of
 msgid "The World instance that owns this layout manager."
 msgstr ""
 
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.__init__:4 of
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.__init__:6 of
 msgid "The application instance managing all worlds."
 msgstr ""
 
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.__init__:7
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_bottom:11
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_left:14
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_right:11
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.remove_world:8
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.__init__:9
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_bottom:12
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_left:15
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_right:12
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.remove_world:7
 #: miniworlds.worlds.manager.layout_manager.LayoutManager.switch_world:9
 #: miniworlds.worlds.manager.layout_manager.LayoutManager.window_docking_position:6
 #: of
@@ -98,28 +97,27 @@ msgstr ""
 msgid "Adds a new world below the current world."
 msgstr ""
 
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_bottom
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_left
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_right
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.remove_world
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.switch_world of
-msgid "Return type"
-msgstr ""
-
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_bottom:3
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_left:6
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_right:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.world.World\\``"
-msgstr ""
-
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_bottom:5
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_left:8
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_right:5 of
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_bottom:4
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_left:7
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_right:4 of
 msgid "The World instance to dock."
 msgstr ""
 
 #: miniworlds.worlds.manager.layout_manager.LayoutManager.add_bottom:6 of
 msgid "Height of the added world in pixels (default: 100)."
+msgstr ""
+
+#: ../../source/api/world_manager_layout.md
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_bottom
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_left
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_right of
+msgid "Return type"
+msgstr ""
+
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_bottom:8
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_left:11
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_right:8 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.worlds.world.World\\``"
 msgstr ""
 
 #: miniworlds.worlds.manager.layout_manager.LayoutManager.add_bottom
@@ -130,9 +128,9 @@ msgstr ""
 msgid "Returns"
 msgstr ""
 
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_bottom:8
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_left:11
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_right:8 of
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_bottom:9
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_left:12
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.add_right:9 of
 msgid "The newly added World instance."
 msgstr ""
 
@@ -159,20 +157,20 @@ msgstr ""
 msgid "Removes a world from the current layout."
 msgstr ""
 
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.remove_world:3
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.switch_world:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.remove_world:4 of
+msgid "The World instance to remove."
 msgstr ""
 
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.remove_world:5 of
-msgid "The World instance to remove."
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.remove_world:10
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.switch_world:12 of
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
 #: miniworlds.worlds.manager.layout_manager.LayoutManager.switch_world:1 of
 msgid "Switches focus to another world."
 msgstr ""
 
-#: miniworlds.worlds.manager.layout_manager.LayoutManager.switch_world:5 of
+#: miniworlds.worlds.manager.layout_manager.LayoutManager.switch_world:4 of
 msgid "The World instance to activate."
 msgstr ""
 
@@ -190,3 +188,5 @@ msgstr ""
 msgid "A string such as \"right\" or \"bottom\", or None if undocked."
 msgstr ""
 
+#~ msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#~ msgstr ""

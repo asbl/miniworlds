@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 08:22+0100\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: gpt-po v1.1.1\n"
 "Language: de\n"
@@ -76,7 +76,7 @@ msgstr ""
 msgid "Return type"
 msgstr "Gib str(self) zurück."
 
-#: miniworlds.appearances.background.Background.add_drawing_command:4 of
+#: miniworlds.appearances.background.Background.add_drawing_command:3 of
 #, fuzzy
 msgid ""
 ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`dict\\`\\\\ "
@@ -88,7 +88,7 @@ msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
 msgid "Add an image source and immediately refresh the window surface."
 msgstr "Fügt eine Bildquelle hinzu und aktualisiert sofort die Fensteroberfläche."
 
-#: miniworlds.appearances.background.Background.add_image:4 of
+#: miniworlds.appearances.background.Background.add_image:3 of
 msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
 msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
 
@@ -96,19 +96,19 @@ msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
 msgid "Clear persistent background drawings."
 msgstr ""
 
-#: miniworlds.appearances.background.Background.clear_drawing_layer:3
-#: miniworlds.appearances.background.Background.set_drawing_commands:4 of
-#, fuzzy
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
-msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
-
 #: ../../source/api/background.md
 msgid "Parameters"
 msgstr ""
 
-#: miniworlds.appearances.background.Background.clear_drawing_layer:5 of
+#: miniworlds.appearances.background.Background.clear_drawing_layer:4 of
 msgid "If provided, only commands with this owner id are removed."
 msgstr ""
+
+#: miniworlds.appearances.background.Background.clear_drawing_layer:6
+#: miniworlds.appearances.background.Background.set_drawing_commands:3 of
+#, fuzzy
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
+msgstr ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
 
 #: miniworlds.appearances.background.Background.drawing_commands:1 of
 #, fuzzy
@@ -132,7 +132,7 @@ msgstr "Ob eine Rasterüberlagerung angezeigt wird."
 msgid "Accepts `True`, `False`, or a color tuple to set the grid color."
 msgstr "grid kann `True`, `False` oder ein Farb-Tupel sein"
 
-#: ../../docstring miniworlds.appearances.background.Background.parent:1 of
+#: miniworlds.appearances.background.Background.parent:1 of
 msgid "Background.parent The world to which the background belongs to"
 msgstr "Background.parent Die Welt, zu der der Hintergrund gehört"
 

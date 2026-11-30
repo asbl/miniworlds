@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-22 11:48+0200\n"
+"POT-Creation-Date: 2026-11-30 08:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -68,26 +68,26 @@ msgid "This is called by `add_costume()` and `add_background()` in subclasses."
 msgstr ""
 
 #: ../../source/api/appearances_manager.md
-msgid "Return type"
-msgstr ""
-
-#: miniworlds.appearances.appearances_manager.AppearancesManager.add_new_appearance:5
-#: miniworlds.appearances.appearances_manager.AppearancesManager.add_new_appearance_from_list:2
-#: miniworlds.appearances.appearances_manager.AppearancesManager.create_appearance:4
-#: miniworlds.appearances.appearances_manager.AppearancesManager.get_actual_appearance:6
-#: miniworlds.appearances.appearances_manager.AppearancesManager.next_appearance:3
-#: miniworlds.appearances.appearances_manager.AppearancesManager.switch_appearance:3
-#: of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.appearances.appearance.Appearance\\``"
-msgstr ""
-
-#: ../../source/api/appearances_manager.md
 msgid "Parameters"
 msgstr ""
 
-#: miniworlds.appearances.appearances_manager.AppearancesManager.add_new_appearance:7
+#: miniworlds.appearances.appearances_manager.AppearancesManager.add_new_appearance:6
 #: of
 msgid "Image path, surface, color tuple, costume, or `None`."
+msgstr ""
+
+#: ../../source/api/appearances_manager.md
+msgid "Return type"
+msgstr ""
+
+#: miniworlds.appearances.appearances_manager.AppearancesManager.add_new_appearance:8
+#: miniworlds.appearances.appearances_manager.AppearancesManager.add_new_appearance_from_list:1
+#: miniworlds.appearances.appearances_manager.AppearancesManager.create_appearance:3
+#: miniworlds.appearances.appearances_manager.AppearancesManager.get_actual_appearance:5
+#: miniworlds.appearances.appearances_manager.AppearancesManager.next_appearance:5
+#: miniworlds.appearances.appearances_manager.AppearancesManager.switch_appearance:6
+#: of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.appearances.appearance.Appearance\\``"
 msgstr ""
 
 #: ../../source/api/appearances_manager.md
@@ -95,25 +95,25 @@ msgid "Returns"
 msgstr ""
 
 #: miniworlds.appearances.appearances_manager.AppearancesManager.add_new_appearance:9
-#: miniworlds.appearances.appearances_manager.AppearancesManager.set_new_appearance:8
+#: miniworlds.appearances.appearances_manager.AppearancesManager.set_new_appearance:9
 #: miniworlds.appearances.appearances_manager.AppearancesManager.switch_appearance:7
 #: of
 msgid "The newly active appearance."
 msgstr ""
 
-#: miniworlds.appearances.appearances_manager.AppearancesManager.add_new_appearances:2
-#: miniworlds.appearances.appearances_manager.AppearancesManager.self_remove:4
+#: miniworlds.appearances.appearances_manager.AppearancesManager.add_new_appearances:1
+#: miniworlds.appearances.appearances_manager.AppearancesManager.self_remove:3
 #: of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+msgid ":sphinx_autodoc_typehints_type:`\\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
 #: miniworlds.appearances.appearances_manager.AppearancesManager.animate:1 of
 msgid "Starts animating the currently active appearance."
 msgstr ""
 
-#: miniworlds.appearances.appearances_manager.AppearancesManager.animate:3
-#: miniworlds.appearances.appearances_manager.AppearancesManager.animate_appearance:4
-#: miniworlds.appearances.appearances_manager.AppearancesManager.set_animation_speed:3
+#: miniworlds.appearances.appearances_manager.AppearancesManager.animate:4
+#: miniworlds.appearances.appearances_manager.AppearancesManager.animate_appearance:6
+#: miniworlds.appearances.appearances_manager.AppearancesManager.set_animation_speed:4
 #: of
 msgid "Number of frames between image changes."
 msgstr ""
@@ -123,7 +123,7 @@ msgstr ""
 msgid "Switches to a specific appearance and starts animating it."
 msgstr ""
 
-#: miniworlds.appearances.appearances_manager.AppearancesManager.animate_appearance:3
+#: miniworlds.appearances.appearances_manager.AppearancesManager.animate_appearance:4
 #: of
 #, fuzzy
 msgid "The appearance to animate."
@@ -149,13 +149,13 @@ msgid "Searches for appearance; returns index of appearance"
 msgstr ""
 
 #: miniworlds.appearances.appearances_manager.AppearancesManager.find_appearance:3
-#: miniworlds.appearances.appearances_manager.AppearancesManager.length:3 of
-msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
+#: of
+msgid "Index of found appearance; -1 if appearance was not found."
 msgstr ""
 
 #: miniworlds.appearances.appearances_manager.AppearancesManager.find_appearance:5
-#: of
-msgid "Index of found appearance; -1 if appearance was not found."
+#: miniworlds.appearances.appearances_manager.AppearancesManager.length:5 of
+msgid ":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`int\\``"
 msgstr ""
 
 #: miniworlds.appearances.appearances_manager.AppearancesManager.get_actual_appearance:1
@@ -168,19 +168,18 @@ msgstr ""
 msgid "If no appearance exists yet, a default one is created first."
 msgstr ""
 
-#: miniworlds.appearances.appearances_manager.AppearancesManager.get_appearance_at_index:2
+#: miniworlds.appearances.appearances_manager.AppearancesManager.get_appearance_at_index:1
 #: of
 msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
-" "
-"\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.appearances.appearance.Appearance\\`\\]`"
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~miniworlds.appearances.appearance.Appearance\\`"
+" \\| \\:sphinx\\_autodoc\\_typehints\\_constant\\:\\`None\\``"
 msgstr ""
 
 #: miniworlds.appearances.appearances_manager.AppearancesManager.length:1 of
 msgid "Returns the number of appearances currently managed."
 msgstr ""
 
-#: miniworlds.appearances.appearances_manager.AppearancesManager.length:5 of
+#: miniworlds.appearances.appearances_manager.AppearancesManager.length:3 of
 msgid "Number of costumes or backgrounds in the manager."
 msgstr ""
 
@@ -189,13 +188,13 @@ msgid "Returns all appearances in manager as list."
 msgstr ""
 
 #: miniworlds.appearances.appearances_manager.AppearancesManager.list:3 of
-msgid ""
-":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\`\\\\ "
-"\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.appearances.appearance.Appearance\\`\\]`"
+msgid "All appearances in manager as list"
 msgstr ""
 
 #: miniworlds.appearances.appearances_manager.AppearancesManager.list:5 of
-msgid "All appearances in manager as list"
+msgid ""
+":sphinx_autodoc_typehints_type:`\\:py\\:class\\:\\`\\~typing.List\\`\\\\ "
+"\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.appearances.appearance.Appearance\\`\\]`"
 msgstr ""
 
 #: miniworlds.appearances.appearances_manager.AppearancesManager.next_appearance:1
@@ -203,7 +202,7 @@ msgstr ""
 msgid "Switches to next appearance"
 msgstr ""
 
-#: miniworlds.appearances.appearances_manager.AppearancesManager.next_appearance:5
+#: miniworlds.appearances.appearances_manager.AppearancesManager.next_appearance:3
 #: of
 msgid "the switched appearance"
 msgstr ""
@@ -228,7 +227,7 @@ msgstr ""
 msgid "Removes last costume."
 msgstr ""
 
-#: miniworlds.appearances.appearances_manager.AppearancesManager.remove_appearance:6
+#: miniworlds.appearances.appearances_manager.AppearancesManager.remove_appearance:7
 #: of
 msgid ""
 "The index of the new appearance or the Appearance which should be removed"
@@ -255,7 +254,7 @@ msgstr ""
 msgid "Enables or disables animation for all managed appearances."
 msgstr ""
 
-#: miniworlds.appearances.appearances_manager.AppearancesManager.set_animated:3
+#: miniworlds.appearances.appearances_manager.AppearancesManager.set_animated:4
 #: of
 msgid "``True`` to animate appearances, otherwise ``False``."
 msgstr ""
@@ -270,7 +269,7 @@ msgstr ""
 msgid "Sets the border width for all managed appearances."
 msgstr ""
 
-#: miniworlds.appearances.appearances_manager.AppearancesManager.set_border:3
+#: miniworlds.appearances.appearances_manager.AppearancesManager.set_border:4
 #: of
 msgid "Border width in pixels."
 msgstr ""
@@ -285,7 +284,7 @@ msgstr ""
 msgid "If no appearance exists yet, this behaves like `add_new_appearance()`."
 msgstr ""
 
-#: miniworlds.appearances.appearances_manager.AppearancesManager.set_new_appearance:5
+#: miniworlds.appearances.appearances_manager.AppearancesManager.set_new_appearance:6
 #: of
 msgid ""
 "Image source, color tuple, surface, costume instance, or `None` for a "
@@ -297,7 +296,7 @@ msgstr ""
 msgid "Sets whether appearances should scale to the parent size."
 msgstr ""
 
-#: miniworlds.appearances.appearances_manager.AppearancesManager.set_scaled:3
+#: miniworlds.appearances.appearances_manager.AppearancesManager.set_scaled:4
 #: of
 msgid "``True`` to scale managed appearances."
 msgstr ""
@@ -307,7 +306,7 @@ msgstr ""
 msgid "Sets whether appearances should scale to the parent height."
 msgstr ""
 
-#: miniworlds.appearances.appearances_manager.AppearancesManager.set_scaled_to_height:3
+#: miniworlds.appearances.appearances_manager.AppearancesManager.set_scaled_to_height:4
 #: of
 msgid "``True`` to scale to height."
 msgstr ""
@@ -317,7 +316,7 @@ msgstr ""
 msgid "Sets whether appearances should scale to the parent width."
 msgstr ""
 
-#: miniworlds.appearances.appearances_manager.AppearancesManager.set_scaled_to_width:3
+#: miniworlds.appearances.appearances_manager.AppearancesManager.set_scaled_to_width:4
 #: of
 msgid "``True`` to scale to width."
 msgstr ""
@@ -327,7 +326,7 @@ msgstr ""
 msgid "Sets whether small images may be scaled up."
 msgstr ""
 
-#: miniworlds.appearances.appearances_manager.AppearancesManager.set_upscaled:3
+#: miniworlds.appearances.appearances_manager.AppearancesManager.set_upscaled:4
 #: of
 msgid "``True`` to allow upscaling."
 msgstr ""
@@ -337,7 +336,7 @@ msgstr ""
 msgid "Switches the active costume or background."
 msgstr ""
 
-#: miniworlds.appearances.appearances_manager.AppearancesManager.switch_appearance:5
+#: miniworlds.appearances.appearances_manager.AppearancesManager.switch_appearance:4
 #: of
 msgid "Either the appearance index or the appearance instance."
 msgstr ""
@@ -347,3 +346,11 @@ msgstr ""
 #~ " \\| \\:py\\:obj\\:\\`None\\``"
 #~ msgstr ""
 
+#~ msgid ":sphinx_autodoc_typehints_type:`\\:py\\:obj\\:\\`None\\``"
+#~ msgstr ""
+
+#~ msgid ""
+#~ ":sphinx_autodoc_typehints_type:`\\:py\\:data\\:\\`\\~typing.Optional\\`\\\\"
+#~ " "
+#~ "\\\\\\[\\:py\\:class\\:\\`\\~miniworlds.appearances.appearance.Appearance\\`\\]`"
+#~ msgstr ""

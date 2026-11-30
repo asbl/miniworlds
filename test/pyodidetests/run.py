@@ -41,12 +41,11 @@ def _bdist_wheel(source_dir: Path, target: Path, pattern: str) -> str:
     subprocess.run(
         [
             sys.executable,
-            "setup.py",
-            "bdist_wheel",
-            "--dist-dir",
+            "-m",
+            "build",
+            "--wheel",
+            "--outdir",
             str(target),
-            "--bdist-dir",
-            str(target / "build"),
         ],
         cwd=source_dir,
         check=True,
