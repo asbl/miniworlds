@@ -35,7 +35,15 @@ class FontManager:
             else:
                 return self._font
         if self.font_path is None:
-            font = pygame.font.SysFont(self.font_style, int(font_size))
+            # Pyodide/emscripten has no system fonts. SysFont() still warns that
+            # the requested style is missing on every call, even though it
+            # immediately falls back to pygame's bundled default font. Ask for
+            # that default directly when the style cannot be matched, so the
+            # browser console stays free of bogus "font not found" lines.
+            if pygame.font.match_font(self.font_style) is None:
+                font = pygame.font.Font(None, font_size)
+            else:
+                font = pygame.font.SysFont(self.font_style, font_size)
         else:
             font = pygame.font.Font(self.font_path, font_size)
         self._font_key = key
