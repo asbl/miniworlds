@@ -181,6 +181,28 @@ mw.World().run()
         assert codes(found) == ["missing-self-param"]
         assert "def act(self" in found[0]["message"]
 
+    def test_objects_first_handler_accepts_any_positional_receiver(self):
+        source = HEADER + '''world = mw.World()
+player = mw.Actor()
+
+@player.register
+def act(actor, /):
+    actor.move()
+
+@player.register
+def on_setup(*args):
+    pass
+
+world.run()
+'''
+        assert hints(source) == []
+        found = hints(source.replace("actor.move()", "actor.mov()"))
+        assert codes(found) == ["unknown-member"]
+        assert found[0]["replacement"] == "actor.move"
+        found = hints(source.replace("actor.move()", "move()"))
+        assert codes(found) == ["missing-self"]
+        assert found[0]["replacement"] == "actor.move"
+
     def test_objects_first_handler_forgets_self_before_a_member(self):
         found = hints(HEADER + "player = mw.Actor((1, 2))\n\n\n@player.register\ndef act(self):\n    move(2)\n\nmw.World().run()\n")
         assert codes(found) == ["missing-self"]
@@ -228,6 +250,71 @@ world.run()
         found = hints(source)
         assert codes(found) == ["unknown-member"]
         assert found[0]["replacement"] == "self.geschwindigkeit"
+
+    def test_handler_attributes_belong_to_their_own_object(self):
+        source = HEADER + '''world = mw.World()
+first = mw.Actor()
+second = mw.Actor()
+
+@first.register
+def on_setup(actor):
+    actor.energie = 3
+
+@second.register
+def act(self):
+    print(self.energie)
+
+world.run()
+'''
+        found = hints(source)
+        assert codes(found) == ["unknown-member"]
+        assert "self.energie" in found[0]["message"]
+        assert found[0]["replacement"] is None
+        assert hints(source.replace("second = mw.Actor()", "second = mw.Actor()\nsecond.energie = 2")) == []
+
+    def test_handler_objects_with_the_same_name_in_separate_scopes(self):
+        source = HEADER + '''world = mw.World()
+player = mw.Actor()
+
+@player.register
+def on_setup(self):
+    self.energie = 3
+
+def spawn():
+    player = mw.Actor()
+
+    @player.register
+    def act(self):
+        print(self.energie)
+
+spawn()
+world.run()
+'''
+        assert codes(hints(source)) == ["unknown-member"]
+
+    def test_nested_handler_does_not_add_attributes_to_the_class(self):
+        source = HEADER + '''world = mw.World()
+
+class Player(mw.Actor):
+    def setup(self):
+        other = Player()
+
+        @other.register
+        def act(self):
+            self.energie = 3
+
+player = Player()
+
+class Setup:
+    @player.register
+    def act(actor):
+        print(actor.energie)
+
+world.run()
+'''
+        found = hints(source)
+        assert codes(found) == ["unknown-member"]
+        assert "actor.energie" in found[0]["message"]
 
     def test_a_correct_objects_first_program_has_no_hints(self):
         source = HEADER + '''world = mw.World(400, 300)
@@ -287,6 +374,65 @@ world.run()
         found = hints(source)
         assert codes(found) == ["unknown-member"]
         assert found[0]["replacement"] == "self.move"
+
+    def test_handler_resolves_its_receiver_in_the_enclosing_scope(self):
+        source = HEADER + '''world = mw.World()
+ship = mw.Actor()
+
+
+def unrelated():
+    ship = mw.World()
+
+
+def attach():
+    @ship.register
+    def act(self):
+        self.mov(2)
+
+
+attach()
+world.run()
+'''
+        found = hints(source)
+        assert codes(found) == ["unknown-member"]
+        assert found[0]["replacement"] == "self.move"
+
+    def test_unrelated_register_decorator_does_not_require_a_receiver(self):
+        source = HEADER + '''class Registry:
+    @staticmethod
+    def register(callback):
+        return callback
+
+
+registry = Registry()
+
+@registry.register
+def refresh():
+    pass
+
+mw.World().run()
+'''
+        assert hints(source) == []
+
+    def test_instance_attributes_do_not_hide_a_typo_on_another_actor(self):
+        source = HEADER + '''world = mw.World()
+ship = mw.Actor()
+wall = mw.Actor()
+
+
+@wall.register
+def on_setup(self):
+    self.mov = 3
+
+
+@ship.register
+def act(self):
+    self.mov(2)
+
+
+world.run()
+'''
+        assert codes(hints(source)) == ["unknown-member"]
 
     def test_timer_functions_in_handlers_need_no_self(self):
         source = HEADER + '''world = mw.World()

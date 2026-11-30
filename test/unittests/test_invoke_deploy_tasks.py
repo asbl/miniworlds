@@ -1,6 +1,10 @@
+from shutil import which
+from subprocess import run
 from types import SimpleNamespace
 
 import pytest
+from invoke import Config, Context
+from invoke.exceptions import UnexpectedExit
 
 import tasks
 
@@ -17,29 +21,44 @@ def _patch_branches(monkeypatch):
         return "main" if name == "Main" else "physics-main"
 
     monkeypatch.setattr(tasks, "_current_branch", current_branch)
-    monkeypatch.setattr(
-        tasks, "_ensure_synced_with_remote", lambda c, repo_path, name: None
-    )
+    monkeypatch.setattr(tasks, "_push_branch", lambda *args, **kwargs: None)
 
 
-def test_ensure_synced_with_remote_blocks_when_diverged():
-    context = SimpleNamespace(
-        run=lambda *args, **kwargs: SimpleNamespace(ok=True, stdout="1\t5\n")
-    )
+@pytest.mark.skipif(which("git") is None, reason="requires Git for temporary repositories")
+def test_branch_preflight_allows_local_commits_and_checks_live_origin(tmp_path):
+    def git(path, *args):
+        return run(
+            ["git", "-C", str(path), "-c", "user.name=Test", "-c", "user.email=test@example.com", *args],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
 
-    with pytest.raises(Exception, match="out of sync"):
-        tasks._ensure_synced_with_remote(context, "repo", "Main")
+    remote = tmp_path / "origin.git"
+    local = tmp_path / "local checkout"
+    other = tmp_path / "other"
+    git(tmp_path, "init", "--bare", "--initial-branch=main", str(remote))
+    git(tmp_path, "clone", str(remote), str(local))
+    git(local, "commit", "--allow-empty", "-m", "Local commit")
+    git(local, "tag", "-a", "v1.0", "-m", "Unpublished tag")
+    git(local, "config", "push.followTags", "true")
+    context = Context(config=Config(overrides={"run": {"in_stream": False}}))
 
+    tasks._push_branch(context, str(local), "main", dry_run=True)
+    assert git(remote, "for-each-ref") == ""
+    tasks._push_branch(context, str(local), "main")
+    assert git(remote, "rev-parse", "main") == git(local, "rev-parse", "HEAD")
+    assert git(remote, "tag") == ""
 
-def test_ensure_synced_with_remote_allows_synced_and_untracked_branches():
-    answers = [
-        SimpleNamespace(ok=True, stdout="0\t0\n"),
-        SimpleNamespace(ok=False, stdout=""),
-    ]
-    context = SimpleNamespace(run=lambda *args, **kwargs: answers.pop(0))
+    git(tmp_path, "clone", str(remote), str(other))
+    git(other, "commit", "--allow-empty", "-m", "Remote commit")
+    git(other, "push", "origin", "main")
+    git(local, "commit", "--allow-empty", "-m", "Another local commit")
+    assert git(local, "rev-parse", "origin/main") != git(remote, "rev-parse", "main")
 
-    tasks._ensure_synced_with_remote(context, "repo", "Main")
-    tasks._ensure_synced_with_remote(context, "repo", "Main")
+    with pytest.raises(UnexpectedExit) as failure:
+        tasks._push_branch(context, str(local), "main", dry_run=True)
+    assert "fetch first" in failure.value.result.stdout + failure.value.result.stderr
 
 
 def test_deploy_push_checks_remote_sync_before_pushing(monkeypatch):
@@ -47,8 +66,8 @@ def test_deploy_push_checks_remote_sync_before_pushing(monkeypatch):
     _patch_branches(monkeypatch)
     monkeypatch.setattr(
         tasks,
-        "_ensure_synced_with_remote",
-        lambda c, repo_path, name: events.append((name, repo_path)),
+        "_push_branch",
+        lambda c, repo_path, branch, *, dry_run=False: events.append((repo_path, branch, dry_run)),
     )
     monkeypatch.setattr(tasks, "tests_run", lambda c: None)
     monkeypatch.setattr(tasks, "docs_l10n_check", lambda c: None)
@@ -60,7 +79,7 @@ def test_deploy_push_checks_remote_sync_before_pushing(monkeypatch):
 
     tasks.deploy_push.body(DummyContext())
 
-    assert events[:2] == [("Main", tasks.REPO_ROOT), ("Physics", tasks.PHYSICS_REPO)]
+    assert events[:2] == [(tasks.REPO_ROOT, "main", True), (tasks.PHYSICS_REPO, "physics-main", True)]
     assert events[-1] == "push"
 
 
@@ -191,7 +210,8 @@ def test_deploy_release_runs_tests_before_git_mutations(monkeypatch):
     assert events.index("l10n") < git_index
 
 
-def test_deploy_release_creates_github_release_after_pushing_main_tag(monkeypatch):
+@pytest.mark.parametrize("branches_fail", [False, True])
+def test_deploy_release_pushes_both_branches_before_publishing_tags(monkeypatch, branches_fail):
     events = []
     _patch_branches(monkeypatch)
     monkeypatch.setattr(tasks, "_read_version", lambda path: "1.2.3.4")
@@ -209,15 +229,27 @@ def test_deploy_release_creates_github_release_after_pushing_main_tag(monkeypatc
     monkeypatch.setattr(
         tasks, "_create_github_release", lambda c, tag_name: events.append(("release", tag_name))
     )
-    monkeypatch.setattr(
-        tasks, "_push_repositories", lambda *args, **kwargs: events.append(("branches",))
-    )
 
-    tasks.deploy_release.body(DummyContext(), revision=True)
+    def push_branches(c, main_branch, physics_branch, *, tags):
+        assert not tags
+        if branches_fail:
+            raise RuntimeError("Branch push rejected")
+        events.append(("branches",))
 
-    main_tag_push = (tasks.REPO_ROOT, "push origin v1.2.3.5")
-    assert events.index(main_tag_push) < events.index(("release", "v1.2.3.5"))
-    assert events.index(("release", "v1.2.3.5")) < events.index(("branches",))
+    monkeypatch.setattr(tasks, "_push_repositories", push_branches)
+    if branches_fail:
+        with pytest.raises(RuntimeError, match="Branch push rejected"):
+            tasks.deploy_release.body(DummyContext(), revision=True)
+        assert not any(command.startswith("push ") for _, command in events)
+        assert all(kind != "release" for kind, _ in events)
+    else:
+        tasks.deploy_release.body(DummyContext(), revision=True)
+        assert events[-4:] == [
+            ("branches",),
+            (tasks.PHYSICS_REPO, "push --no-follow-tags origin refs/tags/v1.2.3.5"),
+            (tasks.REPO_ROOT, "push --no-follow-tags origin refs/tags/v1.2.3.5"),
+            ("release", "v1.2.3.5"),
+        ]
 
 
 def test_deploy_release_restores_versions_when_tests_fail(monkeypatch):

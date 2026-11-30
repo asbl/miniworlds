@@ -22,5 +22,5 @@ class PagerButtonsHorizontal(container_widget.ContainerWidget):
     @staticmethod
     def _register_scroll(btn, scroll_fn):
         @btn.register
-        def on_clicked_left(pos):
+        def on_clicked_left(self, pos):
             scroll_fn(10)
