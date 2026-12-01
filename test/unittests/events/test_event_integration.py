@@ -89,6 +89,37 @@ class TestEventIntegration(unittest.IsolatedAsyncioTestCase):
         world.app.platform.get_mouse_pos = Mock(return_value=mouse_pos)
         await world.app._update()
 
+    async def test_exact_world_handlers_share_messages_with_actors(self):
+        App.reset(unittest=True, file=__file__)
+        world = MessageWorld()
+        actor = Actor((10, 10))
+        received = []
+
+        @world.register_message("Start")
+        def receive_start(self, data):
+            received.append(("world start", data))
+
+        @world.register_message("Stop")
+        def receive_stop(self, data):
+            received.append(("world stop", data))
+
+        @actor.register_message("Start")
+        def react(self, data):
+            received.append(("actor start", data))
+
+        @actor.register_message("Pause")
+        def pause(self, data):
+            received.append(("actor pause", data))
+
+        for message, data in [("Start", 3), ("Stop", None), ("Pause", None)]:
+            world.send_message(message, data)
+            await self._run_frame(world, [])
+
+        self.assertCountEqual(
+            received, [("world start", 3), ("actor start", 3), ("world stop", "Stop"), ("actor pause", "Pause")],
+        )
+        self.assertEqual(world.messages, ["Pause"])
+
     async def test_key_hold_sequence_dispatches_down_and_pressed_events(self):
         App.reset(unittest=True, file=__file__)
         world = KeyWorld()

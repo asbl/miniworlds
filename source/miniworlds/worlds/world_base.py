@@ -234,6 +234,18 @@ class WorldBase(metaclass=AutoSetupMeta):
             self._is_setup_completed = False
         return bound_method
 
+    def register_message(self, message: str) -> Callable[[Callable], Callable]:
+        """Register a handler for a specific message sent to this world.
+
+        The handler receives its payload when supplied, or the message text otherwise.
+        """
+        def decorator(method: Callable) -> Callable:
+            bound_method = world_inspection.WorldInspection(self).bind_method(method)
+            self.event_manager.register_message_event(method.__name__, self, message)
+            return bound_method
+
+        return decorator
+
     def _unregister(self, method: Callable) -> None:
         """
         Unregisters a previously registered world method.

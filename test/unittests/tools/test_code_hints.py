@@ -397,6 +397,21 @@ world.run()
         assert codes(found) == ["unknown-member"]
         assert found[0]["replacement"] == "self.move"
 
+    def test_loop_target_shadows_an_outer_world(self):
+        source = HEADER + '''world = mw.World()
+ship = mw.World()
+
+def attach(actors):
+    for _, ship in enumerate(actors):
+        @ship.register
+        def act(self):
+            self.move(2)
+
+attach([mw.Actor()])
+world.run()
+'''
+        assert hints(source) == []
+
     def test_unrelated_register_decorator_does_not_require_a_receiver(self):
         source = HEADER + '''class Registry:
     @staticmethod
