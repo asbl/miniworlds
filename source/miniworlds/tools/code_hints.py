@@ -173,16 +173,29 @@ def _object_classes(nodes) -> dict[tuple, Optional[str]]:
             targets, value = [node.target], node.value
         elif isinstance(node, ast.AugAssign):
             targets, value = [node.target], None
+        elif isinstance(node, (ast.For, ast.AsyncFor)):
+            targets, value = [node.target], None
         elif isinstance(node, ast.arg):
             found[(scopes[0], node.arg)] = None
             continue
         else:
             continue
-        for target in targets:
-            if isinstance(target, ast.Name):
+        for assignment in targets:
+            cls = _call_class(value) if isinstance(assignment, ast.Name) else None
+            for target in _assignment_names([assignment]):
                 key = (scopes[0] if scopes else None, target.id)
-                found[key] = None if key in found else _call_class(value)
+                found[key] = None if key in found else cls
     return found
+
+
+def _assignment_names(targets):
+    for target in targets:
+        if isinstance(target, ast.Name):
+            yield target
+        elif isinstance(target, (ast.Tuple, ast.List)):
+            yield from _assignment_names(target.elts)
+        elif isinstance(target, ast.Starred):
+            yield from _assignment_names([target.value])
 
 
 def _object_binding(name, scopes, objects):
