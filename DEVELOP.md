@@ -176,6 +176,14 @@ breaking the editor silently. Two consequences for pages:
 - Members hidden by `_skip_internal_member` in `docs/source/conf.py` have no
   entry. They stay usable in completion but are not linkable.
 
+`invoke docs.check` compares the file with a fresh scan of the pages that were
+just built, for both languages, and fails when the index is missing, is not
+JSON, is out of date or lacks the anchors for `Actor` and `World`. The docs
+workflow runs it right after the build, so a broken hook cannot reach the editor
+as a dead link. The index holds engine classes only; sub-library objects
+(`miniworlds_data`, `miniworlds_physics`, …) are not in it, because
+`api_index` does not know them.
+
 The editor reads the file once per session and falls back to plain text when an
 entry is missing, so an engine release without a docs deploy never produces a
 broken link.

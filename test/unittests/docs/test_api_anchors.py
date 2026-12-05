@@ -53,3 +53,67 @@ class TestApiAnchors:
         assert target == tmp_path / "api_anchors.json"
         written = json.loads(target.read_text(encoding="utf-8"))
         assert written["miniworlds.actors.actor.Actor.act"].startswith("api/actor.html#")
+
+
+def engine_pages(outdir: Path) -> Path:
+    """The pages the required anchors live on, as the engine build writes them."""
+    ids = "".join(f'<p id="{anchor}">x</p>' for anchor in api_anchors.REQUIRED_ANCHORS[:2])
+    page(outdir, "api/actor.html", ids)
+    ids = "".join(f'<p id="{anchor}">x</p>' for anchor in api_anchors.REQUIRED_ANCHORS[2:])
+    page(outdir, "api/world.html", ids)
+    return outdir
+
+
+@pytest.mark.unit
+class TestAnchorIndexProblems:
+    def test_a_fresh_index_next_to_its_pages_has_no_problems(self, tmp_path):
+        api_anchors.write(engine_pages(tmp_path))
+
+        assert api_anchors.problems(tmp_path) == []
+
+    def test_a_missing_index_is_reported(self, tmp_path):
+        engine_pages(tmp_path)
+
+        assert api_anchors.problems(tmp_path) == [f"Missing anchor index: {tmp_path / 'api_anchors.json'}"]
+
+    def test_a_file_that_is_not_json_is_reported(self, tmp_path):
+        engine_pages(tmp_path)
+        (tmp_path / "api_anchors.json").write_text("kein json", encoding="utf-8")
+
+        problems = api_anchors.problems(tmp_path)
+
+        assert len(problems) == 1 and "not readable JSON" in problems[0]
+
+    def test_a_json_list_is_reported(self, tmp_path):
+        engine_pages(tmp_path)
+        (tmp_path / "api_anchors.json").write_text("[1, 2]", encoding="utf-8")
+
+        assert api_anchors.problems(tmp_path) == [f"{tmp_path / 'api_anchors.json'} does not hold an object of anchors"]
+
+    def test_an_index_from_another_build_is_out_of_date(self, tmp_path):
+        api_anchors.write(engine_pages(tmp_path))
+        page(tmp_path, "api/late.html", '<p id="miniworlds.actors.actor.Actor.remove">x</p>')
+
+        problems = api_anchors.problems(tmp_path)
+
+        assert len(problems) == 1 and "out of date" in problems[0] and "1 missing" in problems[0]
+
+    def test_an_entry_that_points_elsewhere_is_reported(self, tmp_path):
+        root = engine_pages(tmp_path)
+        api_anchors.write(root)
+        target = root / "api_anchors.json"
+        written = json.loads(target.read_text(encoding="utf-8"))
+        written["miniworlds.actors.actor.Actor"] = "api/world.html#miniworlds.actors.actor.Actor"
+        target.write_text(json.dumps(written), encoding="utf-8")
+
+        problems = api_anchors.problems(root)
+
+        assert len(problems) == 1 and "points to another page" in problems[0]
+
+    def test_an_index_without_the_engine_anchors_is_reported(self, tmp_path):
+        page(tmp_path, "index.html", '<h1 id="nothing">leer</h1>')
+        (tmp_path / "api_anchors.json").write_text("{}", encoding="utf-8")
+
+        problems = api_anchors.problems(tmp_path)
+
+        assert len(problems) == 1 and "lacks" in problems[0] and api_anchors.REQUIRED_ANCHORS[0] in problems[0]

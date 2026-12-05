@@ -31,6 +31,7 @@ Legacy flat task names stay available as compatibility aliases while the
 grouped interface becomes the documented surface.
 """
 
+import importlib.util
 import json
 import os
 import re
@@ -1166,9 +1167,25 @@ def _catalog_problems(po_path: Path) -> list[str]:
     return problems
 
 
+def _anchor_index_problems(html_root: Path) -> list[str]:
+    """Check the editor's anchor index against the pages that sit next to it.
+
+    The index is written by ``docs/source/_ext/api_anchors.py`` during the
+    build; this compares the file with a fresh scan of the same pages, so a
+    broken hook, a stale build or a renamed page fails ``docs.check`` instead of
+    reaching the editor as a dead link.
+    """
+    spec = importlib.util.spec_from_file_location(
+        "api_anchors", Path(REPO_ROOT) / "docs" / "source" / "_ext" / "api_anchors.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.problems(html_root)
+
+
 @task(name="check")
 def docs_check(c):
-    """Check the built German documentation and the catalogs it renders."""
+    """Check the built documentation, the catalogs it renders and the anchor index."""
     del c
 
     problems = []
@@ -1190,8 +1207,13 @@ def docs_check(c):
                 + ", ".join(matches)
             )
 
+    for language in ("de", "en"):
+        problems.extend(
+            _anchor_index_problems(Path("docs") / "build" / "html" / language)
+        )
+
     if problems:
-        raise Exit("German documentation check failed: " + "; ".join(problems))
+        raise Exit("Documentation check failed: " + "; ".join(problems))
 
 
 @task(name="l10n-check")

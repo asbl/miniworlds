@@ -33,7 +33,7 @@ jobs:
         PYTHONPATH: ${{ github.workspace }}/source
       run: invoke build.docs
 
-    - name: Check priority API translations
+    - name: Check docs (catalogs, German pages, anchor index)
       run: invoke docs.check
 
     - name: Add redirect to German docs at root

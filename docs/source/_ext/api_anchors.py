@@ -12,6 +12,10 @@ The file holds one entry per object::
 
 Paths are relative to the language root, so ``/de/api_anchors.json`` and
 ``/en/api_anchors.json`` describe the same objects with the same page names.
+Sub-libraries (``miniworlds_data``, ``miniworlds_physics``, …) are not part of
+the index: ``miniworlds.tools.api_index`` only knows ``Actor`` and ``World``
+classes of the engine, and the anchor pattern deliberately needs a dot after
+``miniworlds`` so page headings stay out.
 """
 import json
 import re
@@ -22,6 +26,16 @@ INDEX_NAME = "api_anchors.json"
 # Autodoc anchors are the dotted object path, e.g. ``miniworlds.worlds.world.World.act``.
 # Page headings use plain slugs, so anchoring on a dot keeps them out.
 _ANCHOR_ID = re.compile(r'id="(miniworlds\.[\w.]*)"')
+
+# Entries the editor needs for its two main panels. They guard against a build
+# that writes a formally consistent but empty index (autodoc stopped writing
+# ids, pattern changed): the freshness check alone cannot see that.
+REQUIRED_ANCHORS = (
+    "miniworlds.actors.actor.Actor",
+    "miniworlds.actors.actor.Actor.add_costume",
+    "miniworlds.worlds.world.World",
+    "miniworlds.worlds.world.World.act",
+)
 
 
 def collect(outdir) -> dict:
@@ -46,3 +60,43 @@ def write(outdir) -> Path:
         encoding="utf-8",
     )
     return target
+
+
+def problems(outdir) -> list[str]:
+    """Return why the index next to the built pages is unusable, or an empty list.
+
+    ``invoke docs.check`` runs this after the build: it fails when the hook did
+    not write the file, when it is not JSON, when it does not match the pages
+    that were just built (stale, truncated or from another builder) or when the
+    entries the editor needs are missing.
+    """
+    root = Path(outdir)
+    target = root / INDEX_NAME
+    if not target.exists():
+        return [f"Missing anchor index: {target}"]
+    try:
+        written = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        return [f"{target} is not readable JSON: {error}"]
+    if not isinstance(written, dict):
+        return [f"{target} does not hold an object of anchors"]
+
+    problems = []
+    fresh = collect(root)
+    missing = sorted(set(fresh) - set(written))
+    extra = sorted(set(written) - set(fresh))
+    if missing or extra:
+        problems.append(
+            f"{target} is out of date ({len(missing)} missing, {len(extra)} stale, "
+            f"e.g. {(missing or extra)[0]!r}); rebuild the documentation"
+        )
+    changed = sorted(key for key in set(fresh) & set(written) if fresh[key] != written[key])
+    if changed:
+        problems.append(
+            f"{target} points to another page for {len(changed)} entry/entries, "
+            f"e.g. {changed[0]!r}"
+        )
+    absent = [anchor for anchor in REQUIRED_ANCHORS if anchor not in written]
+    if absent:
+        problems.append(f"{target} lacks {absent[0]!r} (and {len(absent) - 1} more)")
+    return problems
