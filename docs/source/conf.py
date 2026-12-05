@@ -26,6 +26,9 @@ sys.path.insert(0, os.path.abspath('../../libraries/physics/source'))
 sys.path.insert(0, os.path.abspath('../../libraries/miniworlds_robot/source'))
 sys.path.insert(0, os.path.abspath('../../libraries/miniworlds_data/source'))
 sys.path.insert(0, os.path.abspath('../../libraries/miniworlds_turtle/source'))
+sys.path.insert(0, os.path.abspath('_ext'))
+
+from api_anchors import write as write_api_anchors  # noqa: E402
 
 # -- Project information -----------------------------------------------------
 
@@ -318,5 +321,18 @@ def _skip_internal_member(app, what, name, obj, skip, options):
     return skip
 
 
+# -- Anchor index for the browser editor
+
+# The editor links its reference panel and error help into this manual, so the
+# build writes `api_anchors.json` next to the pages: one entry per documented
+# engine object, `<page>#<anchor>` relative to the language root. See
+# `_ext/api_anchors.py` and "Documentation for pupils" in DEVELOP.md.
+def _write_api_anchors(app, exception):
+    if exception is not None or app.builder.format != 'html':
+        return
+    write_api_anchors(app.builder.outdir)
+
+
 def setup(app):
     app.connect("autodoc-skip-member", _skip_internal_member)
+    app.connect("build-finished", _write_api_anchors)

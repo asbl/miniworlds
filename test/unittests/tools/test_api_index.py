@@ -26,6 +26,12 @@ class TestApiIndex:
             name = self.index[name]["base"]
         assert seen[-1] == "Actor"
 
+    def test_qualname_is_the_dotted_path_of_the_class(self):
+        for name, entry in self.index.items():
+            assert entry["qualname"].startswith("miniworlds."), name
+            assert entry["qualname"].endswith("." + name), name
+        assert self.index["Actor"]["qualname"] == "miniworlds.actors.actor.Actor"
+
     def test_methods_have_signature_and_first_doc_line(self):
         move = self.members("Actor")["move"]
         assert move["kind"] == "method"

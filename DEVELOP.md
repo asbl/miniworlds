@@ -147,7 +147,8 @@ is missing. Three rules keep the pages consistent with the browser editor in
   such as `api/world.html#miniworlds.worlds.world.World.add_costume`. Renaming
   a public class, method or property moves its anchor; renaming a page file
   moves every anchor on that page. Check the links in the editor before such a
-  rename.
+  rename. `api_index` therefore also reports `qualname`, the dotted class path
+  that prefixes the anchor of the class and of every member.
 - **Name the word the pupil sees and the API name.** The editor UI says
   „Aussehen“ and „Figur“ where the API says `costume` and `Actor`. New text
   names both, for example „Aussehen (`costume`)“, so a pupil can connect the
@@ -155,6 +156,29 @@ is missing. Three rules keep the pages consistent with the browser editor in
 
 `docs/source/tutorial/browser_editor.md` is the page that introduces the
 editor; its German catalog is checked like the other tutorial pages.
+
+### The anchor index for the editor
+
+Every HTML build writes `api_anchors.json` next to the pages, once per language
+(`docs/build/html/de/api_anchors.json`). It maps the dotted object path to the
+page and anchor that document it:
+
+```json
+{"miniworlds.actors.actor.Actor.add_costume": "api/actor.html#miniworlds.actors.actor.Actor.add_costume"}
+```
+
+`docs/source/_ext/api_anchors.py` builds it from the ids autodoc writes, so a
+moved member or a renamed page changes the file with the build instead of
+breaking the editor silently. Two consequences for pages:
+
+- A class documented with `:noindex:` gets no anchor, and none of its members
+  do either; the editor shows no link for them.
+- Members hidden by `_skip_internal_member` in `docs/source/conf.py` have no
+  entry. They stay usable in completion but are not linkable.
+
+The editor reads the file once per session and falls back to plain text when an
+entry is missing, so an engine release without a docs deploy never produces a
+broken link.
 
 ## Repository boundaries
 

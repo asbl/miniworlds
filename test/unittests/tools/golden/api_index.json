@@ -884,7 +884,8 @@
           "name": "register_message",
           "signature": "(*args, **kwargs)"
         }
-      ]
+      ],
+      "qualname": "miniworlds.actors.actor.Actor"
     },
     "Arc": {
       "base": "Ellipse",
@@ -923,7 +924,8 @@
           "kind": "property",
           "name": "start_angle"
         }
-      ]
+      ],
+      "qualname": "miniworlds.actors.shapes.shapes.Arc"
     },
     "Button": {
       "base": "Actor",
@@ -1120,7 +1122,8 @@
           "kind": "property",
           "name": "visible"
         }
-      ]
+      ],
+      "qualname": "miniworlds.actors.widgets.button.Button"
     },
     "Circle": {
       "base": "Actor",
@@ -1166,7 +1169,8 @@
           "kind": "property",
           "name": "radius"
         }
-      ]
+      ],
+      "qualname": "miniworlds.actors.shapes.shapes.Circle"
     },
     "CircleSensor": {
       "base": "Circle",
@@ -1188,7 +1192,8 @@
         "update"
       ],
       "kind": "actor",
-      "members": []
+      "members": [],
+      "qualname": "miniworlds.actors.sensors.circle_sensor.CircleSensor"
     },
     "Console": {
       "base": "Toolbar",
@@ -1213,7 +1218,8 @@
           "name": "newline",
           "signature": "(text)"
         }
-      ]
+      ],
+      "qualname": "miniworlds.worlds.gui.console.Console"
     },
     "CounterLabel": {
       "base": "Label",
@@ -1265,7 +1271,8 @@
           "name": "update_text",
           "signature": "()"
         }
-      ]
+      ],
+      "qualname": "miniworlds.actors.widgets.counter.CounterLabel"
     },
     "Ellipse": {
       "base": "Actor",
@@ -1312,7 +1319,8 @@
           "name": "new_costume",
           "signature": "()"
         }
-      ]
+      ],
+      "qualname": "miniworlds.actors.shapes.shapes.Ellipse"
     },
     "HexWorld": {
       "base": "TiledWorld",
@@ -1469,7 +1477,8 @@
           "name": "view_position_ranges",
           "signature": "(camera_rect)"
         }
-      ]
+      ],
+      "qualname": "miniworlds.worlds.hex_world.hex_world.HexWorld"
     },
     "Input": {
       "base": "Label",
@@ -1538,7 +1547,8 @@
           "name": "update_cursor",
           "signature": "()"
         }
-      ]
+      ],
+      "qualname": "miniworlds.actors.widgets.input.Input"
     },
     "Label": {
       "base": "Actor",
@@ -1723,7 +1733,8 @@
           "kind": "property",
           "name": "visible"
         }
-      ]
+      ],
+      "qualname": "miniworlds.actors.widgets.label.Label"
     },
     "Line": {
       "base": "Actor",
@@ -1803,7 +1814,8 @@
           "kind": "property",
           "name": "thickness"
         }
-      ]
+      ],
+      "qualname": "miniworlds.actors.shapes.shapes.Line"
     },
     "Number": {
       "base": "Text",
@@ -1878,7 +1890,8 @@
           "kind": "property",
           "name": "value"
         }
-      ]
+      ],
+      "qualname": "miniworlds.actors.texts.number.Number"
     },
     "PagerHorizontal": {
       "base": "Toolbar",
@@ -1909,7 +1922,8 @@
           "name": "on_setup",
           "signature": "()"
         }
-      ]
+      ],
+      "qualname": "miniworlds.worlds.gui.pager.PagerHorizontal"
     },
     "Point": {
       "base": "Circle",
@@ -1931,7 +1945,8 @@
         "update"
       ],
       "kind": "actor",
-      "members": []
+      "members": [],
+      "qualname": "miniworlds.actors.shapes.shapes.Point"
     },
     "Polygon": {
       "base": "Actor",
@@ -1965,7 +1980,8 @@
           "name": "new_costume",
           "signature": "()"
         }
-      ]
+      ],
+      "qualname": "miniworlds.actors.shapes.shapes.Polygon"
     },
     "Rectangle": {
       "base": "Actor",
@@ -2006,7 +2022,8 @@
           "name": "new_costume",
           "signature": "()"
         }
-      ]
+      ],
+      "qualname": "miniworlds.actors.shapes.shapes.Rectangle"
     },
     "Sensor": {
       "base": "Actor",
@@ -2035,7 +2052,8 @@
           "name": "act",
           "signature": "()"
         }
-      ]
+      ],
+      "qualname": "miniworlds.actors.sensors.sensor_actor.Sensor"
     },
     "Text": {
       "base": "Actor",
@@ -2120,7 +2138,8 @@
           "kind": "property",
           "name": "value"
         }
-      ]
+      ],
+      "qualname": "miniworlds.actors.texts.text.Text"
     },
     "TextBox": {
       "base": "Actor",
@@ -2195,7 +2214,8 @@
           "kind": "property",
           "name": "visible"
         }
-      ]
+      ],
+      "qualname": "miniworlds.actors.texts.textbox.TextBox"
     },
     "TiledWorld": {
       "base": "World",
@@ -2384,7 +2404,8 @@
           "name": "view_position_ranges",
           "signature": "(camera_rect)"
         }
-      ]
+      ],
+      "qualname": "miniworlds.worlds.tiled_world.tiled_world.TiledWorld"
     },
     "Toolbar": {
       "base": "World",
@@ -2512,7 +2533,8 @@
           "name": "add",
           "signature": "(actor)"
         }
-      ]
+      ],
+      "qualname": "miniworlds.worlds.gui.toolbar.Toolbar"
     },
     "Triangle": {
       "base": "Polygon",
@@ -2534,7 +2556,8 @@
         "update"
       ],
       "kind": "actor",
-      "members": []
+      "members": [],
+      "qualname": "miniworlds.actors.shapes.shapes.Triangle"
     },
     "World": {
       "base": null,
@@ -2931,7 +2954,8 @@
           "kind": "property",
           "name": "window"
         }
-      ]
+      ],
+      "qualname": "miniworlds.worlds.world.World"
     },
     "YesNoButton": {
       "base": "Actor",
@@ -3099,7 +3123,8 @@
           "kind": "property",
           "name": "visible"
         }
-      ]
+      ],
+      "qualname": "miniworlds.actors.widgets.yesno.YesNoButton"
     }
   }
 }
