@@ -29,6 +29,7 @@ sys.path.insert(0, os.path.abspath('../../libraries/miniworlds_turtle/source'))
 sys.path.insert(0, os.path.abspath('_ext'))
 
 from api_anchors import write as write_api_anchors  # noqa: E402
+from help_topics import write as write_help_topics  # noqa: E402
 
 # -- Project information -----------------------------------------------------
 
@@ -92,6 +93,7 @@ myst_enable_extensions = [
     "substitution",
     "tasklist",
     "attrs_inline",
+    "attrs_block",
 ]
 
 autodoc_default_options = {
@@ -333,6 +335,16 @@ def _write_api_anchors(app, exception):
     write_api_anchors(app.builder.outdir)
 
 
+# The same for the error help: `help_topics.json` maps every section of
+# `tutorial/errors.md` to its page, so the editor can link its hint line there.
+# See `_ext/help_topics.py`.
+def _write_help_topics(app, exception):
+    if exception is not None or app.builder.format != 'html':
+        return
+    write_help_topics(app.builder.outdir)
+
+
 def setup(app):
     app.connect("autodoc-skip-member", _skip_internal_member)
     app.connect("build-finished", _write_api_anchors)
+    app.connect("build-finished", _write_help_topics)

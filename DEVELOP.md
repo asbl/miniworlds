@@ -196,6 +196,29 @@ The editor reads the file once per session and falls back to plain text when an
 entry is missing, so an engine release without a docs deploy never produces a
 broken link.
 
+### The topic index for the error help
+
+`tutorial/errors.md` explains one kind of error message per section. Every
+section carries an explicit anchor (`{#error-name}` on the line above the
+heading, via the `attrs_block` extension), and every HTML build writes
+`help_topics.json` next to the pages:
+
+```json
+{"error-name": "tutorial/errors.html#error-name"}
+```
+
+The editor derives the topic from the exception type of a traceback
+(`NameError` → `error-name`, a missing `self` → `error-self`, …) and links its
+hint line there. `docs/source/_ext/help_topics.py` keeps the list of the 16
+topics the editor names; `invoke docs.check` fails when a section is renamed,
+removed or moved to another page — otherwise the hint would lose its link
+without anyone noticing. The anchors are language-independent on purpose: the
+German page carries the same ids, so one topic index serves both.
+
+When you add a section, add its anchor to `REQUIRED_TOPICS` and to the editor's
+mapping; a topic without a section breaks `docs.check`, which is the intended
+direction.
+
 ## Repository boundaries
 
 This checkout owns the Python engine, its documentation and desktop/Pyodide validation.

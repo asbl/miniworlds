@@ -78,6 +78,7 @@ DOCS_PRIORITY_API_PAGES = (
 # translation shows up before it reaches the German documentation.
 DOCS_STUDENT_PAGES = (
     "tutorial/browser_editor",
+    "tutorial/errors",
     "tutorial/hex_world",
     "tutorial/index",
     "processing/index",
@@ -1172,20 +1173,24 @@ def _catalog_problems(po_path: Path) -> list[str]:
     return problems
 
 
-def _anchor_index_problems(html_root: Path) -> list[str]:
-    """Check the editor's anchor index against the pages that sit next to it.
+def _editor_index_problems(html_root: Path) -> list[str]:
+    """Check the two indexes the browser editor reads against the pages next to them.
 
-    The index is written by ``docs/source/_ext/api_anchors.py`` during the
-    build; this compares the file with a fresh scan of the same pages, so a
-    broken hook, a stale build or a renamed page fails ``docs.check`` instead of
-    reaching the editor as a dead link.
+    They are written during the build by the extensions in ``docs/source/_ext``:
+    ``api_anchors.py`` maps every documented engine object, ``help_topics.py``
+    every section of the error page. This compares each file with a fresh scan
+    of the same pages, so a broken hook, a stale build or a renamed page fails
+    ``docs.check`` instead of reaching the editor as a dead link.
     """
-    spec = importlib.util.spec_from_file_location(
-        "api_anchors", Path(REPO_ROOT) / "docs" / "source" / "_ext" / "api_anchors.py"
-    )
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.problems(html_root)
+    problems = []
+    for name in ("api_anchors", "help_topics"):
+        spec = importlib.util.spec_from_file_location(
+            name, Path(REPO_ROOT) / "docs" / "source" / "_ext" / f"{name}.py"
+        )
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        problems.extend(module.problems(html_root))
+    return problems
 
 
 @task(name="check")
@@ -1214,7 +1219,7 @@ def docs_check(c):
 
     for language in ("de", "en"):
         problems.extend(
-            _anchor_index_problems(Path("docs") / "build" / "html" / language)
+            _editor_index_problems(Path("docs") / "build" / "html" / language)
         )
 
     if problems:
