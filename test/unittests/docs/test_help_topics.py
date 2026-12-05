@@ -46,6 +46,14 @@ class TestHelpTopics:
         assert target.name == "help_topics.json"
         assert json.loads(target.read_text(encoding="utf-8")) == {"error-name": "tutorial/errors.html#error-name"}
 
+    def test_write_ignores_html_left_by_a_deleted_source_document(self, tmp_path):
+        page(tmp_path, "tutorial/errors.html", '<section id="error-name"></section>')
+        page(tmp_path, "tutorial/removed.html", '<section id="error-old"></section>')
+
+        target = help_topics.write(tmp_path, ["tutorial/errors.html"])
+
+        assert json.loads(target.read_text(encoding="utf-8")) == {"error-name": "tutorial/errors.html#error-name"}
+
     def test_a_missing_index_is_a_problem(self, tmp_path):
         all_topics(tmp_path)
         assert "Missing help topic index" in help_topics.problems(tmp_path)[0]

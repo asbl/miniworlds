@@ -63,14 +63,13 @@ call found nothing, or a function returned nothing and you kept its result.
 ## A method without `self`
 
 ```text
-TypeError: Actor.__init__() missing 1 required positional argument: 'self'
+TypeError: Actor.move() missing 1 required positional argument: 'self'
 ```
 
-Here the method was called on the **class**, not on an object: `Actor.move(2)`
-instead of `player.move(2)`. Every method of a class needs an instance in
-front of the dot. A related case: a method inside the class is missing `self`
-in its parameter list, or a `def` was accidentally indented into the class and
-is now a method instead of a function.
+Calling `Actor.move()` directly leaves `self` empty. Use `player.move(2)`,
+where `player` is the figure you want to move. Python passes that figure
+as `self`. If you define your own method for a figure, put `self` first
+in its parameter list so the method can access that figure.
 
 {#error-indent}
 

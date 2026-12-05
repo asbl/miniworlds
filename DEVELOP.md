@@ -88,8 +88,8 @@ docstrings or `docs/source` pages, new messages usually appear in
 `docs/source/locales/de/LC_MESSAGES`: translate them and commit the updated
 catalogs, otherwise the docs deploy workflow fails after the push.
 
-The pages under `docs/source/libraries/` are English-only: their German catalogs
-are stale (875 of 877 messages untranslated) and the gate does not cover them.
+The pages under `docs/source/libraries/` are maintained in English. The German
+edition explains this on each library page. The translation gate excludes them.
 Whoever translates those pages widens `DOCS_TRANSLATED_PAGES` in the same
 change. Note that `invoke docs` without a subcommand runs the example-test
 generator, not the build — the build is `invoke build.docs`.
@@ -182,19 +182,19 @@ breaking the editor silently. Two consequences for pages:
 - Members hidden by `_skip_internal_member` in `docs/source/conf.py` have no
   entry. They stay usable in completion but are not linkable.
 
-`invoke docs.check` compares the file with a fresh scan of the pages that were
-just built, for both languages, and fails when the index is missing, is not
-JSON, is out of date or lacks the anchors for `Actor` and `World`. The index
-assumes the `html` builder: its page names are `api/actor.html`, while `dirhtml`
+`invoke docs.check` expects a fresh `invoke build.docs` and compares the indexes
+with the pages just built. It requires valid JSON and the anchors for `Actor`
+and `World`. Both language editions must produce the same indexes. The indexes
+assume the `html` builder: its page names are `api/actor.html`, while `dirhtml`
 writes `api/actor/index.html`. The docs
 workflow runs it right after the build, so a broken hook cannot reach the editor
 as a dead link. The index holds engine classes only; sub-library objects
 (`miniworlds_data`, `miniworlds_physics`, …) are not in it, because
 `api_index` does not know them.
 
-The editor reads the file once per session and falls back to plain text when an
-entry is missing, so an engine release without a docs deploy never produces a
-broken link.
+The editor ships a copy of the index and reads it once per session. A missing
+entry displays as plain text. After a docs deploy, refresh the copy shipped by
+the editor before publishing it.
 
 ### The topic index for the error help
 
@@ -210,9 +210,8 @@ heading, via the `attrs_block` extension), and every HTML build writes
 The editor derives the topic from the exception type of a traceback
 (`NameError` → `error-name`, a missing `self` → `error-self`, …) and links its
 hint line there. `docs/source/_ext/help_topics.py` keeps the list of the 16
-topics the editor names; `invoke docs.check` fails when a section is renamed,
-removed or moved to another page — otherwise the hint would lose its link
-without anyone noticing. The anchors are language-independent on purpose: the
+topics the editor names. `invoke docs.check` requires each topic and verifies
+that the index points at its rendered section. The anchors are language-independent:
 German page carries the same ids, so one topic index serves both.
 
 When you add a section, add its anchor to `REQUIRED_TOPICS` and to the editor's

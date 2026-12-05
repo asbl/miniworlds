@@ -428,3 +428,7 @@ msgstr ""
 #~ msgid "So sieht das Flappy-Bird-Spiel nun aus:"
 #~ msgstr "This is what the Flappy Bird game looks like now:"
 
+#: ../../source/processing/06_ifelse.md:214
+#, python-brace-format
+msgid "{download}`Download the video <../_static/flappy.webm>`"
+msgstr ""

@@ -209,5 +209,6 @@ The final result is a simple Flappy Bird-like game.
 
 <video controls loop width=300px>
   <source src="../_static/flappy.webm" type="video/webm">
-  Your browser does not support the video tag.
 </video>
+
+{download}`Download the video <../_static/flappy.webm>`

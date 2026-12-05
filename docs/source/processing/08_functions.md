@@ -167,5 +167,6 @@ world.run()
 
 <video controls loop width=450px>
   <source src="../_static/raindrops.webm" type="video/webm">
-  Your browser does not support the video tag.
 </video>
+
+{download}`Download the video <../_static/raindrops.webm>`

@@ -108,13 +108,13 @@ msgstr "Eine Methode ohne `self`"
 
 #: ../../source/tutorial/errors.md:66
 msgid ""
-"Here the method was called on the **class**, not on an object: `Actor.move(2)` instead of `player.move(2)`. Every "
-"method of a class needs an instance in front of the dot. A related case: a method inside the class is missing `self` "
-"in its parameter list, or a `def` was accidentally indented into the class and is now a method instead of a function."
+"Calling `Actor.move()` directly leaves `self` empty. Use `player.move(2)`, where `player` is the figure you want to "
+"move. Python passes that figure as `self`. If you define your own method for a figure, put `self` first in its "
+"parameter list so the method can access that figure."
 msgstr ""
-"Hier wurde die Methode auf der **Klasse** aufgerufen, nicht auf einem Objekt: `Actor.move(2)` statt `player.move(2)`."
-" Jede Methode einer Klasse braucht ein Objekt vor dem Punkt. Verwandt: In der Parameterliste einer Methode fehlt "
-"`self`, oder ein `def` wurde versehentlich in die Klasse eingerückt und ist jetzt eine Methode statt einer Funktion."
+"Beim direkten Aufruf von `Actor.move()` fehlt `self`. Schreib `player.move(2)`. Dabei ist `player` die Figur, die "
+"du bewegen willst. Python übergibt diese Figur als `self`. Wenn du eine eigene Methode für eine Figur schreibst, "
+"setz `self` an die erste Stelle der Parameterliste. So kann die Methode auf die Figur zugreifen."
 
 #: ../../source/tutorial/errors.md:73
 msgid "Indentation"

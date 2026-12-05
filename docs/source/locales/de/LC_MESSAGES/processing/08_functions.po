@@ -394,3 +394,7 @@ msgstr "In der Funktion `raindrop` wird jeder Tropfen eingerichtet und bekommt Ã
 #~ "are properties set for each drop, "
 #~ "but methods are also registered."
 
+#: ../../source/processing/08_functions.md:172
+#, python-brace-format
+msgid "{download}`Download the video <../_static/raindrops.webm>`"
+msgstr "{download}`Video herunterladen <../_static/raindrops.webm>`"

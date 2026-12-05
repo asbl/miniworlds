@@ -1,7 +1,7 @@
 """Write ``help_topics.json``: what an error message means, and where it is explained.
 
 The browser editor explains the error at the end of a traceback in one sentence
-(``src/runtime/hints.ts``). The long version lives in this manual, in
+(``src/runtime/explain.ts``). The long version lives in this manual, in
 ``tutorial/errors.md``: one section per kind of error, each with a fixed anchor
 (``error-name``, ``error-indent``, …). Scanning the built pages keeps that
 mapping in step with the build instead of hard-coding page names and anchors in
@@ -47,21 +47,22 @@ REQUIRED_TOPICS = (
 )
 
 
-def collect(outdir) -> dict:
+def collect(outdir, pages=None) -> dict:
     """Map every error topic to ``<page>#<anchor>`` below ``outdir``.
 
-    A topic documented on two pages keeps the first page in build order, so the
+    A topic documented on two pages keeps the first page in sorted order, so the
     file stays deterministic between builds.
     """
     root = Path(outdir)
     topics: dict[str, str] = {}
-    for page in sorted(root.rglob("*.html")):
+    candidates = root.rglob("*.html") if pages is None else (root / name for name in pages)
+    for page in sorted(candidates):
         for anchor in _ANCHOR_ID.findall(page.read_text(encoding="utf-8", errors="ignore")):
             topics.setdefault(anchor, f"{page.relative_to(root).as_posix()}#{anchor}")
     return dict(sorted(topics.items()))
 
 
-def write(outdir) -> Path:
+def write(outdir, pages=None) -> Path:
     """Write the topic index and return its path.
 
     Only the ``html`` builder is supported, for the same reason as
@@ -70,7 +71,7 @@ def write(outdir) -> Path:
     """
     target = Path(outdir) / INDEX_NAME
     target.write_text(
-        json.dumps(collect(outdir), ensure_ascii=False, indent=0) + "\n",
+        json.dumps(collect(outdir, pages), ensure_ascii=False, indent=0) + "\n",
         encoding="utf-8",
     )
     return target
@@ -90,7 +91,7 @@ def problems(outdir) -> list[str]:
         return [f"Missing help topic index: {target}"]
     try:
         written = json.loads(target.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as error:
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
         return [f"{target} is not readable JSON: {error}"]
     if not isinstance(written, dict):
         return [f"{target} does not hold an object of topics"]

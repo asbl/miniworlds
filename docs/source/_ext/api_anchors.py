@@ -38,21 +38,22 @@ REQUIRED_ANCHORS = (
 )
 
 
-def collect(outdir) -> dict:
+def collect(outdir, pages=None) -> dict:
     """Map every documented engine anchor to ``<page>#<anchor>`` below ``outdir``.
 
-    A member documented on two pages keeps the first page in build order, so the
+    A member documented on two pages keeps the first page in sorted order, so the
     file stays deterministic between builds.
     """
     root = Path(outdir)
     anchors: dict[str, str] = {}
-    for page in sorted(root.rglob("*.html")):
+    candidates = root.rglob("*.html") if pages is None else (root / name for name in pages)
+    for page in sorted(candidates):
         for anchor in _ANCHOR_ID.findall(page.read_text(encoding="utf-8", errors="ignore")):
             anchors.setdefault(anchor, f"{page.relative_to(root).as_posix()}#{anchor}")
     return dict(sorted(anchors.items()))
 
 
-def write(outdir) -> Path:
+def write(outdir, pages=None) -> Path:
     """Write the anchor index and return its path.
 
     Only the ``html`` builder is supported: its ids are the dotted object paths
@@ -62,7 +63,7 @@ def write(outdir) -> Path:
     """
     target = Path(outdir) / INDEX_NAME
     target.write_text(
-        json.dumps(collect(outdir), ensure_ascii=False, indent=0) + "\n",
+        json.dumps(collect(outdir, pages), ensure_ascii=False, indent=0) + "\n",
         encoding="utf-8",
     )
     return target
@@ -82,7 +83,7 @@ def problems(outdir) -> list[str]:
         return [f"Missing anchor index: {target}"]
     try:
         written = json.loads(target.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as error:
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
         return [f"{target} is not readable JSON: {error}"]
     if not isinstance(written, dict):
         return [f"{target} does not hold an object of anchors"]

@@ -211,3 +211,21 @@ Linkziele. Eine sprachliche Gegenlesung durch eine Lehrkraft steht aus.
 - **Weiter offen:** M2 (CI zieht nur das physics-Submodul), M3 (875 offene
   Meldungen in `libraries/**`; Empfehlung: als englischsprachig kennzeichnen),
   M4 (Docker-Läufe), N1–N4 und N6–N9.
+
+## 7. Nachprüfung der Freigabe
+
+- Der Doku-Workflow holt alle vier dokumentierten Bibliotheken. Auf den
+  deutschen Bibliotheksseiten steht jetzt ein Sprachhinweis. 28 Kataloge zu
+  entfernten Tutorial-Seiten wurden aus beiden Sprachverzeichnissen entfernt.
+- Nur der Sphinx-Builder `html` erzeugt die Editor-Indizes. Ein inkrementeller
+  Build nimmt nur Seiten auf, für die Sphinx noch Quelldokumente kennt.
+  `invoke docs.check` verlangt dieselben Indizes für Deutsch und Englisch.
+- Die Seite zu Fehlermeldungen verwendet ein reproduziertes Beispiel für
+  fehlendes `self`. Zwei Videos im Zeichenkurs haben übersetzte Downloadlinks.
+- Der Editor verlinkt auch den Hinweis auf fehlende Bilder bei `pygame.error`.
+  Der Share-Test wartet vor der ersten Eingabe auf einen gerenderten Frame.
+- Lokale Nachprüfung: je Sprache 858 API-Anker und 16 Fehlerthemen mit
+  vorhandenem Ziel, byte-identische Kopien im Editor, 100 Python-Tests
+  für Doku und Werkzeuge sowie 838 Editor-Unit-Tests bestanden. Der lokale
+  Docker-Dienst war aus. Die Docker-Läufe erfolgen über GitHub Actions.
+- Eine pädagogische Gegenlesung durch eine Lehrkraft steht aus.

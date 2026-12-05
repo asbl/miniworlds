@@ -1217,10 +1217,15 @@ def docs_check(c):
                 + ", ".join(matches)
             )
 
-    for language in ("de", "en"):
-        problems.extend(
-            _editor_index_problems(Path("docs") / "build" / "html" / language)
-        )
+    html_root = Path("docs") / "build" / "html"
+    index_problems = _editor_index_problems(html_root / "de") + _editor_index_problems(html_root / "en")
+    problems.extend(index_problems)
+    if not index_problems:
+        for name in ("api_anchors.json", "help_topics.json"):
+            de = json.loads((html_root / "de" / name).read_text(encoding="utf-8"))
+            en = json.loads((html_root / "en" / name).read_text(encoding="utf-8"))
+            if de != en:
+                problems.append(f"German and English {name} differ; the editor shares one index")
 
     if problems:
         raise Exit("Documentation check failed: " + "; ".join(problems))

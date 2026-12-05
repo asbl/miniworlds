@@ -54,6 +54,16 @@ class TestApiAnchors:
         written = json.loads(target.read_text(encoding="utf-8"))
         assert written["miniworlds.actors.actor.Actor.act"].startswith("api/actor.html#")
 
+    def test_write_ignores_html_left_by_a_deleted_source_document(self, tmp_path):
+        page(tmp_path, "api/current.html", '<h2 id="miniworlds.Actor">Aktuell</h2>')
+        page(tmp_path, "api/removed.html", '<h2 id="miniworlds.World">Veraltet</h2>')
+
+        target = api_anchors.write(tmp_path, ["api/current.html"])
+
+        assert json.loads(target.read_text(encoding="utf-8")) == {
+            "miniworlds.Actor": "api/current.html#miniworlds.Actor",
+        }
+
 
 def engine_pages(outdir: Path) -> Path:
     """The pages the required anchors live on, as the engine build writes them."""
