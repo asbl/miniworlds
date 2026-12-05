@@ -24,11 +24,17 @@ This suite runs core miniworlds behavior in a real Pyodide browser runtime:
   transform cache mutation/eviction
 - `miniworlds_physics` (`PhysicsWorld`) running on pymunk's PyPI wasm wheel:
   gravity simulation and `on_touching_*` collision callbacks
+- `miniworlds_data` (`ListWorld`) installed by name from PyPI, proving the
+  published `miniworlds-data` wheel loads and runs in the browser
 
 The runner is pinned to Pyodide 314.x (CPython 3.14), which installs pymunk
 7.4.0 directly from PyPI (`pyemscripten_2026_0_wasm32` wheel, PEP 783) via
 micropip — no external wheel hosting needed. Set `MINIWORLDS_PYMUNK_SPEC` to
-override the pymunk requirement, e.g. for offline runs.
+override the pymunk requirement, e.g. for offline runs. Likewise
+`MINIWORLDS_DATA_SPEC` overrides the `miniworlds-data` requirement
+(default `miniworlds-data==0.1.0`, installed with `deps=False` so the local
+miniworlds wheel stays in place). Both specs are skipped by the performance
+suite.
 
 Run it from the repository root:
 

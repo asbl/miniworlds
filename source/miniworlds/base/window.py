@@ -86,9 +86,9 @@ class Window:
         In the browser the embedding page owns the canvas, and SDL under
         Emscripten cannot use the desktop window modes: ``set_mode(...,
         pygame.SCALED)`` blocks inside a Pyodide worker instead of returning.
-        Programs using ``fullscreen``, ``fit_desktop`` or ``replit`` therefore
-        get the normal world-sized canvas there. Fullscreen itself is offered
-        by the host page.
+        The drawing buffer therefore always stays world-sized there, and
+        ``fullscreen``/``fit_desktop``/``replit`` scale the canvas element
+        via CSS instead (see :meth:`_scale_web_canvas`).
         """
         web = self.app.platform.is_web()
         if self.fullscreen and not web:
@@ -109,7 +109,40 @@ class Window:
                 if not self.mode:
                     self._surface = self.app.platform.set_mode((1, 1))
                     self.mode = True
+        if web:
+            self._scale_web_canvas()
         self._surface.set_alpha(None)
+
+    def _scale_web_canvas(self) -> None:
+        """Scale the host canvas element via CSS (browser only).
+
+        SDL under Emscripten keeps the drawing buffer at world size; the
+        canvas element is stretched to match the requested window mode.
+        Emscripten maps pointer coordinates from CSS pixels back to buffer
+        pixels, so mouse input stays correct on the scaled canvas.
+        """
+        platform = self.app.platform
+        if self.fullscreen:
+            inner_w, inner_h = platform.get_window_inner_size()
+            if inner_w > 0 and inner_h > 0:
+                platform.set_canvas_css_size(inner_w, inner_h)
+                return
+        elif self.fit_desktop:
+            inner_w, inner_h = platform.get_window_inner_size()
+            if inner_w > 0 and inner_h > 0 and self.width > 0 and self.height > 0:
+                scale = min(inner_w / self.width, inner_h / self.height)
+                platform.set_canvas_css_size(
+                    max(1, round(self.width * scale)),
+                    max(1, round(self.height * scale)),
+                )
+                return
+        elif self.replit:
+            inner_w, inner_h = platform.get_window_inner_size()
+            width = min(800, inner_w) if inner_w > 0 else 800
+            height = min(600, inner_h) if inner_h > 0 else 600
+            platform.set_canvas_css_size(width, height)
+            return
+        platform.set_canvas_css_size(None, None)
 
     def _place_window_within_screen(self, width: int, height: int) -> None:
         if self.app.platform.is_web():

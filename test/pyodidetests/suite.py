@@ -573,6 +573,14 @@ async def test_web_fullscreen_program_keeps_world_sized_canvas() -> None:
         assert pygame.display.get_surface().get_size() == (128, 96)
         assert world.frame >= 2
 
+        # The drawing buffer stays world-sized, but fullscreen now stretches
+        # the host canvas element via CSS to the window's inner size.
+        from js import document, window as js_window
+
+        canvas = document.getElementById("canvas")
+        assert canvas.style.width == f"{int(js_window.innerWidth)}px"
+        assert canvas.style.height == f"{int(js_window.innerHeight)}px"
+
         world.app.quit()
         await asyncio.wait_for(tasks[0], timeout=5)
         assert not world.app._mainloop_started
@@ -712,6 +720,23 @@ def test_shared_sprite_transforms_survive_mutation_and_budget_eviction() -> None
     assert cache.bytes_used == 0
 
 
+def test_miniworlds_data_list_world_loads_from_pypi_in_browser() -> None:
+    # miniworlds-data is installed by name from PyPI (see runner.html), so
+    # this proves the published wheel imports and runs inside Pyodide.
+    _reset()
+    from miniworlds_data import ListWorld
+
+    world = ListWorld([5, 2, 9, 1, 6, 3], cell_width=40, bar_height=80)
+    assert world.length == 6
+    assert world.values == [5, 2, 9, 1, 6, 3]
+    assert world.compare(0, 1) is True
+    world.swap(0, 1)
+    assert world.values == [2, 5, 9, 1, 6, 3]
+    assert not world.is_sorted()
+    world.mark_sorted(0)
+    world.reset_all()
+
+
 TESTS = [
     test_survivor_queries_pooling_and_offscreen_collisions,
     test_shared_sprite_transforms_survive_mutation_and_budget_eviction,
@@ -744,6 +769,7 @@ TESTS = [
     test_world_run_schedules_inside_pyodide_loop,
     test_web_fullscreen_program_keeps_world_sized_canvas,
     test_web_frame_updates_and_canvas_rendering,
+    test_miniworlds_data_list_world_loads_from_pypi_in_browser,
 ]
 
 
