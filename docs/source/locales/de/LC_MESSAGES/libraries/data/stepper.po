@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 4.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:58+0100\n"
+"POT-Creation-Date: 2026-12-05 14:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -219,10 +219,12 @@ msgid "Advance the algorithm by exactly one step and apply it."
 msgstr ""
 
 #: miniworlds_data.stepper.Stepper.next_step:3 of
-msgid "Returns the applied step, or ``None`` when the algorithm is finished."
+msgid ""
+"Returns the applied step, or ``None`` at the end of the history once the "
+"generator has been exhausted."
 msgstr ""
 
-#: miniworlds_data.stepper.Stepper.next_step:5
+#: miniworlds_data.stepper.Stepper.next_step:6
 #: miniworlds_data.stepper.Stepper.on_frame:6
 #: miniworlds_data.stepper.Stepper.prev_step:8 of
 msgid ""
@@ -251,8 +253,8 @@ msgstr ""
 
 #: miniworlds_data.stepper.Stepper.prev_step:5 of
 msgid ""
-"Requires an ``on_reset`` callback, because steps like \"swap\" cannot be "
-"undone in isolation."
+"Raises ``RuntimeError`` if a rewind is needed and no ``on_reset`` "
+"callback was provided."
 msgstr ""
 
 #: miniworlds_data.stepper.Stepper.reset:1 of
@@ -260,7 +262,7 @@ msgid "Rewind to the beginning and apply no steps."
 msgstr ""
 
 #: miniworlds_data.stepper.Stepper.reset:3 of
-msgid "Requires an ``on_reset`` callback."
+msgid "Raises ``RuntimeError`` if no ``on_reset`` callback was provided."
 msgstr ""
 
 #: miniworlds_data.stepper.Stepper.run:1 of
@@ -306,3 +308,16 @@ msgstr ""
 #~ "\\\\\\[\\:py\\:class\\:\\`str\\`\\, "
 #~ "\\:py\\:class\\:\\`object\\`\\]\\]`"
 #~ msgstr ""
+
+#~ msgid "Returns the applied step, or ``None`` when the algorithm is finished."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Requires an ``on_reset`` callback, because "
+#~ "steps like \"swap\" cannot be undone "
+#~ "in isolation."
+#~ msgstr ""
+
+#~ msgid "Requires an ``on_reset`` callback."
+#~ msgstr ""
+
