@@ -483,13 +483,23 @@ def _docker_build_cache_args() -> str:
     return ""
 
 
-def ensure_test_environment(c, python_version: str = "3.12"):
-    """Build the docker image if it does not exist yet."""
-    c.run(
-        f"docker image inspect {IMAGE} >/dev/null 2>&1 || "
-        f"docker build {_docker_build_cache_args()}"
-        f"--build-arg PYTHON_VERSION={quote(python_version)} -t {IMAGE} ."
+def _image_python_version(c) -> str | None:
+    """Python version an existing test image was built with (None if unknown)."""
+    result = c.run(
+        f"docker image inspect {IMAGE} --format "
+        f"'{{{{ index .Config.Labels \"python_version\" }}}}'",
+        hide=True,
+        warn=True,
     )
+    if result is None or result.failed:
+        return None
+    return (result.stdout or "").strip() or None
+
+
+def ensure_test_environment(c, python_version: str = "3.12"):
+    """Build the docker image if it is missing or targets another Python."""
+    if _image_python_version(c) != python_version:
+        build_test_environment(c, python_version=python_version)
 
 def build_test_environment(c, python_version: str = "3.12"):
     """Rebuild the Docker image used by tests and benchmarks."""
@@ -707,7 +717,12 @@ def deploy_release(
     physics_status = _repo_status(c, PHYSICS_REPO)
     main_tag_exists = bool(_git_stdout(c, REPO_ROOT, f"tag -l {tag_name}"))
     physics_tag_exists = bool(_git_stdout(c, PHYSICS_REPO, f"tag -l {tag_name}"))
-    changelog_version = _read_changelog_version(CHANGELOG_PATH)
+    try:
+        changelog_version = _read_changelog_version(CHANGELOG_PATH)
+    except Exit as error:
+        if not dry_run:
+            raise
+        changelog_version = f"<invalid: {error}>"
 
     if dry_run:
         _print_release_plan(
@@ -726,6 +741,13 @@ def deploy_release(
             skip_tests,
             push,
         )
+        # A dry run is a preflight: report the same blocker the real run would.
+        if changelog_version != version:
+            raise Exit(
+                f"CHANGELOG.md top entry is {changelog_version}, but the release "
+                f"targets {version}. Add or rename the changelog section for "
+                f"{version} first."
+            )
         return
 
     _ensure_clean_repo(c, REPO_ROOT, "Main")
@@ -768,7 +790,7 @@ def deploy_release(
 @task(
     name="push",
     help={
-        "tags": "Also push all local tags in both repositories",
+        "tags": "Also push all local v* release tags in both repositories",
         "skip_tests": "Skip the Docker test run before pushing",
         "dry_run": "Show the planned push steps and workflow effects without changing anything",
     },

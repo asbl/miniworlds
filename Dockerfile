@@ -1,6 +1,7 @@
 # Base image (slim variant); the Python version is selectable for CI matrices
 ARG PYTHON_VERSION=3.12
 FROM python:${PYTHON_VERSION}-slim
+LABEL python_version=${PYTHON_VERSION}
 
 # Install required system dependencies for GUI, audio, and testing
 RUN apt-get update && apt-get install -y \

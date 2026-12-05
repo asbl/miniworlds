@@ -410,3 +410,85 @@ def test_docker_build_cache_args_only_in_github_actions(monkeypatch):
     assert tasks._docker_build_cache_args() == ""
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     assert "type=gha" in tasks._docker_build_cache_args()
+
+
+def test_deploy_release_dry_run_blocks_on_changelog_mismatch(monkeypatch):
+    events = []
+    _patch_branches(monkeypatch)
+    monkeypatch.setattr(tasks, "_read_version", lambda path: "1.2.3.4")
+    monkeypatch.setattr(tasks, "_read_changelog_version", lambda path: "9.9.9.9")
+    monkeypatch.setattr(tasks, "_repo_status", lambda c, repo_path: "")
+    monkeypatch.setattr(tasks, "_git_stdout", lambda c, repo_path, command: "")
+    monkeypatch.setattr(tasks, "_write_version", lambda path, version: events.append(("write", path)))
+    monkeypatch.setattr(tasks, "_print_release_plan", lambda *args, **kwargs: None)
+
+    with pytest.raises(Exception, match="CHANGELOG"):
+        tasks.deploy_release.body(DummyContext(), revision=True, dry_run=True)
+
+    assert events == []
+
+
+def test_deploy_release_dry_run_tolerates_invalid_changelog_entry(monkeypatch):
+    _patch_branches(monkeypatch)
+    monkeypatch.setattr(tasks, "_read_version", lambda path: "1.2.3.4")
+    monkeypatch.setattr(tasks, "_read_changelog_version", lambda path: _raise_exit())
+    monkeypatch.setattr(tasks, "_repo_status", lambda c, repo_path: "")
+    monkeypatch.setattr(tasks, "_git_stdout", lambda c, repo_path, command: "")
+    monkeypatch.setattr(tasks, "_print_release_plan", lambda *args, **kwargs: None)
+
+    with pytest.raises(Exception, match="CHANGELOG"):
+        tasks.deploy_release.body(DummyContext(), revision=True, dry_run=True)
+
+
+def _raise_exit():
+    raise tasks.Exit("Invalid version 'nonsense'.")
+
+
+def test_image_python_version_parses_the_label(monkeypatch):
+    monkeypatch.setattr(
+        tasks,
+        "_image_python_version",
+        lambda c: "3.12",
+    )
+    calls = []
+    monkeypatch.setattr(
+        tasks,
+        "build_test_environment",
+        lambda c, python_version="3.12": calls.append(python_version),
+    )
+
+    tasks.ensure_test_environment(DummyContext(), python_version="3.12")
+    assert calls == []
+
+    tasks.ensure_test_environment(DummyContext(), python_version="3.10")
+    assert calls == ["3.10"]
+
+
+def test_image_python_version_reads_the_docker_label(monkeypatch):
+    class Result:
+        failed = False
+        stdout = "3.10\n"
+
+    class ContextWithRun:
+        def __init__(self):
+            self.command = None
+
+        def run(self, command, hide=False, warn=False):
+            self.command = command
+            return Result()
+
+    context = ContextWithRun()
+    assert tasks._image_python_version(context) == "3.10"
+    assert "Config.Labels" in context.command
+
+
+def test_image_python_version_returns_none_without_label(monkeypatch):
+    class Result:
+        failed = True
+        stdout = ""
+
+    class ContextWithRun:
+        def run(self, command, hide=False, warn=False):
+            return Result()
+
+    assert tasks._image_python_version(ContextWithRun()) is None

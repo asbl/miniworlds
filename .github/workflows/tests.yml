@@ -38,6 +38,9 @@ jobs:
       - name: Checkout test submodules
         run: git submodule update --init libraries/physics libraries/examples
 
+      - name: Set up Docker buildx
+        uses: docker/setup-buildx-action@v3
+
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
@@ -67,6 +70,9 @@ jobs:
 
       - name: Checkout test submodules
         run: git submodule update --init libraries/physics libraries/examples
+
+      - name: Set up Docker buildx
+        uses: docker/setup-buildx-action@v3
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -98,6 +104,9 @@ jobs:
       - name: Checkout test submodules
         run: git submodule update --init libraries/physics libraries/examples
 
+      - name: Set up Docker buildx
+        uses: docker/setup-buildx-action@v3
+
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
@@ -127,6 +136,9 @@ jobs:
 
       - name: Checkout test submodules
         run: git submodule update --init libraries/physics libraries/examples
+
+      - name: Set up Docker buildx
+        uses: docker/setup-buildx-action@v3
 
       - name: Set up Python
         uses: actions/setup-python@v6
