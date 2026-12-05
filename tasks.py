@@ -1123,54 +1123,75 @@ def docs_build(c):
         )
 
 
-@task(name="check")
-def docs_check(c):
-    """Check built documentation and priority API translations."""
+def _catalog_problems(po_path: Path) -> list[str]:
+    """Return the untranslated and fuzzy messages of a German catalog.
+
+    Type annotation messages are locale-independent code strings whose
+    rendering depends on the Python and sphinx_autodoc_typehints versions, so
+    they are exempt from both checks: Sphinx falls back to the msgid, which is
+    the correct output in every environment.
+    """
     from babel.messages.pofile import read_po
 
-    for page in DOCS_PRIORITY_API_PAGES:
-        po_path = Path("docs") / "source" / "locales" / "de" / "LC_MESSAGES" / "api" / f"{page}.po"
-        html_path = Path("docs") / "build" / "html" / "de" / "api" / f"{page}.html"
-        if not po_path.exists():
-            raise Exit(f"Missing German API catalog: {po_path}")
+    if not po_path.exists():
+        return [f"Missing German catalog: {po_path}"]
+
+    with po_path.open(encoding="utf-8") as handle:
+        catalog = read_po(handle)
+    problems = []
+    untranslated = [
+        message.id
+        for message in catalog
+        if message.id
+        and not message.string
+        and not message.id.startswith(":sphinx_autodoc_typehints_type:")
+    ]
+    if untranslated:
+        problems.append(
+            f"{po_path}: {len(untranslated)} untranslated message(s), "
+            f"e.g. {untranslated[0]!r}"
+        )
+    fuzzy = [
+        message.id
+        for message in catalog
+        if message.id
+        and message.fuzzy
+        and not message.id.startswith(":sphinx_autodoc_typehints_type:")
+    ]
+    if fuzzy:
+        problems.append(
+            f"{po_path}: {len(fuzzy)} fuzzy message(s) that render as "
+            f"English in the German docs, e.g. {fuzzy[0]!r}"
+        )
+    return problems
+
+
+@task(name="check")
+def docs_check(c):
+    """Check the built German documentation and the catalogs it renders."""
+    del c
+
+    problems = []
+    for page in DOCS_TRANSLATED_PAGES:
+        po_path = Path("docs") / "source" / "locales" / "de" / "LC_MESSAGES" / f"{page}.po"
+        problems.extend(_catalog_problems(po_path))
+
+        html_path = Path("docs") / "build" / "html" / "de" / f"{page}.html"
         if not html_path.exists():
-            raise Exit(f"Missing German API HTML page: {html_path}")
-
-        with po_path.open(encoding="utf-8") as handle:
-            catalog = read_po(handle)
-        # Type annotation messages are locale-independent code strings whose
-        # rendering depends on the Python and sphinx_autodoc_typehints
-        # versions, so they are exempt from both checks: Sphinx falls back
-        # to the msgid, which is the correct output in every environment.
-        untranslated = [
-            message.id
-            for message in catalog
-            if message.id
-            and not message.string
-            and not message.id.startswith(":sphinx_autodoc_typehints_type:")
-        ]
-        if untranslated:
-            raise Exit(f"{po_path} contains {len(untranslated)} untranslated messages")
-        fuzzy = [
-            message.id
-            for message in catalog
-            if message.id
-            and message.fuzzy
-            and not message.id.startswith(":sphinx_autodoc_typehints_type:")
-        ]
-        if fuzzy:
-            raise Exit(
-                f"{po_path} contains {len(fuzzy)} fuzzy messages that render "
-                "as English in the German docs"
-            )
-
+            problems.append(f"Missing German HTML page: {html_path}")
+            continue
+        if not page.startswith("api/"):
+            continue
         html = html_path.read_text(encoding="utf-8")
         matches = [text for text in DOCS_DE_API_FORBIDDEN_TEXT if text in html]
         if matches:
-            raise Exit(
+            problems.append(
                 f"{html_path} still contains untranslated API text: "
                 + ", ".join(matches)
             )
+
+    if problems:
+        raise Exit("German documentation check failed: " + "; ".join(problems))
 
 
 @task(name="l10n-check")
@@ -1191,8 +1212,6 @@ def docs_l10n_check(c):
     the working tree was clean before the check, so only timestamp churn from
     the regeneration is discarded.
     """
-    from babel.messages.pofile import read_po
-
     sphinx_build, sphinx_intl = _docs_tool_paths()
     for tool in (sphinx_build, sphinx_intl):
         if shutil.which(tool) is None:
@@ -1218,39 +1237,7 @@ def docs_l10n_check(c):
     problems = []
     for page in DOCS_TRANSLATED_PAGES:
         po_path = Path("docs") / "source" / "locales" / "de" / "LC_MESSAGES" / f"{page}.po"
-        if not po_path.exists():
-            problems.append(f"Missing German catalog: {po_path}")
-            continue
-        with po_path.open(encoding="utf-8") as handle:
-            catalog = read_po(handle)
-        # Type annotation messages are locale-independent code strings whose
-        # rendering depends on the Python and sphinx_autodoc_typehints
-        # versions, so they are exempt from both checks: Sphinx falls back
-        # to the msgid, which is the correct output in every environment.
-        untranslated = [
-            message.id
-            for message in catalog
-            if message.id
-            and not message.string
-            and not message.id.startswith(":sphinx_autodoc_typehints_type:")
-        ]
-        if untranslated:
-            problems.append(
-                f"{po_path}: {len(untranslated)} untranslated message(s), "
-                f"e.g. {untranslated[0]!r}"
-            )
-        fuzzy = [
-            message.id
-            for message in catalog
-            if message.id
-            and message.fuzzy
-            and not message.id.startswith(":sphinx_autodoc_typehints_type:")
-        ]
-        if fuzzy:
-            problems.append(
-                f"{po_path}: {len(fuzzy)} fuzzy message(s) that render as "
-                f"English in the German docs, e.g. {fuzzy[0]!r}"
-            )
+        problems.extend(_catalog_problems(po_path))
 
     if problems:
         raise Exit(

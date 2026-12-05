@@ -81,7 +81,9 @@ fails if a tracked page has untranslated or fuzzy messages (fuzzy messages
 render as English in the German docs). Tracked are the priority API pages from
 `DOCS_PRIORITY_API_PAGES` and the pages a pupil reads first from
 `DOCS_STUDENT_PAGES`: the tutorials and the drawing course. `deploy.push` and
-`deploy.release` run it automatically before pushing. When you change
+`deploy.release` run it automatically before pushing, and the docs workflow runs
+`invoke docs.check` after `invoke build.docs`, which checks the same catalogs
+against the built German pages. When you change
 docstrings or `docs/source` pages, new messages usually appear in
 `docs/source/locales/de/LC_MESSAGES`: translate them and commit the updated
 catalogs, otherwise the docs deploy workflow fails after the push.
