@@ -24,7 +24,7 @@ WORKDIR /app
 
 # Install Python dependencies
 COPY requirements*.txt ./
-RUN pip install -r requirements.txt && echo "copied requirements txt"
+RUN pip install -r requirements-test.txt && echo "installed test requirements"
 
 # Copy source code and install it as editable
 COPY source /app/source
