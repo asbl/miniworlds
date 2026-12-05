@@ -19,7 +19,7 @@ class TestExamplesSmoke(unittest.TestCase):
         ROOT / "examples" / "processing" / "01.py",
         ROOT / "examples" / "objects_first" / "crazy_machines" / "crazy_machines.py",
         ROOT / "examples" / "objects_first" / "geometry_soccer" / "geometry_soccer.py",
-        ROOT / "examples" / "classes_first" / "crazy_machines" / "crazy_machines.py",
+        ROOT / "examples" / "classes_first" / "crazy_machines" / "main.py",
     ]
 
     def setUp(self):
