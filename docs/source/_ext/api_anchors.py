@@ -53,7 +53,13 @@ def collect(outdir) -> dict:
 
 
 def write(outdir) -> Path:
-    """Write the anchor index and return its path."""
+    """Write the anchor index and return its path.
+
+    Only the ``html`` builder is supported: its ids are the dotted object paths
+    and its page names are ``api/actor.html``. A ``dirhtml`` build has the same
+    ``format`` but writes ``api/actor/index.html``, so the links in the index
+    would not fit the pages next to it.
+    """
     target = Path(outdir) / INDEX_NAME
     target.write_text(
         json.dumps(collect(outdir), ensure_ascii=False, indent=0) + "\n",

@@ -92,6 +92,11 @@ DOCS_STUDENT_PAGES = (
     "processing/09_lists",
     "processing/10_image_processing",
 )
+# Scope of the translation gate: the priority API pages, the tutorials and the
+# drawing course. The pages under ``libraries/`` are English-only on purpose;
+# their German catalogs are not maintained (875 of 877 messages are untranslated
+# as of 2026-12), so gating them would fail every push or force a translation of
+# all of them. Widen this list only together with those translations.
 DOCS_TRANSLATED_PAGES = tuple(f"api/{page}" for page in DOCS_PRIORITY_API_PAGES) + DOCS_STUDENT_PAGES
 DOCS_DE_API_FORBIDDEN_TEXT = (
     "Add multiple image sources",

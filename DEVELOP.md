@@ -88,6 +88,12 @@ docstrings or `docs/source` pages, new messages usually appear in
 `docs/source/locales/de/LC_MESSAGES`: translate them and commit the updated
 catalogs, otherwise the docs deploy workflow fails after the push.
 
+The pages under `docs/source/libraries/` are English-only: their German catalogs
+are stale (875 of 877 messages untranslated) and the gate does not cover them.
+Whoever translates those pages widens `DOCS_TRANSLATED_PAGES` in the same
+change. Note that `invoke docs` without a subcommand runs the example-test
+generator, not the build — the build is `invoke build.docs`.
+
 Create a release or preview it first:
 
 ```sh
@@ -178,7 +184,9 @@ breaking the editor silently. Two consequences for pages:
 
 `invoke docs.check` compares the file with a fresh scan of the pages that were
 just built, for both languages, and fails when the index is missing, is not
-JSON, is out of date or lacks the anchors for `Actor` and `World`. The docs
+JSON, is out of date or lacks the anchors for `Actor` and `World`. The index
+assumes the `html` builder: its page names are `api/actor.html`, while `dirhtml`
+writes `api/actor/index.html`. The docs
 workflow runs it right after the build, so a broken hook cannot reach the editor
 as a dead link. The index holds engine classes only; sub-library objects
 (`miniworlds_data`, `miniworlds_physics`, …) are not in it, because
