@@ -179,6 +179,7 @@ def test_deploy_release_runs_tests_before_git_mutations(monkeypatch):
     events = []
     _patch_branches(monkeypatch)
     monkeypatch.setattr(tasks, "_read_version", lambda path: "1.2.3.4")
+    monkeypatch.setattr(tasks, "_read_changelog_version", lambda path: "1.2.3.5")
     monkeypatch.setattr(
         tasks,
         "_write_version",
@@ -215,6 +216,7 @@ def test_deploy_release_pushes_both_branches_before_publishing_tags(monkeypatch,
     events = []
     _patch_branches(monkeypatch)
     monkeypatch.setattr(tasks, "_read_version", lambda path: "1.2.3.4")
+    monkeypatch.setattr(tasks, "_read_changelog_version", lambda path: "1.2.3.5")
     monkeypatch.setattr(tasks, "_write_version", lambda path, version: None)
     monkeypatch.setattr(tasks, "_repo_status", lambda c, repo_path: "")
     monkeypatch.setattr(tasks, "_git_stdout", lambda c, repo_path, command: "")
@@ -256,6 +258,7 @@ def test_deploy_release_restores_versions_when_tests_fail(monkeypatch):
     events = []
     _patch_branches(monkeypatch)
     monkeypatch.setattr(tasks, "_read_version", lambda path: "1.2.3.4")
+    monkeypatch.setattr(tasks, "_read_changelog_version", lambda path: "1.2.3.5")
     monkeypatch.setattr(
         tasks,
         "_write_version",
@@ -307,3 +310,103 @@ def test_deploy_release_rejects_mismatched_versions_before_writing(monkeypatch):
         tasks.deploy_release.body(DummyContext(), revision=True)
 
     assert events == []
+
+
+def test_read_changelog_version_returns_top_entry():
+    with open(tasks.CHANGELOG_PATH, encoding="utf-8") as handle:
+        first_line = next(line.strip() for line in handle if line.strip())
+    assert tasks._read_changelog_version(tasks.CHANGELOG_PATH) == first_line
+
+
+def test_deploy_release_requires_matching_changelog_entry(monkeypatch):
+    events = []
+    _patch_branches(monkeypatch)
+    monkeypatch.setattr(tasks, "_read_version", lambda path: "1.2.3.4")
+    monkeypatch.setattr(tasks, "_read_changelog_version", lambda path: "9.9.9.9")
+    monkeypatch.setattr(
+        tasks,
+        "_write_version",
+        lambda path, version: events.append(("write", path, version)),
+    )
+    monkeypatch.setattr(tasks, "_repo_status", lambda c, repo_path: "")
+    monkeypatch.setattr(tasks, "_git_stdout", lambda c, repo_path, command: "")
+
+    with pytest.raises(Exception, match="CHANGELOG"):
+        tasks.deploy_release.body(DummyContext(), revision=True)
+
+    assert events == []
+
+
+def test_push_release_tags_pushes_only_v_tags(monkeypatch):
+    commands = []
+    monkeypatch.setattr(
+        tasks, "_git_stdout", lambda c, repo_path, command: "v1.0.0\nv4.4.0.18\n"
+    )
+    monkeypatch.setattr(
+        tasks,
+        "_git",
+        lambda c, repo_path, command, hide=False: commands.append(command)
+        or SimpleNamespace(stdout=""),
+    )
+
+    tasks._push_release_tags(DummyContext(), tasks.REPO_ROOT)
+
+    assert commands == [
+        "push --no-follow-tags origin "
+        "refs/tags/v1.0.0:refs/tags/v1.0.0 refs/tags/v4.4.0.18:refs/tags/v4.4.0.18"
+    ]
+
+
+def test_push_release_tags_skips_when_no_release_tags(monkeypatch):
+    commands = []
+    monkeypatch.setattr(tasks, "_git_stdout", lambda c, repo_path, command: "")
+    monkeypatch.setattr(
+        tasks,
+        "_git",
+        lambda c, repo_path, command, hide=False: commands.append(command)
+        or SimpleNamespace(stdout=""),
+    )
+
+    tasks._push_release_tags(DummyContext(), tasks.REPO_ROOT)
+
+    assert commands == []
+
+
+def test_push_repositories_with_tags_uses_release_tags_only(monkeypatch):
+    calls = []
+    monkeypatch.setattr(
+        tasks,
+        "_push_branch",
+        lambda c, repo_path, branch, *, dry_run=False: calls.append(("branch", branch)),
+    )
+    monkeypatch.setattr(
+        tasks, "_push_release_tags", lambda c, repo_path: calls.append(("tags", repo_path))
+    )
+
+    tasks._push_repositories(DummyContext(), "main", "physics-main", tags=True)
+
+    assert calls == [
+        ("branch", "physics-main"),
+        ("branch", "main"),
+        ("tags", tasks.PHYSICS_REPO),
+        ("tags", tasks.REPO_ROOT),
+    ]
+
+
+def test_build_image_passes_python_version(monkeypatch):
+    seen = []
+    monkeypatch.setattr(
+        tasks, "build_test_environment", lambda c, python_version="3.12": seen.append(python_version)
+    )
+
+    tasks.build_image.body(DummyContext(), python_version="3.10")
+    tasks.build_image.body(DummyContext())
+
+    assert seen == ["3.10", "3.12"]
+
+
+def test_docker_build_cache_args_only_in_github_actions(monkeypatch):
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    assert tasks._docker_build_cache_args() == ""
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    assert "type=gha" in tasks._docker_build_cache_args()

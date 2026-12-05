@@ -1,0 +1,3105 @@
+{
+  "classes": {
+    "Actor": {
+      "base": null,
+      "hidden": [
+        "actor_count",
+        "add",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": [
+        {
+          "doc": "Hook: called once per frame while the world is running.",
+          "kind": "method",
+          "name": "act",
+          "signature": "()"
+        },
+        {
+          "doc": "Add a costume to the actor.",
+          "kind": "method",
+          "name": "add_costume",
+          "signature": "(source=None)"
+        },
+        {
+          "doc": "Add several costumes.",
+          "kind": "method",
+          "name": "add_costumes",
+          "signature": "(sources)"
+        },
+        {
+          "doc": "Animate the current costume.",
+          "kind": "method",
+          "name": "animate",
+          "signature": "(speed=10)"
+        },
+        {
+          "doc": "Animate a specific costume.",
+          "kind": "method",
+          "name": "animate_costume",
+          "signature": "(costume, speed=10)"
+        },
+        {
+          "doc": "Animate the current costume in a loop.",
+          "kind": "method",
+          "name": "animate_loop",
+          "signature": "(speed=10)"
+        },
+        {
+          "doc": "Hook called immediately before the actor is removed from the world.",
+          "kind": "method",
+          "name": "before_remove",
+          "signature": "()"
+        },
+        {
+          "doc": "Border width of the actor.",
+          "kind": "property",
+          "name": "border"
+        },
+        {
+          "doc": "Border color as RGBA tuple.",
+          "kind": "property",
+          "name": "border_color"
+        },
+        {
+          "doc": "Reflect movement direction after colliding with another actor.",
+          "kind": "method",
+          "name": "bounce_from_actor",
+          "signature": "(other)"
+        },
+        {
+          "doc": "Bounce the actor away from world borders.",
+          "kind": "method",
+          "name": "bounce_from_border",
+          "signature": "(borders)"
+        },
+        {
+          "doc": "tuple[float, float]: Center position in world coordinates.",
+          "kind": "property",
+          "name": "center"
+        },
+        {
+          "doc": "float: X-coordinate of the actor center.",
+          "kind": "property",
+          "name": "center_x"
+        },
+        {
+          "doc": "float: Y-coordinate of the actor center.",
+          "kind": "property",
+          "name": "center_y"
+        },
+        {
+          "doc": "Class name of this actor instance.",
+          "kind": "property",
+          "name": "class_name"
+        },
+        {
+          "doc": "str: Collision strategy used by this actor.",
+          "kind": "property",
+          "name": "collision_type"
+        },
+        {
+          "doc": "Fill color of the actor as RGBA tuple.",
+          "kind": "property",
+          "name": "color"
+        },
+        {
+          "doc": "Costume: Current active costume.",
+          "kind": "property",
+          "name": "costume"
+        },
+        {
+          "doc": "int: Number of costumes attached to the actor.",
+          "kind": "property",
+          "name": "costume_count"
+        },
+        {
+          "doc": "CostumesManager: Manager containing all actor costumes.",
+          "kind": "property",
+          "name": "costumes"
+        },
+        {
+          "doc": "Create an actor on a specific world.",
+          "kind": "method",
+          "name": "create_on_world",
+          "signature": "(world)"
+        },
+        {
+          "doc": "Return the first detected actor.",
+          "kind": "method",
+          "name": "detect",
+          "signature": "(*args, **kwargs)"
+        },
+        {
+          "doc": "Return the first actor at an offset from this actor.",
+          "kind": "method",
+          "name": "detect_actor_at",
+          "signature": "(direction=None, distance=0, actors=None)"
+        },
+        {
+          "doc": "Return the first actor directly in front.",
+          "kind": "method",
+          "name": "detect_actor_in_front",
+          "signature": "(actors=None, distance=1)"
+        },
+        {
+          "doc": "Return all actors at an offset from this actor.",
+          "kind": "method",
+          "name": "detect_actors_at",
+          "signature": "(direction=None, distance=0, actors=None)"
+        },
+        {
+          "doc": "Return all actors directly in front of this actor.",
+          "kind": "method",
+          "name": "detect_actors_in_front",
+          "signature": "(actors=None, distance=1)"
+        },
+        {
+          "doc": "Return all actors detected at an offset from this actor.",
+          "kind": "method",
+          "name": "detect_all",
+          "signature": "(actors=None, direction=0, distance=0)"
+        },
+        {
+          "doc": "Return borders detected near the actor.",
+          "kind": "method",
+          "name": "detect_borders",
+          "signature": "(distance=0)"
+        },
+        {
+          "doc": "Return whether the actor touches the bottom border.",
+          "kind": "method",
+          "name": "detect_bottom_border",
+          "signature": "()"
+        },
+        {
+          "doc": "Return whether the actor detects a background color.",
+          "kind": "method",
+          "name": "detect_color",
+          "signature": "(color=None)"
+        },
+        {
+          "doc": "Return background colors at an offset from the actor.",
+          "kind": "method",
+          "name": "detect_color_at",
+          "signature": "(direction=None, distance=0)"
+        },
+        {
+          "doc": "Return whether the actor touches the left border.",
+          "kind": "method",
+          "name": "detect_left_border",
+          "signature": "()"
+        },
+        {
+          "doc": "Return whether the actor overlaps a screen pixel.",
+          "kind": "method",
+          "name": "detect_pixel",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Return whether the actor overlaps a world point.",
+          "kind": "method",
+          "name": "detect_point",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Return whether the actor overlaps a rectangle.",
+          "kind": "method",
+          "name": "detect_rect",
+          "signature": "(rect)"
+        },
+        {
+          "doc": "Return whether the actor touches the right border.",
+          "kind": "method",
+          "name": "detect_right_border",
+          "signature": "()"
+        },
+        {
+          "doc": "Return whether the actor touches the top border.",
+          "kind": "method",
+          "name": "detect_top_border",
+          "signature": "()"
+        },
+        {
+          "doc": "Return whether the actor touches the bottom border.",
+          "kind": "method",
+          "name": "detecting_bottom_border",
+          "signature": "()"
+        },
+        {
+          "doc": "Return whether the actor touches the left border.",
+          "kind": "method",
+          "name": "detecting_left_border",
+          "signature": "()"
+        },
+        {
+          "doc": "Return whether the actor touches the right border.",
+          "kind": "method",
+          "name": "detecting_right_border",
+          "signature": "()"
+        },
+        {
+          "doc": "Return whether the actor touches the top border.",
+          "kind": "method",
+          "name": "detecting_top_border",
+          "signature": "()"
+        },
+        {
+          "doc": "int: Actor direction in Miniworlds/Scratch convention.",
+          "kind": "property",
+          "name": "direction"
+        },
+        {
+          "doc": "int: Direction in unit-circle convention.",
+          "kind": "property",
+          "name": "direction_at_unit_circle"
+        },
+        {
+          "doc": "Student-friendly alias for `set_direction(direction)`.",
+          "kind": "method",
+          "name": "face",
+          "signature": "(direction)"
+        },
+        {
+          "doc": "Set fill color for borders and lines",
+          "kind": "method",
+          "name": "fill",
+          "signature": "(value)"
+        },
+        {
+          "doc": "Fill color of the actor as RGBA tuple.",
+          "kind": "property",
+          "name": "fill_color"
+        },
+        {
+          "doc": "Flip the costume horizontally and turn the actor around.",
+          "kind": "method",
+          "name": "flip_x",
+          "signature": "()"
+        },
+        {
+          "doc": "Create an actor positioned by its center.",
+          "kind": "method",
+          "name": "from_center",
+          "signature": "(center_position, *args, **kwargs)"
+        },
+        {
+          "doc": "Create an actor positioned by its top-left corner.",
+          "kind": "method",
+          "name": "from_topleft",
+          "signature": "(topleft_position, *args, **kwargs)"
+        },
+        {
+          "doc": "Gets the distance to another actor or a position",
+          "kind": "method",
+          "name": "get_distance_to",
+          "signature": "(obj)"
+        },
+        {
+          "doc": "Return actor rect in camera-local coordinates.",
+          "kind": "method",
+          "name": "get_local_rect",
+          "signature": "()"
+        },
+        {
+          "doc": "Student-friendly alias for `move_to(position)`.",
+          "kind": "method",
+          "name": "go_to",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Return `True` when the actor currently has a costume.",
+          "kind": "method",
+          "name": "has_costume",
+          "signature": "()"
+        },
+        {
+          "doc": "float: Actor height in pixels.",
+          "kind": "property",
+          "name": "height"
+        },
+        {
+          "doc": "Hides a actor (the actor will be invisible)",
+          "kind": "method",
+          "name": "hide",
+          "signature": "()"
+        },
+        {
+          "doc": "The image of the actor:",
+          "kind": "property",
+          "name": "image"
+        },
+        {
+          "doc": "bool: Whether this actor is stopped by blocking actors.",
+          "kind": "property",
+          "name": "is_blockable"
+        },
+        {
+          "doc": "bool: Whether this actor blocks blockable actors.",
+          "kind": "property",
+          "name": "is_blocking"
+        },
+        {
+          "doc": "Is actor filled with color?",
+          "kind": "property",
+          "name": "is_filled"
+        },
+        {
+          "doc": "bool: Whether the current costume is mirrored horizontally.",
+          "kind": "property",
+          "name": "is_flipped"
+        },
+        {
+          "doc": "Return whether the actor is completely inside the world.",
+          "kind": "method",
+          "name": "is_inside_world",
+          "signature": "()"
+        },
+        {
+          "doc": "bool: Whether the costume rotates with the actor direction.",
+          "kind": "property",
+          "name": "is_rotatable"
+        },
+        {
+          "doc": "Direction value from the previous frame.",
+          "kind": "property",
+          "name": "last_direction"
+        },
+        {
+          "doc": "tuple[float, float]: Actor center from the previous frame.",
+          "kind": "property",
+          "name": "last_position"
+        },
+        {
+          "doc": "int: Drawing layer used when actors overlap.",
+          "kind": "property",
+          "name": "layer"
+        },
+        {
+          "doc": "tuple[float, float]: Actor center in camera-local coordinates.",
+          "kind": "property",
+          "name": "local_center"
+        },
+        {
+          "doc": "pygame.mask.Mask: Collision mask for `collision_type = \"mask\"`.",
+          "kind": "property",
+          "name": "mask"
+        },
+        {
+          "doc": "Move the actor.",
+          "kind": "method",
+          "name": "move",
+          "signature": "(distance=0, direction=None)"
+        },
+        {
+          "doc": "Move away from a target actor or position.",
+          "kind": "method",
+          "name": "move_away",
+          "signature": "(target, distance=1)"
+        },
+        {
+          "doc": "Move the actor backward.",
+          "kind": "method",
+          "name": "move_back",
+          "signature": "(distance)"
+        },
+        {
+          "doc": "Student-friendly alias for `move(distance)`.",
+          "kind": "method",
+          "name": "move_forward",
+          "signature": "(distance=0)"
+        },
+        {
+          "doc": "Move in a direction.",
+          "kind": "method",
+          "name": "move_in_direction",
+          "signature": "(direction, distance=1)"
+        },
+        {
+          "doc": "Move the actor to a world position.",
+          "kind": "method",
+          "name": "move_to",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Move toward a target actor or position.",
+          "kind": "method",
+          "name": "move_towards",
+          "signature": "(target, distance=1)"
+        },
+        {
+          "doc": "Move the actor by a vector.",
+          "kind": "method",
+          "name": "move_vector",
+          "signature": "(vector)"
+        },
+        {
+          "doc": "Create and attach a new empty costume to this actor.",
+          "kind": "method",
+          "name": "new_costume",
+          "signature": "()"
+        },
+        {
+          "doc": "Switch to the next costume.",
+          "kind": "method",
+          "name": "next_costume",
+          "signature": "()"
+        },
+        {
+          "doc": "Called when the actor is clicked with the left mouse button.",
+          "kind": "method",
+          "name": "on_clicked_left",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Called when the actor is clicked with the right mouse button.",
+          "kind": "method",
+          "name": "on_clicked_right",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Called when this actor detects another actor.",
+          "kind": "method",
+          "name": "on_detecting_actor",
+          "signature": "(actor)"
+        },
+        {
+          "doc": "Called when the actor detects one or more world borders.",
+          "kind": "method",
+          "name": "on_detecting_borders",
+          "signature": "(borders)"
+        },
+        {
+          "doc": "Alias for ``on_not_detecting_world``.",
+          "kind": "method",
+          "name": "on_detecting_not_on_world",
+          "signature": "()"
+        },
+        {
+          "doc": "Called when the actor is inside the world.",
+          "kind": "method",
+          "name": "on_detecting_world",
+          "signature": "()"
+        },
+        {
+          "doc": "Called once when a key is pressed.",
+          "kind": "method",
+          "name": "on_key_down",
+          "signature": "(key)"
+        },
+        {
+          "doc": "Called repeatedly every frame while a key is held down.",
+          "kind": "method",
+          "name": "on_key_pressed",
+          "signature": "(key)"
+        },
+        {
+          "doc": "Called once when a previously pressed key is released.",
+          "kind": "method",
+          "name": "on_key_up",
+          "signature": "(key)"
+        },
+        {
+          "doc": "Called when the mouse cursor leaves the actor area.",
+          "kind": "method",
+          "name": "on_mouse_leave",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Called when the left mouse button is clicked.",
+          "kind": "method",
+          "name": "on_mouse_left",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Called when the left mouse button is pressed down.",
+          "kind": "method",
+          "name": "on_mouse_left_down",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Called when the left mouse button is released.",
+          "kind": "method",
+          "name": "on_mouse_left_up",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Called when the mouse moves.",
+          "kind": "method",
+          "name": "on_mouse_motion",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Called when the mouse cursor enters or moves over the actor area.",
+          "kind": "method",
+          "name": "on_mouse_over",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Called when the right mouse button is clicked.",
+          "kind": "method",
+          "name": "on_mouse_right",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Called when the right mouse button is pressed down.",
+          "kind": "method",
+          "name": "on_mouse_right_down",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Called when the right mouse button is released.",
+          "kind": "method",
+          "name": "on_mouse_right_up",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Called when the actor is **not** touching the world (i.e. outside world bounds).",
+          "kind": "method",
+          "name": "on_not_detecting_world",
+          "signature": "()"
+        },
+        {
+          "doc": "Hook: called once when the actor is added to the world.",
+          "kind": "method",
+          "name": "on_setup",
+          "signature": "()"
+        },
+        {
+          "doc": "Hook called when actor shape-related properties change.",
+          "kind": "method",
+          "name": "on_shape_change",
+          "signature": "()"
+        },
+        {
+          "doc": "float: Costume orientation offset in degrees.",
+          "kind": "property",
+          "name": "orientation"
+        },
+        {
+          "doc": "Current origin mode used for size and position operations.",
+          "kind": "property",
+          "name": "origin"
+        },
+        {
+          "doc": "Point the actor toward a target actor or position, without moving.",
+          "kind": "method",
+          "name": "point_towards",
+          "signature": "(target)"
+        },
+        {
+          "doc": "Point the actor toward another actor.",
+          "kind": "method",
+          "name": "point_towards_actor",
+          "signature": "(other)"
+        },
+        {
+          "doc": "Point the actor toward a position.",
+          "kind": "method",
+          "name": "point_towards_position",
+          "signature": "(destination)"
+        },
+        {
+          "doc": "The position of the actor as Position(x, y)",
+          "kind": "property",
+          "name": "position"
+        },
+        {
+          "doc": "This method is used for the @register_sensor decorator.",
+          "kind": "method",
+          "name": "register_sensor",
+          "signature": "(*args, **kwargs)"
+        },
+        {
+          "doc": "Remove this actor from its world.",
+          "kind": "method",
+          "name": "remove",
+          "signature": "(kill=True)"
+        },
+        {
+          "doc": "Remove a costume.",
+          "kind": "method",
+          "name": "remove_costume",
+          "signature": "(source=None)"
+        },
+        {
+          "doc": "Remove all costumes and reset appearance state.",
+          "kind": "method",
+          "name": "reset_costumes",
+          "signature": "()"
+        },
+        {
+          "doc": "Scale actor height by a factor.",
+          "kind": "method",
+          "name": "scale_height",
+          "signature": "(value)"
+        },
+        {
+          "doc": "Scale actor width by a factor.",
+          "kind": "method",
+          "name": "scale_width",
+          "signature": "(value)"
+        },
+        {
+          "doc": "Send a message through the world event system.",
+          "kind": "method",
+          "name": "send_message",
+          "signature": "(message)"
+        },
+        {
+          "doc": "Set a background color behind the actor costume image.",
+          "kind": "method",
+          "name": "set_background_color",
+          "signature": "(color)"
+        },
+        {
+          "doc": "Set the current costume from an index, source, or appearance object.",
+          "kind": "method",
+          "name": "set_costume",
+          "signature": "(costume)"
+        },
+        {
+          "doc": "Point the actor in a direction.",
+          "kind": "method",
+          "name": "set_direction",
+          "signature": "(direction)"
+        },
+        {
+          "doc": "Set actor position in world coordinates.",
+          "kind": "method",
+          "name": "set_position",
+          "signature": "(value)"
+        },
+        {
+          "doc": "Set actor size.",
+          "kind": "method",
+          "name": "set_size",
+          "signature": "(value)"
+        },
+        {
+          "doc": "Move the actor to another world and return the actor.",
+          "kind": "method",
+          "name": "set_world",
+          "signature": "(new_world)"
+        },
+        {
+          "doc": "Displays a actor ( an invisible actor will be visible)",
+          "kind": "method",
+          "name": "show",
+          "signature": "()"
+        },
+        {
+          "doc": "tuple[float, float]: Actor size as `(width, height)`.",
+          "kind": "property",
+          "name": "size"
+        },
+        {
+          "doc": "Should actor react to events? You can turn this option off for additional performance boost.",
+          "kind": "property",
+          "name": "static"
+        },
+        {
+          "doc": "Stop the current costume animation.",
+          "kind": "method",
+          "name": "stop_animation",
+          "signature": "()"
+        },
+        {
+          "doc": "Border color as RGBA tuple.",
+          "kind": "property",
+          "name": "stroke_color"
+        },
+        {
+          "doc": "Switch to another costume.",
+          "kind": "method",
+          "name": "switch_costume",
+          "signature": "(source)"
+        },
+        {
+          "doc": "Switch the actor origin while preserving its screen position.",
+          "kind": "method",
+          "name": "switch_origin",
+          "signature": "(value)"
+        },
+        {
+          "doc": "tuple[float, float]: Top-left position in world coordinates.",
+          "kind": "property",
+          "name": "topleft"
+        },
+        {
+          "doc": "float: X-coordinate of the actor's top-left corner.",
+          "kind": "property",
+          "name": "topleft_x"
+        },
+        {
+          "doc": "float: Y-coordinate of the actor's top-left corner.",
+          "kind": "property",
+          "name": "topleft_y"
+        },
+        {
+          "doc": "Student-friendly alias for `detect(...)`.",
+          "kind": "method",
+          "name": "touching",
+          "signature": "(*args, **kwargs)"
+        },
+        {
+          "doc": "Student-friendly alias for `detect_all(...)`.",
+          "kind": "method",
+          "name": "touching_all",
+          "signature": "(*args, **kwargs)"
+        },
+        {
+          "doc": "Student-friendly alias for `turn_right(degrees)`.",
+          "kind": "method",
+          "name": "turn",
+          "signature": "(degrees=90)"
+        },
+        {
+          "doc": "Turn the actor left.",
+          "kind": "method",
+          "name": "turn_left",
+          "signature": "(degrees=90)"
+        },
+        {
+          "doc": "Turn the actor right.",
+          "kind": "method",
+          "name": "turn_right",
+          "signature": "(degrees=90)"
+        },
+        {
+          "doc": "Undo the last move.",
+          "kind": "method",
+          "name": "undo_move",
+          "signature": "()"
+        },
+        {
+          "doc": "Whether the actor is currently visible.",
+          "kind": "property",
+          "name": "visible"
+        },
+        {
+          "doc": "float: Actor width in pixels.",
+          "kind": "property",
+          "name": "width"
+        },
+        {
+          "doc": "World this actor belongs to.",
+          "kind": "property",
+          "name": "world"
+        },
+        {
+          "doc": "float: Actor x-position.",
+          "kind": "property",
+          "name": "x"
+        },
+        {
+          "doc": "float: Actor y-position.",
+          "kind": "property",
+          "name": "y"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "act_interval"
+        },
+        {
+          "doc": "Inactive actors retain managers/images but leave simulation and drawing.",
+          "kind": "property",
+          "name": "active"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "animation_interval"
+        },
+        {
+          "doc": "Named simulation group; independent of the sprite draw layer.",
+          "kind": "property",
+          "name": "collision_group"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "collision_interval"
+        },
+        {
+          "doc": "Groups this actor detects; None keeps the existing all-groups behavior.",
+          "kind": "property",
+          "name": "collision_targets"
+        },
+        {
+          "doc": "Opt in to automatic collision events outside the camera too.",
+          "kind": "property",
+          "name": "collision_worldwide"
+        },
+        {
+          "doc": "Query overlapping actors anywhere in the world, applying this hitbox mode.",
+          "kind": "method",
+          "name": "detect_collisions",
+          "signature": "(actor_type=None, collision_group=None)"
+        },
+        {
+          "doc": "Move directly towards a target without changing facing direction.",
+          "kind": "method",
+          "name": "move_towards_fast",
+          "signature": "(target, distance=1)"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "offscreen_act_interval"
+        },
+        {
+          "doc": "Optional AI hook, independent of movement in act().",
+          "kind": "method",
+          "name": "on_think",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "think_interval"
+        },
+        {
+          "doc": "This method is used for the @register decorator. It adds a method to an object",
+          "kind": "method",
+          "name": "register",
+          "signature": "(method, force=False, name=None)"
+        },
+        {
+          "doc": "Registers a method to an object to handle specific `on_message` events.",
+          "kind": "method",
+          "name": "register_message",
+          "signature": "(*args, **kwargs)"
+        }
+      ]
+    },
+    "Arc": {
+      "base": "Ellipse",
+      "hidden": [
+        "actor_count",
+        "add",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": [
+        {
+          "doc": "float: End angle in degrees.",
+          "kind": "property",
+          "name": "end_angle"
+        },
+        {
+          "doc": "Create an arc positioned by its center.",
+          "kind": "method",
+          "name": "from_center",
+          "signature": "(position, width, height, start_angle=0, end_angle=360, **kwargs)"
+        },
+        {
+          "doc": "float: Start angle in degrees.",
+          "kind": "property",
+          "name": "start_angle"
+        }
+      ]
+    },
+    "Button": {
+      "base": "Actor",
+      "hidden": [
+        "actor_count",
+        "add",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": [
+        {
+          "doc": "Counts down the short click cooldown.",
+          "kind": "method",
+          "name": "act",
+          "signature": "()"
+        },
+        {
+          "doc": "Called when the button is clicked.",
+          "kind": "method",
+          "name": "on_clicked_left",
+          "signature": "(mouse_pos)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "cut_widget_text",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "get_text",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "get_widget_text",
+          "signature": "()"
+        },
+        {
+          "doc": "resizes widget based on text_width and height",
+          "kind": "method",
+          "name": "resize",
+          "signature": "()"
+        },
+        {
+          "doc": "sets image of widget",
+          "kind": "method",
+          "name": "set_image",
+          "signature": "(_img_source)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set_row_height",
+          "signature": "(value=20)"
+        },
+        {
+          "doc": "Sets text of widget.",
+          "kind": "method",
+          "name": "set_text",
+          "signature": "(text)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set_world",
+          "signature": "(new_world)"
+        },
+        {
+          "doc": "The text which is displayed on the widget.",
+          "kind": "property",
+          "name": "text"
+        },
+        {
+          "doc": "Defines how the text is aligned inside the widget.",
+          "kind": "property",
+          "name": "text_align"
+        },
+        {
+          "doc": "Updates the text and image positions inside the widget.",
+          "kind": "method",
+          "name": "update_positions",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "center"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "get_local_pos",
+          "signature": "(position)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "new_costume",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "padding_bottom"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "padding_left"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "padding_right"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "padding_top"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "position"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "row_height"
+        },
+        {
+          "doc": "Sets the widget border color and width.",
+          "kind": "method",
+          "name": "set_border",
+          "signature": "(color=(0, 0, 0, 255), width=1)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set_position",
+          "signature": "(value)"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "topleft"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "add_child",
+          "signature": "(actor)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "before_remove",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "layer"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "reset_costumes",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set_layer",
+          "signature": "(value)"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "visible"
+        }
+      ]
+    },
+    "Circle": {
+      "base": "Actor",
+      "hidden": [
+        "actor_count",
+        "add",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": [
+        {
+          "doc": "Create a circle positioned by its center.",
+          "kind": "method",
+          "name": "from_center",
+          "signature": "(position, radius, **kwargs)"
+        },
+        {
+          "doc": "Create a circle positioned by its top-left corner.",
+          "kind": "method",
+          "name": "from_topleft",
+          "signature": "(position, radius, **kwargs)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "new_costume",
+          "signature": "()"
+        },
+        {
+          "doc": "float: Circle radius in pixels.",
+          "kind": "property",
+          "name": "radius"
+        }
+      ]
+    },
+    "CircleSensor": {
+      "base": "Circle",
+      "hidden": [
+        "actor_count",
+        "add",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": []
+    },
+    "Console": {
+      "base": "Toolbar",
+      "hidden": [
+        "dialog",
+        "dirty",
+        "event_manager",
+        "get_events",
+        "get_world_connector",
+        "is_listening",
+        "is_running",
+        "is_tiled",
+        "registered_events",
+        "screen_top_left_x",
+        "screen_top_left_y"
+      ],
+      "kind": "world",
+      "members": [
+        {
+          "doc": "Appends a new line of text to the console.",
+          "kind": "method",
+          "name": "newline",
+          "signature": "(text)"
+        }
+      ]
+    },
+    "CounterLabel": {
+      "base": "Label",
+      "hidden": [
+        "actor_count",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": [
+        {
+          "doc": "Increase the counter by ``value``.",
+          "kind": "method",
+          "name": "add",
+          "signature": "(value)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "get_value",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set",
+          "signature": "(value)"
+        },
+        {
+          "doc": "Decrease the counter by ``value``.",
+          "kind": "method",
+          "name": "sub",
+          "signature": "(value)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "update_text",
+          "signature": "()"
+        }
+      ]
+    },
+    "Ellipse": {
+      "base": "Actor",
+      "hidden": [
+        "actor_count",
+        "add",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": [
+        {
+          "doc": "Validate constructor arguments for `Ellipse`.",
+          "kind": "method",
+          "name": "check_arguments",
+          "signature": "(position, width, height)"
+        },
+        {
+          "doc": "Create an ellipse positioned by its center.",
+          "kind": "method",
+          "name": "from_center",
+          "signature": "(position, width, height, **kwargs)"
+        },
+        {
+          "doc": "Create an ellipse positioned by its top-left corner.",
+          "kind": "method",
+          "name": "from_topleft",
+          "signature": "(position, width, height, **kwargs)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "new_costume",
+          "signature": "()"
+        }
+      ]
+    },
+    "HexWorld": {
+      "base": "TiledWorld",
+      "hidden": [
+        "dialog",
+        "dirty",
+        "event_manager",
+        "get_events",
+        "get_world_connector",
+        "is_hex",
+        "is_listening",
+        "is_running",
+        "is_tiled",
+        "registered_events",
+        "screen_top_left_x",
+        "screen_top_left_y"
+      ],
+      "kind": "world",
+      "members": [
+        {
+          "doc": "Create and register a hex tile at a world grid position.",
+          "kind": "method",
+          "name": "add_tile_to_world",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Remove highlights.",
+          "kind": "method",
+          "name": "clear_highlights",
+          "signature": "(tiles=None)"
+        },
+        {
+          "doc": "Return the path to the nearest hex that satisfies `is_target`.",
+          "kind": "method",
+          "name": "find_nearest",
+          "signature": "(start, is_target, blocked=None, cost=None, max_cost=None, include_start=False)"
+        },
+        {
+          "doc": "Return the cheapest path between two hexes.",
+          "kind": "method",
+          "name": "find_path",
+          "signature": "(start, goal, blocked=None, cost=None, max_cost=None, min_cost=None)"
+        },
+        {
+          "doc": "Return all actors under a screen pixel.",
+          "kind": "method",
+          "name": "get_actors_from_pixel",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Return a mapping of hex positions to their center pixels.",
+          "kind": "method",
+          "name": "get_center_points",
+          "signature": "()"
+        },
+        {
+          "doc": "Return a corner by corner position or hex position plus direction.",
+          "kind": "method",
+          "name": "get_corner",
+          "signature": "(position, direction=None)"
+        },
+        {
+          "doc": "Return the corner nearest to a screen pixel.",
+          "kind": "method",
+          "name": "get_corner_from_pixel",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Return the hex distance (number of steps) between two hexes.",
+          "kind": "method",
+          "name": "get_distance",
+          "signature": "(first, second)"
+        },
+        {
+          "doc": "Return an edge by edge position or hex position plus direction.",
+          "kind": "method",
+          "name": "get_edge",
+          "signature": "(position, direction=None)"
+        },
+        {
+          "doc": "Return the edge nearest to a screen pixel.",
+          "kind": "method",
+          "name": "get_edge_from_pixel",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Return the hex position for a screen pixel.",
+          "kind": "method",
+          "name": "get_from_pixel",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Return the cost of a path (the first hex is not counted).",
+          "kind": "method",
+          "name": "get_path_cost",
+          "signature": "(path, cost=None)"
+        },
+        {
+          "doc": "Return all hexes reachable within a movement budget.",
+          "kind": "method",
+          "name": "get_reachable_tiles",
+          "signature": "(start, max_cost, blocked=None, cost=None)"
+        },
+        {
+          "doc": "Return the hex tile under a screen pixel.",
+          "kind": "method",
+          "name": "get_tile_from_pixel",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Return the tiles on the straight line between two hexes.",
+          "kind": "method",
+          "name": "get_tiles_in_line",
+          "signature": "(start, end)"
+        },
+        {
+          "doc": "Return all tiles within a hex distance of `radius`.",
+          "kind": "method",
+          "name": "get_tiles_in_radius",
+          "signature": "(position, radius, include_center=True)"
+        },
+        {
+          "doc": "Return all tiles at exactly `radius` hex distance.",
+          "kind": "method",
+          "name": "get_tiles_in_ring",
+          "signature": "(position, radius)"
+        },
+        {
+          "doc": "Return whether no blocked hex lies on the line between two hexes.",
+          "kind": "method",
+          "name": "has_line_of_sight",
+          "signature": "(start, goal, blocked=None)"
+        },
+        {
+          "doc": "Highlight hexes with a translucent color.",
+          "kind": "method",
+          "name": "highlight_tiles",
+          "signature": "(tiles, color=(255, 255, 0, 90))"
+        },
+        {
+          "doc": "The hex under the mouse, or `None`.",
+          "kind": "property",
+          "name": "hovered_tile"
+        },
+        {
+          "doc": "Convert a hex position to its pixel position.",
+          "kind": "method",
+          "name": "to_pixel",
+          "signature": "(position, size=(0, 0), origin=(0, 0))"
+        },
+        {
+          "doc": "Return position ranges covering `camera_rect` for index queries.",
+          "kind": "method",
+          "name": "view_position_ranges",
+          "signature": "(camera_rect)"
+        }
+      ]
+    },
+    "Input": {
+      "base": "Label",
+      "hidden": [
+        "actor_count",
+        "add",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": [
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "cursor_position"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "max_chars"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "on_focus",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "on_focus_lost",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "on_key_down",
+          "signature": "(keys)"
+        },
+        {
+          "doc": "Inserts composed text (including umlauts and spaces) at the cursor.",
+          "kind": "method",
+          "name": "on_text_input",
+          "signature": "(text)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set_text",
+          "signature": "(text)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "update_cursor",
+          "signature": "()"
+        }
+      ]
+    },
+    "Label": {
+      "base": "Actor",
+      "hidden": [
+        "actor_count",
+        "add",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": [
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "cut_widget_text",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "get_text",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "get_widget_text",
+          "signature": "()"
+        },
+        {
+          "doc": "resizes widget based on text_width and height",
+          "kind": "method",
+          "name": "resize",
+          "signature": "()"
+        },
+        {
+          "doc": "sets image of widget",
+          "kind": "method",
+          "name": "set_image",
+          "signature": "(_img_source)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set_row_height",
+          "signature": "(value=20)"
+        },
+        {
+          "doc": "Sets text of widget.",
+          "kind": "method",
+          "name": "set_text",
+          "signature": "(text)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set_world",
+          "signature": "(new_world)"
+        },
+        {
+          "doc": "The text which is displayed on the widget.",
+          "kind": "property",
+          "name": "text"
+        },
+        {
+          "doc": "Defines how the text is aligned inside the widget.",
+          "kind": "property",
+          "name": "text_align"
+        },
+        {
+          "doc": "Updates the text and image positions inside the widget.",
+          "kind": "method",
+          "name": "update_positions",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "center"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "get_local_pos",
+          "signature": "(position)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "new_costume",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "padding_bottom"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "padding_left"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "padding_right"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "padding_top"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "position"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "row_height"
+        },
+        {
+          "doc": "Sets the widget border color and width.",
+          "kind": "method",
+          "name": "set_border",
+          "signature": "(color=(0, 0, 0, 255), width=1)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set_position",
+          "signature": "(value)"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "topleft"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "add_child",
+          "signature": "(actor)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "before_remove",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "layer"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "reset_costumes",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set_layer",
+          "signature": "(value)"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "visible"
+        }
+      ]
+    },
+    "Line": {
+      "base": "Actor",
+      "hidden": [
+        "actor_count",
+        "add",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": [
+        {
+          "doc": "float: Line thickness in pixels.",
+          "kind": "property",
+          "name": "border"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "direction"
+        },
+        {
+          "doc": "tuple[float, float]: End point as `(x, y)`.",
+          "kind": "property",
+          "name": "end"
+        },
+        {
+          "doc": "tuple[float, float]: End point as `(x, y)`.",
+          "kind": "property",
+          "name": "end_position"
+        },
+        {
+          "doc": "Return the rectangular bounding box that contains the line.",
+          "kind": "method",
+          "name": "get_bounding_box",
+          "signature": "()"
+        },
+        {
+          "doc": "float: Current line length in pixels.",
+          "kind": "property",
+          "name": "length"
+        },
+        {
+          "doc": "float: Line thickness in pixels.",
+          "kind": "property",
+          "name": "line_width"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "new_costume",
+          "signature": "()"
+        },
+        {
+          "doc": "tuple[float, float]: Start point as `(x, y)`.",
+          "kind": "property",
+          "name": "start"
+        },
+        {
+          "doc": "tuple[float, float]: Start point as `(x, y)`.",
+          "kind": "property",
+          "name": "start_position"
+        },
+        {
+          "doc": "float: Line thickness in pixels.",
+          "kind": "property",
+          "name": "thickness"
+        }
+      ]
+    },
+    "Number": {
+      "base": "Text",
+      "hidden": [
+        "actor_count",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": [
+        {
+          "doc": "Add a value to the current number.",
+          "kind": "method",
+          "name": "add",
+          "signature": "(value)"
+        },
+        {
+          "doc": "Get the current number.",
+          "kind": "method",
+          "name": "get_number",
+          "signature": "()"
+        },
+        {
+          "doc": "Get the current number.",
+          "kind": "method",
+          "name": "get_value",
+          "signature": "()"
+        },
+        {
+          "doc": "Increase the number by 1.",
+          "kind": "method",
+          "name": "inc",
+          "signature": "()"
+        },
+        {
+          "doc": "Set the number to display.",
+          "kind": "method",
+          "name": "set_number",
+          "signature": "(number)"
+        },
+        {
+          "doc": "Set the number to display.",
+          "kind": "method",
+          "name": "set_value",
+          "signature": "(number)"
+        },
+        {
+          "doc": "Subtract a value from the current number.",
+          "kind": "method",
+          "name": "sub",
+          "signature": "(value)"
+        },
+        {
+          "doc": "Update the visual text display to match the current number.",
+          "kind": "method",
+          "name": "update_text",
+          "signature": "()"
+        },
+        {
+          "doc": "Get or set the value of the number.",
+          "kind": "property",
+          "name": "value"
+        }
+      ]
+    },
+    "PagerHorizontal": {
+      "base": "Toolbar",
+      "hidden": [
+        "dialog",
+        "dirty",
+        "event_manager",
+        "get_events",
+        "get_world_connector",
+        "is_listening",
+        "is_running",
+        "is_tiled",
+        "registered_events",
+        "screen_top_left_x",
+        "screen_top_left_y"
+      ],
+      "kind": "world",
+      "members": [
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "act",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "on_setup",
+          "signature": "()"
+        }
+      ]
+    },
+    "Point": {
+      "base": "Circle",
+      "hidden": [
+        "actor_count",
+        "add",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": []
+    },
+    "Polygon": {
+      "base": "Actor",
+      "hidden": [
+        "actor_count",
+        "add",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": [
+        {
+          "doc": "list[tuple[float, float]]: Polygon corner points.",
+          "kind": "property",
+          "name": "pointlist"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "new_costume",
+          "signature": "()"
+        }
+      ]
+    },
+    "Rectangle": {
+      "base": "Actor",
+      "hidden": [
+        "actor_count",
+        "add",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": [
+        {
+          "doc": "Create a rectangle positioned by its center.",
+          "kind": "method",
+          "name": "from_center",
+          "signature": "(position, width, height)"
+        },
+        {
+          "doc": "Create a rectangle positioned by its top-left corner.",
+          "kind": "method",
+          "name": "from_topleft",
+          "signature": "(position, width, height)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "new_costume",
+          "signature": "()"
+        }
+      ]
+    },
+    "Sensor": {
+      "base": "Actor",
+      "hidden": [
+        "actor_count",
+        "add",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": [
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "act",
+          "signature": "()"
+        }
+      ]
+    },
+    "Text": {
+      "base": "Actor",
+      "hidden": [
+        "actor_count",
+        "add",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": [
+        {
+          "doc": "Choose a font size that fits into a target width or height.",
+          "kind": "method",
+          "name": "font_by_size",
+          "signature": "(width=None, height=None)"
+        },
+        {
+          "doc": "float: Font size in pixels.",
+          "kind": "property",
+          "name": "font_size"
+        },
+        {
+          "doc": "Create a text actor positioned by its top-left corner.",
+          "kind": "method",
+          "name": "from_topleft",
+          "signature": "(position=(0, 0), text='', **kwargs)"
+        },
+        {
+          "doc": "Return the displayed text.",
+          "kind": "method",
+          "name": "get_text",
+          "signature": "()"
+        },
+        {
+          "doc": "Return the rendered text width.",
+          "kind": "method",
+          "name": "get_text_width",
+          "signature": "()"
+        },
+        {
+          "doc": "float: Maximum width used for text rendering and wrapping.",
+          "kind": "property",
+          "name": "max_width"
+        },
+        {
+          "doc": "Create the text-specific costume.",
+          "kind": "method",
+          "name": "new_costume",
+          "signature": "()"
+        },
+        {
+          "doc": "Updates the text layout after the actor shape has changed.",
+          "kind": "method",
+          "name": "on_shape_change",
+          "signature": "()"
+        },
+        {
+          "doc": "Set the displayed text and redraw the actor.",
+          "kind": "method",
+          "name": "set_text",
+          "signature": "(text)"
+        },
+        {
+          "doc": "str: Displayed text string.",
+          "kind": "property",
+          "name": "text"
+        },
+        {
+          "doc": "str: Alias for `text`.",
+          "kind": "property",
+          "name": "value"
+        }
+      ]
+    },
+    "TextBox": {
+      "base": "Actor",
+      "hidden": [
+        "actor_count",
+        "add",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": [
+        {
+          "doc": "Create a single `Text` actor for one rendered line.",
+          "kind": "method",
+          "name": "create_line",
+          "signature": "(position, txt='')"
+        },
+        {
+          "doc": "Build visible text lines for the current text box content.",
+          "kind": "method",
+          "name": "create_line_actors",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "add_child",
+          "signature": "(actor)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "before_remove",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "layer"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "reset_costumes",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set_layer",
+          "signature": "(value)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set_world",
+          "signature": "(new_world)"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "visible"
+        }
+      ]
+    },
+    "TiledWorld": {
+      "base": "World",
+      "hidden": [
+        "dialog",
+        "dirty",
+        "event_manager",
+        "get_events",
+        "get_world_connector",
+        "is_listening",
+        "is_running",
+        "is_tiled",
+        "registered_events",
+        "screen_top_left_x",
+        "screen_top_left_y"
+      ],
+      "kind": "world",
+      "members": [
+        {
+          "doc": "Create and register a corner.",
+          "kind": "method",
+          "name": "add_corner_to_world",
+          "signature": "(position, direction)"
+        },
+        {
+          "doc": "Create and register an edge.",
+          "kind": "method",
+          "name": "add_edge_to_world",
+          "signature": "(position, direction)"
+        },
+        {
+          "doc": "Creates and registers a tile at a world grid position.",
+          "kind": "method",
+          "name": "add_tile_to_world",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Return borders touched by a position or rectangle.",
+          "kind": "method",
+          "name": "borders",
+          "signature": "(value)"
+        },
+        {
+          "doc": "Remove all tiles, corners, and edges.",
+          "kind": "method",
+          "name": "clear_tiles",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "columns"
+        },
+        {
+          "doc": "Return the first actor at a tile position.",
+          "kind": "method",
+          "name": "detect_actor_at_position",
+          "signature": "(position)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "detect_actors",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Return all actors at a tile position.",
+          "kind": "method",
+          "name": "detect_actors_at_position",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Draw an image onto the tiled world background.",
+          "kind": "method",
+          "name": "draw_on_image",
+          "signature": "(image, position)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "get_actors_from_pixel",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Return a corner by corner position or tile position plus direction.",
+          "kind": "method",
+          "name": "get_corner",
+          "signature": "(position, direction=None)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "get_corner_points",
+          "signature": "()"
+        },
+        {
+          "doc": "Return an edge by edge position or tile position plus direction.",
+          "kind": "method",
+          "name": "get_edge",
+          "signature": "(position, direction=None)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "get_edge_points",
+          "signature": "()"
+        },
+        {
+          "doc": "Return the tile position for a screen pixel.",
+          "kind": "method",
+          "name": "get_from_pixel",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Return the tile at a tile position.",
+          "kind": "method",
+          "name": "get_tile",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Return the tile under a screen pixel.",
+          "kind": "method",
+          "name": "get_tile_from_pixel",
+          "signature": "(position)"
+        },
+        {
+          "doc": "bool: Whether to display the grid overlay.",
+          "kind": "property",
+          "name": "grid"
+        },
+        {
+          "doc": "Return whether a position is a corner position.",
+          "kind": "method",
+          "name": "is_corner",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Return whether a position is an edge position.",
+          "kind": "method",
+          "name": "is_edge",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Return whether a position is a tile position.",
+          "kind": "method",
+          "name": "is_tile",
+          "signature": "(position)"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "rows"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set_columns",
+          "signature": "(value)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set_rows",
+          "signature": "(value)"
+        },
+        {
+          "doc": "Set the tile size in pixels.",
+          "kind": "method",
+          "name": "set_tile_size",
+          "signature": "(value)"
+        },
+        {
+          "doc": "int: Size of one tile in pixels.",
+          "kind": "property",
+          "name": "tile_size"
+        },
+        {
+          "doc": "Convert a tile position to pixel coordinates.",
+          "kind": "method",
+          "name": "to_pixel",
+          "signature": "(position, size=(0, 0), origin=(0, 0))"
+        },
+        {
+          "doc": "Return position ranges covering `camera_rect` for index queries.",
+          "kind": "method",
+          "name": "view_position_ranges",
+          "signature": "(camera_rect)"
+        }
+      ]
+    },
+    "Toolbar": {
+      "base": "World",
+      "hidden": [
+        "dialog",
+        "dirty",
+        "event_manager",
+        "get_events",
+        "get_world_connector",
+        "is_listening",
+        "is_running",
+        "is_tiled",
+        "registered_events",
+        "screen_top_left_x",
+        "screen_top_left_y"
+      ],
+      "kind": "world",
+      "members": [
+        {
+          "doc": "tuple: Toolbar background color.",
+          "kind": "property",
+          "name": "background_color"
+        },
+        {
+          "doc": "Returns True if the toolbar can scroll downward by *value* pixels.",
+          "kind": "method",
+          "name": "can_scroll_down",
+          "signature": "(value)"
+        },
+        {
+          "doc": "Returns True if the toolbar can scroll upward by *value* pixels.",
+          "kind": "method",
+          "name": "can_scroll_up",
+          "signature": "(value=0)"
+        },
+        {
+          "doc": "Gets widget by key",
+          "kind": "method",
+          "name": "get_widget",
+          "signature": "(key)"
+        },
+        {
+          "doc": "Checks whether the toolbar contains a widget under *key*.",
+          "kind": "method",
+          "name": "has_widget",
+          "signature": "(key)"
+        },
+        {
+          "doc": "Reflows all widgets after the toolbar size or layout has changed.",
+          "kind": "method",
+          "name": "on_change",
+          "signature": "()"
+        },
+        {
+          "doc": "Handles actors that are added to this toolbar world.",
+          "kind": "method",
+          "name": "on_new_actor",
+          "signature": "(actor)"
+        },
+        {
+          "doc": "Handles actors that are removed from this toolbar world.",
+          "kind": "method",
+          "name": "on_remove_actor",
+          "signature": "(actor)"
+        },
+        {
+          "doc": "Defines bottom margin",
+          "kind": "property",
+          "name": "padding_bottom"
+        },
+        {
+          "doc": "Defines left margin",
+          "kind": "property",
+          "name": "padding_left"
+        },
+        {
+          "doc": "Defines right margin",
+          "kind": "property",
+          "name": "padding_right"
+        },
+        {
+          "doc": "Defines top margin",
+          "kind": "property",
+          "name": "padding_top"
+        },
+        {
+          "doc": "Removes a widget from the toolbar.",
+          "kind": "method",
+          "name": "remove",
+          "signature": "(item)"
+        },
+        {
+          "doc": "Removes all widgets from the toolbar at once.",
+          "kind": "method",
+          "name": "remove_all_widgets",
+          "signature": "()"
+        },
+        {
+          "doc": "Recomputes the positions of all toolbar widgets.",
+          "kind": "method",
+          "name": "reorder",
+          "signature": "()"
+        },
+        {
+          "doc": "Scrolls the toolbar view downward by *value* pixels.",
+          "kind": "method",
+          "name": "scroll_down",
+          "signature": "(value)"
+        },
+        {
+          "doc": "Scrolls the toolbar view upward by *value* pixels.",
+          "kind": "method",
+          "name": "scroll_up",
+          "signature": "(value)"
+        },
+        {
+          "doc": "Sends a broadcast message to the world and all actors.",
+          "kind": "method",
+          "name": "send_message",
+          "signature": "(text)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "add",
+          "signature": "(actor)"
+        }
+      ]
+    },
+    "Triangle": {
+      "base": "Polygon",
+      "hidden": [
+        "actor_count",
+        "add",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": []
+    },
+    "World": {
+      "base": null,
+      "hidden": [
+        "dialog",
+        "dirty",
+        "event_manager",
+        "get_events",
+        "get_world_connector",
+        "is_listening",
+        "is_running",
+        "is_tiled",
+        "registered_events",
+        "screen_top_left_x",
+        "screen_top_left_y"
+      ],
+      "kind": "world",
+      "members": [
+        {
+          "doc": "Hook: called once per frame while the world is running.",
+          "kind": "method",
+          "name": "act",
+          "signature": "()"
+        },
+        {
+          "doc": "Student-friendly alias for `detect_actors(position)`.",
+          "kind": "method",
+          "name": "actors_at",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Add a background and make it active.",
+          "kind": "method",
+          "name": "add_background",
+          "signature": "(source)"
+        },
+        {
+          "doc": "Student-friendly alias for `add_background(source)`.",
+          "kind": "method",
+          "name": "add_bg",
+          "signature": "(source)"
+        },
+        {
+          "doc": "Background: Currently active world background.",
+          "kind": "property",
+          "name": "background"
+        },
+        {
+          "doc": "Student-friendly alias for `send_message(message, data)`.",
+          "kind": "method",
+          "name": "broadcast",
+          "signature": "(message, data=None)"
+        },
+        {
+          "doc": "int: Width of the visible world area in pixels.",
+          "kind": "property",
+          "name": "columns"
+        },
+        {
+          "doc": "Return whether a position lies inside the world.",
+          "kind": "method",
+          "name": "contains",
+          "signature": "(pos)"
+        },
+        {
+          "doc": "Return whether a position lies inside the world.",
+          "kind": "method",
+          "name": "contains_position",
+          "signature": "(pos)"
+        },
+        {
+          "doc": "Return whether a rectangle is fully inside the world.",
+          "kind": "method",
+          "name": "contains_rect",
+          "signature": "(rect)"
+        },
+        {
+          "doc": "Return whether any part of a rectangle is inside the world.",
+          "kind": "method",
+          "name": "contains_rect_any",
+          "signature": "(rect)"
+        },
+        {
+          "doc": "bool: Whether to draw a compact runtime debug overlay.",
+          "kind": "property",
+          "name": "debug"
+        },
+        {
+          "doc": "Return all actors at a world position.",
+          "kind": "method",
+          "name": "detect_actors",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Return the Miniworlds direction from one position to another.",
+          "kind": "method",
+          "name": "direction_to",
+          "signature": "(pos1, pos2)"
+        },
+        {
+          "doc": "Return the Euclidean distance between two positions.",
+          "kind": "method",
+          "name": "distance_to",
+          "signature": "(pos1, pos2)"
+        },
+        {
+          "doc": "Find the nearest active actor by center, independently of the camera.",
+          "kind": "method",
+          "name": "find_nearest",
+          "signature": "(position, actor_type=None, radius=None, collision_group=None, exclude=None)"
+        },
+        {
+          "doc": "Frames per second of the render loop.",
+          "kind": "property",
+          "name": "fps"
+        },
+        {
+          "doc": "Return all actors under a screen pixel.",
+          "kind": "method",
+          "name": "get_actors_from_pixel",
+          "signature": "(pixel)"
+        },
+        {
+          "doc": "Return the active background.",
+          "kind": "method",
+          "name": "get_background",
+          "signature": "()"
+        },
+        {
+          "doc": "Convert a screen pixel position to a world position.",
+          "kind": "method",
+          "name": "get_from_pixel",
+          "signature": "(position)"
+        },
+        {
+          "doc": "bool: Whether the world has at least one background.",
+          "kind": "property",
+          "name": "has_background"
+        },
+        {
+          "doc": "Call synchronously in the runtime thread and refresh, staying paused.",
+          "kind": "method",
+          "name": "invoke",
+          "signature": "(callback, *args, **kwargs)"
+        },
+        {
+          "doc": "Return whether a position lies inside the world.",
+          "kind": "method",
+          "name": "is_in_world",
+          "signature": "(position)"
+        },
+        {
+          "doc": "Whether the world is frozen for interactive experimentation.",
+          "kind": "property",
+          "name": "is_paused"
+        },
+        {
+          "doc": "Backward-compatible docking API for older example code.",
+          "kind": "property",
+          "name": "layout"
+        },
+        {
+          "doc": "bool: Whether beginner-friendly conversions and hints are enabled.",
+          "kind": "property",
+          "name": "learning_mode"
+        },
+        {
+          "doc": "Student-friendly alias to switch to the next background.",
+          "kind": "method",
+          "name": "next_bg",
+          "signature": "()"
+        },
+        {
+          "doc": "Hook for initial world setup.",
+          "kind": "method",
+          "name": "on_setup",
+          "signature": "()"
+        },
+        {
+          "doc": "Freeze simulation and game events, including before the first frame.",
+          "kind": "method",
+          "name": "pause",
+          "signature": "()"
+        },
+        {
+          "doc": "Student-friendly alias for `sound.play(path, volume)`.",
+          "kind": "method",
+          "name": "play_sound",
+          "signature": "(path, volume=100)"
+        },
+        {
+          "doc": "Return actors whose centers lie within a world-pixel radius.",
+          "kind": "method",
+          "name": "query_radius",
+          "signature": "(position, radius, actor_type=None, collision_group=None, exclude=None)"
+        },
+        {
+          "doc": "Return active actors overlapping a world-pixel rect, including offscreen actors.",
+          "kind": "method",
+          "name": "query_rect",
+          "signature": "(rect, actor_type=None, collision_group=None, exclude=None)"
+        },
+        {
+          "doc": "Quit the application and close the game window.",
+          "kind": "method",
+          "name": "quit",
+          "signature": "(exit_code=0)"
+        },
+        {
+          "doc": "Render current state without advancing animation, timers, or physics.",
+          "kind": "method",
+          "name": "refresh",
+          "signature": "()"
+        },
+        {
+          "doc": "Remove a background.",
+          "kind": "method",
+          "name": "remove_background",
+          "signature": "(background=None)"
+        },
+        {
+          "doc": "Reset the world to its initial state.",
+          "kind": "method",
+          "name": "reset",
+          "signature": "()"
+        },
+        {
+          "doc": "Leave experiment mode and resume normal simulation.",
+          "kind": "method",
+          "name": "resume",
+          "signature": "()"
+        },
+        {
+          "doc": "int: Height of the visible world area in pixels.",
+          "kind": "property",
+          "name": "rows"
+        },
+        {
+          "doc": "Start the Miniworlds main loop.",
+          "kind": "method",
+          "name": "run",
+          "signature": "(fullscreen=False, fit_desktop=False, replit=False, event=None, data=None, video_driver=None)"
+        },
+        {
+          "doc": "Broadcast a message to the world and its actors.",
+          "kind": "method",
+          "name": "send_message",
+          "signature": "(message, data=None)"
+        },
+        {
+          "doc": "Replace the active background.",
+          "kind": "method",
+          "name": "set_background",
+          "signature": "(source)"
+        },
+        {
+          "doc": "Student-friendly alias for `set_background(source)`.",
+          "kind": "method",
+          "name": "set_bg",
+          "signature": "(source)"
+        },
+        {
+          "doc": "Set the visible world width in pixels.",
+          "kind": "method",
+          "name": "set_columns",
+          "signature": "(value)"
+        },
+        {
+          "doc": "Set the visible world height in pixels.",
+          "kind": "method",
+          "name": "set_rows",
+          "signature": "(value)"
+        },
+        {
+          "doc": "tuple[int, int]: World size as `(width, height)` in pixels.",
+          "kind": "property",
+          "name": "size"
+        },
+        {
+          "doc": "Start or resume world updates.",
+          "kind": "method",
+          "name": "start",
+          "signature": "()"
+        },
+        {
+          "doc": "Advance a paused world by exactly ``frames`` simulation frames.",
+          "kind": "method",
+          "name": "step",
+          "signature": "(frames=1)"
+        },
+        {
+          "doc": "Stop world updates immediately or after a number of frames.",
+          "kind": "method",
+          "name": "stop",
+          "signature": "(frames=0)"
+        },
+        {
+          "doc": "Switch to another background.",
+          "kind": "method",
+          "name": "switch_background",
+          "signature": "(background)"
+        },
+        {
+          "doc": "Switch the active scene to another world.",
+          "kind": "method",
+          "name": "switch_world",
+          "signature": "(new_world, reset=False)"
+        },
+        {
+          "doc": "How often world logic runs relative to the frame loop.",
+          "kind": "property",
+          "name": "tick_rate"
+        },
+        {
+          "doc": "Convert a world position to a screen pixel position.",
+          "kind": "method",
+          "name": "to_pixel",
+          "signature": "(position)"
+        },
+        {
+          "doc": "int: Horizontal world size in pixels.",
+          "kind": "property",
+          "name": "world_size_x"
+        },
+        {
+          "doc": "int: Vertical world size in pixels.",
+          "kind": "property",
+          "name": "world_size_y"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "class_name"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "height"
+        },
+        {
+          "doc": "implemented in subclasses",
+          "kind": "method",
+          "name": "on_change",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "on_new_actor",
+          "signature": "(actor)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "on_remove_actor",
+          "signature": "(actor)"
+        },
+        {
+          "doc": "Registers a method as a world event handler.",
+          "kind": "method",
+          "name": "register",
+          "signature": "(method, force=False)"
+        },
+        {
+          "doc": "Register a handler for a specific message sent to this world.",
+          "kind": "method",
+          "name": "register_message",
+          "signature": "(message)"
+        },
+        {
+          "doc": "Implemented in subclasses",
+          "kind": "method",
+          "name": "remove",
+          "signature": "(actor)"
+        },
+        {
+          "doc": "Saves a screenshot of the current window surface to a file.",
+          "kind": "method",
+          "name": "screenshot",
+          "signature": "(filename='screenshot.jpg')"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "topleft"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "width"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "window"
+        }
+      ]
+    },
+    "YesNoButton": {
+      "base": "Actor",
+      "hidden": [
+        "actor_count",
+        "add",
+        "add_internal",
+        "alive",
+        "class_image",
+        "costume_manager",
+        "dirty",
+        "get_costume_class",
+        "groups",
+        "kill",
+        "position_manager",
+        "rect",
+        "remove_internal",
+        "sensor_manager",
+        "update"
+      ],
+      "kind": "actor",
+      "members": [
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "get_no_button",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "get_yes_button",
+          "signature": "()"
+        },
+        {
+          "doc": "Returns the child widget at *pos*, or None if no child matches.",
+          "kind": "method",
+          "name": "get_widget",
+          "signature": "(pos)"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "inner_padding"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "resize",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "center"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "get_local_pos",
+          "signature": "(position)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "new_costume",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "padding_bottom"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "padding_left"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "padding_right"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "padding_top"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "position"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "row_height"
+        },
+        {
+          "doc": "Sets the widget border color and width.",
+          "kind": "method",
+          "name": "set_border",
+          "signature": "(color=(0, 0, 0, 255), width=1)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set_position",
+          "signature": "(value)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set_row_height",
+          "signature": "(value)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set_world",
+          "signature": "(new_world)"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "topleft"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "update_positions",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "add_child",
+          "signature": "(actor)"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "before_remove",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "layer"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "reset_costumes",
+          "signature": "()"
+        },
+        {
+          "doc": "",
+          "kind": "method",
+          "name": "set_layer",
+          "signature": "(value)"
+        },
+        {
+          "doc": "",
+          "kind": "property",
+          "name": "visible"
+        }
+      ]
+    }
+  }
+}

@@ -102,8 +102,10 @@ class App:
         App._get_state_bridge().reset(unittest=unittest, file=file)
         App.init = False
         import miniworlds.base.manager.app_file_manager as app_file_manager
+        from miniworlds.appearances.managers.image_manager import ImageManager
 
         app_file_manager.FileManager.clear_cache()
+        ImageManager.clear_cache()
 
     @staticmethod
     def check_for_run_method():

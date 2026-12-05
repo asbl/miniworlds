@@ -1,0 +1,66 @@
+[
+  {
+    "ok": true,
+    "value": [
+      {
+        "base": "Actor",
+        "is_actor": true,
+        "name": "Crab"
+      },
+      {
+        "base": "Crab",
+        "is_actor": true,
+        "name": "Lobster"
+      },
+      {
+        "base": "Actor",
+        "is_actor": true,
+        "name": "Ball"
+      }
+    ]
+  },
+  {
+    "ok": true,
+    "value": []
+  },
+  {
+    "ok": true,
+    "value": [
+      {
+        "default": "5",
+        "keyword_only": false,
+        "name": "radius",
+        "required": false
+      },
+      {
+        "default": "'red'",
+        "keyword_only": true,
+        "name": "tag",
+        "required": false
+      }
+    ]
+  },
+  {
+    "ok": true,
+    "value": 2.0
+  },
+  {
+    "ok": true,
+    "value": 0.5
+  },
+  {
+    "ok": true,
+    "value": {
+      "actors": 0,
+      "by_class": {},
+      "fps": 30,
+      "frame": 0,
+      "paused": true,
+      "speed": 0.5
+    }
+  },
+  {
+    "error": "ValueError: Unbekanntes Kommando: explode",
+    "ok": false
+  }
+]

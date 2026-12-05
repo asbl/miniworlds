@@ -1,6 +1,7 @@
 import os
+from collections import OrderedDict
 from pathlib import Path
-from typing import List, Union, Tuple, Dict, Optional, TypedDict
+from typing import List, Union, Tuple, Optional, TypedDict
 
 import pygame
 
@@ -18,8 +19,11 @@ class ImageDictEntry(TypedDict):
 class ImageManager:
     """Manages loading, storing, and switching images for an appearance."""
 
-    # Global image cache to avoid redundant disk loads
-    _images_dict: Dict[str, pygame.Surface] = {}
+    # Global image cache (bounded LRU) to avoid redundant disk loads.
+    # Unbounded growth kept surfaces alive across IDE restarts; the size
+    # limit and clear_cache() (called from App.reset) bound its lifetime.
+    _images_dict: "OrderedDict[str, pygame.Surface]" = OrderedDict()
+    MAX_CACHE_SIZE = 512
 
     # Default folder for image resources
     IMAGE_FOLDER = "./images/"
@@ -49,6 +53,7 @@ class ImageManager:
         canonical_path = str(path).replace("/", os.sep).replace("\\", os.sep)
 
         if canonical_path in ImageManager._images_dict:
+            ImageManager._images_dict.move_to_end(canonical_path)
             return ImageManager._images_dict[canonical_path]
 
         try:
@@ -59,7 +64,15 @@ class ImageManager:
         if pygame.display.get_surface():
             image = image.convert_alpha()
         ImageManager._images_dict[canonical_path] = image
+        ImageManager._images_dict.move_to_end(canonical_path)
+        while len(ImageManager._images_dict) > ImageManager.MAX_CACHE_SIZE:
+            ImageManager._images_dict.popitem(last=False)
         return image
+
+    @staticmethod
+    def clear_cache() -> None:
+        """Drop all cached surfaces (called on app reset / IDE restart)."""
+        ImageManager._images_dict.clear()
 
     def find_image_file(self, path: str) -> str:
         """Resolves image path using the application's file manager."""

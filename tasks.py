@@ -11,7 +11,8 @@ Primary entry points:
 
 Release workflow summary:
 
-1. Update the version in both packages.
+1. Update the version in both packages; the top ``CHANGELOG.md`` entry must
+   already carry the release version.
 2. Run the Docker test suite unless ``--skip-tests`` is used.
 3. Commit and tag the physics repository.
 4. Commit and tag the main repository.
@@ -49,6 +50,7 @@ VENV_BIN = os.path.join(REPO_ROOT, "venv", "bin")
 PHYSICS_REPO = os.path.join(REPO_ROOT, "libraries", "physics")
 DATA_REPO = os.path.join(REPO_ROOT, "libraries", "miniworlds_data")
 MAIN_PROJECT_PATH = os.path.join(REPO_ROOT, "source", "pyproject.toml")
+CHANGELOG_PATH = os.path.join(REPO_ROOT, "source", "CHANGELOG.md")
 # Compatibility alias for existing tests and external Invoke helpers.
 MAIN_SETUP_PATH = MAIN_PROJECT_PATH
 PHYSICS_SETUP_PATH = os.path.join(PHYSICS_REPO, "source", "setup.py")
@@ -297,6 +299,27 @@ def _write_version(file_path: str, version: str) -> None:
         handle.write(updated_content)
 
 
+def _read_changelog_version(file_path: str) -> str:
+    """Read the version heading of the topmost changelog entry."""
+    with open(file_path, encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if line:
+                _validate_release_version(line)
+                return line
+    raise Exit(f"Could not find a changelog entry in {file_path}")
+
+
+def _ensure_changelog_covers_release(file_path: str, version: str) -> None:
+    """Require a changelog section for the release version being tagged."""
+    changelog_version = _read_changelog_version(file_path)
+    if changelog_version != version:
+        raise Exit(
+            f"CHANGELOG.md top entry is {changelog_version}, but the release targets "
+            f"{version}. Add or rename the changelog section for {version} first."
+        )
+
+
 def _git(c, repo_path: str, command: str, hide: bool = False):
     return c.run(f"git -C {quote(repo_path)} {command}", hide=hide)
 
@@ -357,12 +380,21 @@ def _describe_workflow_automation(main_branch: str, push: bool, tags: bool = Tru
     return notes
 
 
+def _push_release_tags(c, repo_path: str) -> None:
+    """Push only ``v*`` release tags, never unrelated local tags."""
+    tags = _git_stdout(c, repo_path, "tag -l 'v*'").split()
+    if not tags:
+        return
+    refspecs = " ".join(f"refs/tags/{quote(tag)}:refs/tags/{quote(tag)}" for tag in tags)
+    _git(c, repo_path, f"push --no-follow-tags origin {refspecs}")
+
+
 def _push_repositories(c, main_branch: str, physics_branch: str, tags: bool) -> None:
     _push_branch(c, PHYSICS_REPO, physics_branch)
     _push_branch(c, REPO_ROOT, main_branch)
     if tags:
-        _git(c, PHYSICS_REPO, "push origin --tags")
-        _git(c, REPO_ROOT, "push origin --tags")
+        _push_release_tags(c, PHYSICS_REPO)
+        _push_release_tags(c, REPO_ROOT)
 
 
 def _create_github_release(c, tag_name: str) -> None:
@@ -390,6 +422,7 @@ def _print_release_plan(
     physics_status: str,
     main_tag_exists: bool,
     physics_tag_exists: bool,
+    changelog_version: str,
     skip_tests: bool,
     push: bool,
 ) -> None:
@@ -397,6 +430,10 @@ def _print_release_plan(
     print(f"- Target version: {version}")
     print(f"- Version source: {release_mode}")
     print(f"- Target tag: {tag_name}")
+    print(
+        f"- CHANGELOG top entry: {changelog_version} "
+        f"({'matches target' if changelog_version == version else 'MISMATCH'})"
+    )
     print(f"- Main branch: {main_branch}")
     print(f"- Physics branch: {physics_branch}")
     print(f"- Current main version: {current_main_version}")
@@ -439,13 +476,27 @@ def _run_deploy_tests(c, skip_tests: bool) -> None:
         tests_run(c)
 
 
-def ensure_test_environment(c):
-    """Build the docker image if it does not exist yet."""
-    c.run(f"docker image inspect {IMAGE} >/dev/null 2>&1 || docker build -t {IMAGE} .")
+def _docker_build_cache_args() -> str:
+    """Use the GitHub Actions Docker layer cache when running in CI."""
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        return "--cache-from type=gha --cache-to type=gha,mode=max "
+    return ""
 
-def build_test_environment(c):
+
+def ensure_test_environment(c, python_version: str = "3.12"):
+    """Build the docker image if it does not exist yet."""
+    c.run(
+        f"docker image inspect {IMAGE} >/dev/null 2>&1 || "
+        f"docker build {_docker_build_cache_args()}"
+        f"--build-arg PYTHON_VERSION={quote(python_version)} -t {IMAGE} ."
+    )
+
+def build_test_environment(c, python_version: str = "3.12"):
     """Rebuild the Docker image used by tests and benchmarks."""
-    c.run(f"docker build -t {IMAGE} .")
+    c.run(
+        f"docker build {_docker_build_cache_args()}"
+        f"--build-arg PYTHON_VERSION={quote(python_version)} -t {IMAGE} ."
+    )
 
 
 def ensure_local_environment(c):
@@ -624,10 +675,12 @@ def deploy_release(
 
     Choose either an explicit ``--version`` or one bump flag from ``--major``,
     ``--minor``, ``--patch``, or ``--revision``. The task updates both package
-    versions, runs Docker tests unless skipped, commits and tags the physics
-    repository first, then the main repository. When pushes are enabled,
-    GitHub Actions take over publication: pushed ``v*`` tags publish the
-    packages and pushes to main deploy the docs.
+    versions, requires a matching top entry in ``source/CHANGELOG.md``, runs
+    Docker tests unless skipped, commits and tags the physics repository
+    first, then the main repository. When pushes are enabled, branches are
+    pushed before the ``v*`` release tags and GitHub Actions take over
+    publication: pushed ``v*`` tags publish the packages and pushes to main
+    deploy the docs.
     """
     main_branch = _current_branch(c, REPO_ROOT, "Main")
     physics_branch = _current_branch(c, PHYSICS_REPO, "Physics")
@@ -654,6 +707,7 @@ def deploy_release(
     physics_status = _repo_status(c, PHYSICS_REPO)
     main_tag_exists = bool(_git_stdout(c, REPO_ROOT, f"tag -l {tag_name}"))
     physics_tag_exists = bool(_git_stdout(c, PHYSICS_REPO, f"tag -l {tag_name}"))
+    changelog_version = _read_changelog_version(CHANGELOG_PATH)
 
     if dry_run:
         _print_release_plan(
@@ -668,6 +722,7 @@ def deploy_release(
             physics_status,
             main_tag_exists,
             physics_tag_exists,
+            changelog_version,
             skip_tests,
             push,
         )
@@ -677,6 +732,7 @@ def deploy_release(
     _ensure_clean_repo(c, PHYSICS_REPO, "Physics")
     _ensure_tag_missing(c, REPO_ROOT, tag_name, "Main")
     _ensure_tag_missing(c, PHYSICS_REPO, tag_name, "Physics")
+    _ensure_changelog_covers_release(CHANGELOG_PATH, version)
     if push:
         _push_branch(c, REPO_ROOT, main_branch, dry_run=True)
         _push_branch(c, PHYSICS_REPO, physics_branch, dry_run=True)
@@ -1190,10 +1246,13 @@ def docs_test_examples(c):
     )
 
 
-@task(name="image")
-def build_image(c):
+@task(
+    name="image",
+    help={"python_version": "Python version of the base image, for example 3.10"},
+)
+def build_image(c, python_version="3.12"):
     """Rebuild the Docker image used by test and benchmark tasks."""
-    build_test_environment(c)
+    build_test_environment(c, python_version=python_version)
 
 
 @task(name="prepare")
