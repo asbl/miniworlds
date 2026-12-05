@@ -490,6 +490,12 @@ class World(world_base.WorldBase):
         This controls redraw frequency. Logic frequency can be tuned
         independently via `world.tick_rate`.
 
+        In the browser the mainloop paces via ``requestAnimationFrame``, so
+        the effective rate is rounded to multiples of the display refresh
+        rate (45 fps on a 60 Hz screen runs at 60; 120 fps needs a display
+        that refreshes at 120 Hz or more). Values above 60 are therefore
+        useful on high-refresh displays and harmless on 60 Hz screens.
+
         Example:
             world.fps = 24
             world.tick_rate = 2
@@ -499,8 +505,6 @@ class World(world_base.WorldBase):
     @fps.setter
     def fps(self, value: int):
         self._ensure_dimension(value, "fps")
-        if self.app.platform.is_web() and value > 60:
-            value = 60
         self._fps = value
 
     @property

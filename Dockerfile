@@ -1,5 +1,7 @@
-# Base image with Python 3.12 (slim variant)
-FROM python:3.12-slim
+# Base image (slim variant); the Python version is selectable for CI matrices
+ARG PYTHON_VERSION=3.12
+FROM python:${PYTHON_VERSION}-slim
+LABEL python_version=${PYTHON_VERSION}
 
 # Install required system dependencies for GUI, audio, and testing
 RUN apt-get update && apt-get install -y \
@@ -22,7 +24,7 @@ WORKDIR /app
 
 # Install Python dependencies
 COPY requirements*.txt ./
-RUN pip install -r requirements.txt && echo "copied requirements txt"
+RUN pip install -r requirements-test.txt && echo "installed test requirements"
 
 # Copy source code and install it as editable
 COPY source /app/source

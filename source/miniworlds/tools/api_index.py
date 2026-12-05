@@ -91,7 +91,12 @@ def _own_classes(cls: type) -> list[type]:
 
 
 def build_index() -> dict[str, Any]:
-    """Return ``{"classes": {name: {"base", "kind", "members": [...]}}}``."""
+    """Return ``{"classes": {name: {"base", "kind", "qualname", "members": [...]}}}``.
+
+    ``qualname`` is the dotted path of the class (``miniworlds.actors.actor.Actor``).
+    It is the prefix of the anchor that documents the class and each of its
+    members, so an editor can link a name to the manual page that shows it.
+    """
     import miniworlds
     from miniworlds.actors.actor import Actor
     from miniworlds.worlds.world import World
@@ -130,6 +135,7 @@ def build_index() -> dict[str, Any]:
         classes[name] = {
             "base": _public_base(cls),
             "kind": "actor" if issubclass(cls, Actor) else "world",
+            "qualname": f"{cls.__module__}.{cls.__qualname__}",
             "members": members,
             "_cls": cls,
         }

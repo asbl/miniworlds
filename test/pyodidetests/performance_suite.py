@@ -102,6 +102,27 @@ def benchmark_world_queries() -> list[dict]:
     return [_measurement("pyodide world queries", elapsed, iterations)]
 
 
+def benchmark_shared_transform_cache() -> list[dict]:
+    """Content-keyed cache lookups; guards the CRC32+Adler32 key path."""
+    from miniworlds.appearances.managers.surface_cache import SurfaceCache
+
+    _reset()
+    cache = SurfaceCache(32 * 1024 * 1024)
+    source = pygame.Surface((128, 128), pygame.SRCALPHA)
+    source.fill((90, 140, 200, 255))
+    render = lambda: pygame.transform.scale(source, (128, 128))
+    lookup = lambda: cache.transform("scale", source, (128, 128), render)
+    lookup()  # prime the cache
+
+    iterations = 200
+    start = time.perf_counter()
+    for _ in range(iterations):
+        lookup()
+    elapsed = time.perf_counter() - start
+    cache.clear()
+    return [_measurement("pyodide shared transform cache", elapsed, iterations)]
+
+
 def benchmark_event_communication() -> list[dict]:
     _reset()
     world = World(320, 240)
@@ -404,6 +425,7 @@ BENCHMARKS = [
     benchmark_calibration,
     benchmark_actor_lifecycle,
     benchmark_world_queries,
+    benchmark_shared_transform_cache,
     benchmark_event_communication,
     benchmark_canvas_frame_updates,
     benchmark_dense_canvas_updates,

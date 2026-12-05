@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:58+0100\n"
+"POT-Creation-Date: 2026-12-05 10:42+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -425,12 +425,21 @@ msgid ""
 "independently via `world.tick_rate`."
 msgstr ""
 
-#: miniworlds.worlds.world.World.fps:7
+#: miniworlds.worlds.world.World.fps:6 of
+msgid ""
+"In the browser the mainloop paces via ``requestAnimationFrame``, so the "
+"effective rate is rounded to multiples of the display refresh rate (45 "
+"fps on a 60 Hz screen runs at 60; 120 fps needs a display that refreshes "
+"at 120 Hz or more). Values above 60 are therefore useful on high-refresh "
+"displays and harmless on 60 Hz screens."
+msgstr ""
+
+#: miniworlds.worlds.world.World.fps:13
 #: miniworlds.worlds.world.World.tick_rate:7 of
 msgid "Example"
 msgstr ""
 
-#: miniworlds.worlds.world.World.fps:8 of
+#: miniworlds.worlds.world.World.fps:14 of
 msgid "world.fps = 24 world.tick_rate = 2"
 msgstr ""
 

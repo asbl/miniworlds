@@ -11,7 +11,8 @@ Primary entry points:
 
 Release workflow summary:
 
-1. Update the version in both packages.
+1. Update the version in both packages; the top ``CHANGELOG.md`` entry must
+   already carry the release version.
 2. Run the Docker test suite unless ``--skip-tests`` is used.
 3. Commit and tag the physics repository.
 4. Commit and tag the main repository.
@@ -49,6 +50,7 @@ VENV_BIN = os.path.join(REPO_ROOT, "venv", "bin")
 PHYSICS_REPO = os.path.join(REPO_ROOT, "libraries", "physics")
 DATA_REPO = os.path.join(REPO_ROOT, "libraries", "miniworlds_data")
 MAIN_PROJECT_PATH = os.path.join(REPO_ROOT, "source", "pyproject.toml")
+CHANGELOG_PATH = os.path.join(REPO_ROOT, "source", "CHANGELOG.md")
 # Compatibility alias for existing tests and external Invoke helpers.
 MAIN_SETUP_PATH = MAIN_PROJECT_PATH
 PHYSICS_SETUP_PATH = os.path.join(PHYSICS_REPO, "source", "setup.py")
@@ -70,6 +72,26 @@ DOCS_PRIORITY_API_PAGES = (
     "world_toolbar",
     "world_manager_sound",
 )
+# Pages a pupil reads before looking anything up: the tutorials and the drawing
+# course. They are checked like the priority API pages, so a missing German
+# translation shows up before it reaches the German documentation.
+DOCS_STUDENT_PAGES = (
+    "tutorial/browser_editor",
+    "tutorial/hex_world",
+    "tutorial/index",
+    "processing/index",
+    "processing/01_first_steps_drawing",
+    "processing/02_color_and_contour",
+    "processing/03_interactionmd",
+    "processing/04_variables",
+    "processing/05_movement",
+    "processing/06_ifelse",
+    "processing/07_loops",
+    "processing/08_functions",
+    "processing/09_lists",
+    "processing/10_image_processing",
+)
+DOCS_TRANSLATED_PAGES = tuple(f"api/{page}" for page in DOCS_PRIORITY_API_PAGES) + DOCS_STUDENT_PAGES
 DOCS_DE_API_FORBIDDEN_TEXT = (
     "Add multiple image sources",
     "Broadcast a message",
@@ -297,6 +319,27 @@ def _write_version(file_path: str, version: str) -> None:
         handle.write(updated_content)
 
 
+def _read_changelog_version(file_path: str) -> str:
+    """Read the version heading of the topmost changelog entry."""
+    with open(file_path, encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if line:
+                _validate_release_version(line)
+                return line
+    raise Exit(f"Could not find a changelog entry in {file_path}")
+
+
+def _ensure_changelog_covers_release(file_path: str, version: str) -> None:
+    """Require a changelog section for the release version being tagged."""
+    changelog_version = _read_changelog_version(file_path)
+    if changelog_version != version:
+        raise Exit(
+            f"CHANGELOG.md top entry is {changelog_version}, but the release targets "
+            f"{version}. Add or rename the changelog section for {version} first."
+        )
+
+
 def _git(c, repo_path: str, command: str, hide: bool = False):
     return c.run(f"git -C {quote(repo_path)} {command}", hide=hide)
 
@@ -357,12 +400,21 @@ def _describe_workflow_automation(main_branch: str, push: bool, tags: bool = Tru
     return notes
 
 
+def _push_release_tags(c, repo_path: str) -> None:
+    """Push only ``v*`` release tags, never unrelated local tags."""
+    tags = _git_stdout(c, repo_path, "tag -l 'v*'").split()
+    if not tags:
+        return
+    refspecs = " ".join(f"refs/tags/{quote(tag)}:refs/tags/{quote(tag)}" for tag in tags)
+    _git(c, repo_path, f"push --no-follow-tags origin {refspecs}")
+
+
 def _push_repositories(c, main_branch: str, physics_branch: str, tags: bool) -> None:
     _push_branch(c, PHYSICS_REPO, physics_branch)
     _push_branch(c, REPO_ROOT, main_branch)
     if tags:
-        _git(c, PHYSICS_REPO, "push origin --tags")
-        _git(c, REPO_ROOT, "push origin --tags")
+        _push_release_tags(c, PHYSICS_REPO)
+        _push_release_tags(c, REPO_ROOT)
 
 
 def _create_github_release(c, tag_name: str) -> None:
@@ -390,6 +442,7 @@ def _print_release_plan(
     physics_status: str,
     main_tag_exists: bool,
     physics_tag_exists: bool,
+    changelog_version: str,
     skip_tests: bool,
     push: bool,
 ) -> None:
@@ -397,6 +450,10 @@ def _print_release_plan(
     print(f"- Target version: {version}")
     print(f"- Version source: {release_mode}")
     print(f"- Target tag: {tag_name}")
+    print(
+        f"- CHANGELOG top entry: {changelog_version} "
+        f"({'matches target' if changelog_version == version else 'MISMATCH'})"
+    )
     print(f"- Main branch: {main_branch}")
     print(f"- Physics branch: {physics_branch}")
     print(f"- Current main version: {current_main_version}")
@@ -439,13 +496,37 @@ def _run_deploy_tests(c, skip_tests: bool) -> None:
         tests_run(c)
 
 
-def ensure_test_environment(c):
-    """Build the docker image if it does not exist yet."""
-    c.run(f"docker image inspect {IMAGE} >/dev/null 2>&1 || docker build -t {IMAGE} .")
+def _docker_build_cache_args() -> str:
+    """Use the GitHub Actions Docker layer cache when running in CI."""
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        return "--cache-from type=gha --cache-to type=gha,mode=max "
+    return ""
 
-def build_test_environment(c):
+
+def _image_python_version(c) -> str | None:
+    """Python version an existing test image was built with (None if unknown)."""
+    result = c.run(
+        f"docker image inspect {IMAGE} --format "
+        f"'{{{{ index .Config.Labels \"python_version\" }}}}'",
+        hide=True,
+        warn=True,
+    )
+    if result is None or result.failed:
+        return None
+    return (result.stdout or "").strip() or None
+
+
+def ensure_test_environment(c, python_version: str = "3.12"):
+    """Build the docker image if it is missing or targets another Python."""
+    if _image_python_version(c) != python_version:
+        build_test_environment(c, python_version=python_version)
+
+def build_test_environment(c, python_version: str = "3.12"):
     """Rebuild the Docker image used by tests and benchmarks."""
-    c.run(f"docker build -t {IMAGE} .")
+    c.run(
+        f"docker build {_docker_build_cache_args()}"
+        f"--build-arg PYTHON_VERSION={quote(python_version)} -t {IMAGE} ."
+    )
 
 
 def ensure_local_environment(c):
@@ -624,10 +705,12 @@ def deploy_release(
 
     Choose either an explicit ``--version`` or one bump flag from ``--major``,
     ``--minor``, ``--patch``, or ``--revision``. The task updates both package
-    versions, runs Docker tests unless skipped, commits and tags the physics
-    repository first, then the main repository. When pushes are enabled,
-    GitHub Actions take over publication: pushed ``v*`` tags publish the
-    packages and pushes to main deploy the docs.
+    versions, requires a matching top entry in ``source/CHANGELOG.md``, runs
+    Docker tests unless skipped, commits and tags the physics repository
+    first, then the main repository. When pushes are enabled, branches are
+    pushed before the ``v*`` release tags and GitHub Actions take over
+    publication: pushed ``v*`` tags publish the packages and pushes to main
+    deploy the docs.
     """
     main_branch = _current_branch(c, REPO_ROOT, "Main")
     physics_branch = _current_branch(c, PHYSICS_REPO, "Physics")
@@ -654,6 +737,12 @@ def deploy_release(
     physics_status = _repo_status(c, PHYSICS_REPO)
     main_tag_exists = bool(_git_stdout(c, REPO_ROOT, f"tag -l {tag_name}"))
     physics_tag_exists = bool(_git_stdout(c, PHYSICS_REPO, f"tag -l {tag_name}"))
+    try:
+        changelog_version = _read_changelog_version(CHANGELOG_PATH)
+    except Exit as error:
+        if not dry_run:
+            raise
+        changelog_version = f"<invalid: {error}>"
 
     if dry_run:
         _print_release_plan(
@@ -668,15 +757,24 @@ def deploy_release(
             physics_status,
             main_tag_exists,
             physics_tag_exists,
+            changelog_version,
             skip_tests,
             push,
         )
+        # A dry run is a preflight: report the same blocker the real run would.
+        if changelog_version != version:
+            raise Exit(
+                f"CHANGELOG.md top entry is {changelog_version}, but the release "
+                f"targets {version}. Add or rename the changelog section for "
+                f"{version} first."
+            )
         return
 
     _ensure_clean_repo(c, REPO_ROOT, "Main")
     _ensure_clean_repo(c, PHYSICS_REPO, "Physics")
     _ensure_tag_missing(c, REPO_ROOT, tag_name, "Main")
     _ensure_tag_missing(c, PHYSICS_REPO, tag_name, "Physics")
+    _ensure_changelog_covers_release(CHANGELOG_PATH, version)
     if push:
         _push_branch(c, REPO_ROOT, main_branch, dry_run=True)
         _push_branch(c, PHYSICS_REPO, physics_branch, dry_run=True)
@@ -712,7 +810,7 @@ def deploy_release(
 @task(
     name="push",
     help={
-        "tags": "Also push all local tags in both repositories",
+        "tags": "Also push all local v* release tags in both repositories",
         "skip_tests": "Skip the Docker test run before pushing",
         "dry_run": "Show the planned push steps and workflow effects without changing anything",
     },
@@ -1025,74 +1123,95 @@ def docs_build(c):
         )
 
 
-@task(name="check")
-def docs_check(c):
-    """Check built documentation and priority API translations."""
+def _catalog_problems(po_path: Path) -> list[str]:
+    """Return the untranslated and fuzzy messages of a German catalog.
+
+    Type annotation messages are locale-independent code strings whose
+    rendering depends on the Python and sphinx_autodoc_typehints versions, so
+    they are exempt from both checks: Sphinx falls back to the msgid, which is
+    the correct output in every environment.
+    """
     from babel.messages.pofile import read_po
 
-    for page in DOCS_PRIORITY_API_PAGES:
-        po_path = Path("docs") / "source" / "locales" / "de" / "LC_MESSAGES" / "api" / f"{page}.po"
-        html_path = Path("docs") / "build" / "html" / "de" / "api" / f"{page}.html"
-        if not po_path.exists():
-            raise Exit(f"Missing German API catalog: {po_path}")
+    if not po_path.exists():
+        return [f"Missing German catalog: {po_path}"]
+
+    with po_path.open(encoding="utf-8") as handle:
+        catalog = read_po(handle)
+    problems = []
+    untranslated = [
+        message.id
+        for message in catalog
+        if message.id
+        and not message.string
+        and not message.id.startswith(":sphinx_autodoc_typehints_type:")
+    ]
+    if untranslated:
+        problems.append(
+            f"{po_path}: {len(untranslated)} untranslated message(s), "
+            f"e.g. {untranslated[0]!r}"
+        )
+    fuzzy = [
+        message.id
+        for message in catalog
+        if message.id
+        and message.fuzzy
+        and not message.id.startswith(":sphinx_autodoc_typehints_type:")
+    ]
+    if fuzzy:
+        problems.append(
+            f"{po_path}: {len(fuzzy)} fuzzy message(s) that render as "
+            f"English in the German docs, e.g. {fuzzy[0]!r}"
+        )
+    return problems
+
+
+@task(name="check")
+def docs_check(c):
+    """Check the built German documentation and the catalogs it renders."""
+    del c
+
+    problems = []
+    for page in DOCS_TRANSLATED_PAGES:
+        po_path = Path("docs") / "source" / "locales" / "de" / "LC_MESSAGES" / f"{page}.po"
+        problems.extend(_catalog_problems(po_path))
+
+        html_path = Path("docs") / "build" / "html" / "de" / f"{page}.html"
         if not html_path.exists():
-            raise Exit(f"Missing German API HTML page: {html_path}")
-
-        with po_path.open(encoding="utf-8") as handle:
-            catalog = read_po(handle)
-        # Type annotation messages are locale-independent code strings whose
-        # rendering depends on the Python and sphinx_autodoc_typehints
-        # versions, so they are exempt from both checks: Sphinx falls back
-        # to the msgid, which is the correct output in every environment.
-        untranslated = [
-            message.id
-            for message in catalog
-            if message.id
-            and not message.string
-            and not message.id.startswith(":sphinx_autodoc_typehints_type:")
-        ]
-        if untranslated:
-            raise Exit(f"{po_path} contains {len(untranslated)} untranslated messages")
-        fuzzy = [
-            message.id
-            for message in catalog
-            if message.id
-            and message.fuzzy
-            and not message.id.startswith(":sphinx_autodoc_typehints_type:")
-        ]
-        if fuzzy:
-            raise Exit(
-                f"{po_path} contains {len(fuzzy)} fuzzy messages that render "
-                "as English in the German docs"
-            )
-
+            problems.append(f"Missing German HTML page: {html_path}")
+            continue
+        if not page.startswith("api/"):
+            continue
         html = html_path.read_text(encoding="utf-8")
         matches = [text for text in DOCS_DE_API_FORBIDDEN_TEXT if text in html]
         if matches:
-            raise Exit(
+            problems.append(
                 f"{html_path} still contains untranslated API text: "
                 + ", ".join(matches)
             )
 
+    if problems:
+        raise Exit("German documentation check failed: " + "; ".join(problems))
+
 
 @task(name="l10n-check")
 def docs_l10n_check(c):
-    """Refresh locale catalogs and fail if priority API translations are missing.
+    """Refresh locale catalogs and fail if tracked translations are missing.
 
     Rebuilds the gettext templates and updates the ``.po`` catalogs exactly
     like ``build.docs`` does in the docs workflow, then fails if a German
-    priority API catalog contains untranslated or fuzzy messages (fuzzy
-    messages render as English in the German docs). Run this after
-    changing docstrings or ``docs/source`` pages: it catches missing
-    translations before a push turns the docs workflow red.
+    catalog of ``DOCS_TRANSLATED_PAGES`` contains untranslated or fuzzy
+    messages (fuzzy messages render as English in the German docs). That list
+    holds the priority API pages and the pages a pupil reads first: the
+    tutorials and the drawing course. Run this after changing docstrings or
+    ``docs/source`` pages: it catches missing translations before a push turns
+    the docs workflow red.
 
     On failure the refreshed catalogs are left in place so the new messages
     can be translated and committed. On success the catalogs are restored if
     the working tree was clean before the check, so only timestamp churn from
     the regeneration is discarded.
     """
-    from babel.messages.pofile import read_po
-
     sphinx_build, sphinx_intl = _docs_tool_paths()
     for tool in (sphinx_build, sphinx_intl):
         if shutil.which(tool) is None:
@@ -1116,43 +1235,9 @@ def docs_l10n_check(c):
         )
 
     problems = []
-    for page in DOCS_PRIORITY_API_PAGES:
-        po_path = (
-            Path("docs") / "source" / "locales" / "de" / "LC_MESSAGES" / "api" / f"{page}.po"
-        )
-        if not po_path.exists():
-            problems.append(f"Missing German API catalog: {po_path}")
-            continue
-        with po_path.open(encoding="utf-8") as handle:
-            catalog = read_po(handle)
-        # Type annotation messages are locale-independent code strings whose
-        # rendering depends on the Python and sphinx_autodoc_typehints
-        # versions, so they are exempt from both checks: Sphinx falls back
-        # to the msgid, which is the correct output in every environment.
-        untranslated = [
-            message.id
-            for message in catalog
-            if message.id
-            and not message.string
-            and not message.id.startswith(":sphinx_autodoc_typehints_type:")
-        ]
-        if untranslated:
-            problems.append(
-                f"{po_path}: {len(untranslated)} untranslated message(s), "
-                f"e.g. {untranslated[0]!r}"
-            )
-        fuzzy = [
-            message.id
-            for message in catalog
-            if message.id
-            and message.fuzzy
-            and not message.id.startswith(":sphinx_autodoc_typehints_type:")
-        ]
-        if fuzzy:
-            problems.append(
-                f"{po_path}: {len(fuzzy)} fuzzy message(s) that render as "
-                f"English in the German docs, e.g. {fuzzy[0]!r}"
-            )
+    for page in DOCS_TRANSLATED_PAGES:
+        po_path = Path("docs") / "source" / "locales" / "de" / "LC_MESSAGES" / f"{page}.po"
+        problems.extend(_catalog_problems(po_path))
 
     if problems:
         raise Exit(
@@ -1190,10 +1275,13 @@ def docs_test_examples(c):
     )
 
 
-@task(name="image")
-def build_image(c):
+@task(
+    name="image",
+    help={"python_version": "Python version of the base image, for example 3.10"},
+)
+def build_image(c, python_version="3.12"):
     """Rebuild the Docker image used by test and benchmark tasks."""
-    build_test_environment(c)
+    build_test_environment(c, python_version=python_version)
 
 
 @task(name="prepare")

@@ -1,0 +1,15 @@
+# Dependencies for the Docker test image.
+# Unlike requirements-dev.txt this excludes the documentation toolchain:
+# sphinx 9.x requires Python 3.12, and the unit matrix also runs on 3.10/3.11.
+-r requirements-runtime.txt
+pymunk
+setuptools<81
+wheel
+build
+twine
+invoke
+python-dotenv==1.0.1
+pytest
+imgcompare
+ruff
+thonny==4.1.7

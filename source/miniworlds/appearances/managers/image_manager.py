@@ -1,6 +1,7 @@
 import os
+from collections import OrderedDict
 from pathlib import Path
-from typing import List, Union, Tuple, Dict, Optional, TypedDict
+from typing import List, Union, Tuple, Optional, TypedDict
 
 import pygame
 
@@ -18,8 +19,14 @@ class ImageDictEntry(TypedDict):
 class ImageManager:
     """Manages loading, storing, and switching images for an appearance."""
 
-    # Global image cache to avoid redundant disk loads
-    _images_dict: Dict[str, pygame.Surface] = {}
+    # Global image cache (bounded LRU) to avoid redundant disk loads.
+    # Unbounded growth kept surfaces alive across IDE restarts; the entry and
+    # byte limits plus clear_cache() (called from App.reset) bound its
+    # lifetime and its memory footprint.
+    _images_dict: "OrderedDict[str, pygame.Surface]" = OrderedDict()
+    _cache_bytes = 0
+    MAX_CACHE_SIZE = 512
+    MAX_CACHE_BYTES = 64 * 1024 * 1024
 
     # Default folder for image resources
     IMAGE_FOLDER = "./images/"
@@ -49,6 +56,7 @@ class ImageManager:
         canonical_path = str(path).replace("/", os.sep).replace("\\", os.sep)
 
         if canonical_path in ImageManager._images_dict:
+            ImageManager._images_dict.move_to_end(canonical_path)
             return ImageManager._images_dict[canonical_path]
 
         try:
@@ -59,7 +67,31 @@ class ImageManager:
         if pygame.display.get_surface():
             image = image.convert_alpha()
         ImageManager._images_dict[canonical_path] = image
+        ImageManager._images_dict.move_to_end(canonical_path)
+        ImageManager._cache_bytes += ImageManager._surface_bytes(image)
+        ImageManager._evict_if_needed()
         return image
+
+    @staticmethod
+    def _surface_bytes(surface: pygame.Surface) -> int:
+        return surface.get_pitch() * surface.get_height()
+
+    @staticmethod
+    def _evict_if_needed() -> None:
+        """Keep both the entry count and the byte footprint within budget."""
+        cache = ImageManager._images_dict
+        while cache and (
+            len(cache) > ImageManager.MAX_CACHE_SIZE
+            or ImageManager._cache_bytes > ImageManager.MAX_CACHE_BYTES
+        ):
+            _, evicted = cache.popitem(last=False)
+            ImageManager._cache_bytes -= ImageManager._surface_bytes(evicted)
+
+    @staticmethod
+    def clear_cache() -> None:
+        """Drop all cached surfaces (called on app reset / IDE restart)."""
+        ImageManager._images_dict.clear()
+        ImageManager._cache_bytes = 0
 
     def find_image_file(self, path: str) -> str:
         """Resolves image path using the application's file manager."""

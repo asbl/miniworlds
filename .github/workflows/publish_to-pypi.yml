@@ -5,31 +5,73 @@ on:
     tags:
       - 'v*'  # Dieser Workflow wird nur ausgelöst, wenn ein Tag erstellt wird, z.B. v1.0.0
 
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-pypi-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
+    name: Build, validate and publish
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Vorerst klassisch per API-Token; Trusted Publishing (OIDC) ist vorbereitet,
+    # aber noch nicht auf PyPI als Trusted Publisher eingerichtet.
+    permissions:
+      contents: read
 
     steps:
     - name: Check out the code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v6
 
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v6
       with:
         python-version: '3.12'
+        cache: 'pip'
 
-    - name: Install dependencies
+    - name: Validate tag, package version and changelog
+      working-directory: ./source  # Wechsle in den Unterordner "source"
+      env:
+        EXPECTED_TAG: ${{ github.ref_name }}
+      run: |
+        python - <<'PY'
+        import os
+        import re
+
+        tag = os.environ["EXPECTED_TAG"]
+        pyproject = open("pyproject.toml", encoding="utf-8").read()
+        version = re.search(r'(?m)^version\s*=\s*"([^"]+)"', pyproject).group(1)
+        changelog = next(
+            line.strip()
+            for line in open("CHANGELOG.md", encoding="utf-8")
+            if line.strip()
+        )
+        assert tag == f"v{version}", f"Tag {tag} passt nicht zur Paketversion {version}"
+        assert changelog == version, (
+            f"CHANGELOG.md beginnt mit {changelog}, erwartet {version}"
+        )
+        print(f"OK: {tag} == pyproject {version} == CHANGELOG {changelog}")
+        PY
+
+    - name: Install build tools
       run: |
         python -m pip install --upgrade pip
-        pip install build twine
+        pip install build==1.3.0 twine==6.2.0
 
     - name: Build the package
-      working-directory: ./source  # Wechsle in den Unterordner "source"
+      working-directory: ./source
       run: python -m build
+
+    - name: Check the distribution metadata
+      working-directory: ./source
+      run: python -m twine check dist/*
 
     - name: Publish to PyPI
       env:
         TWINE_USERNAME: __token__
         TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
-      working-directory: ./source  # Wechsle in den Unterordner "source"
+      working-directory: ./source
       run: python -m twine upload dist/*

@@ -21,66 +21,64 @@ msgstr ""
 
 #: ../../source/processing/07_loops.md:1
 msgid "Loops"
-msgstr ""
+msgstr "Schleifen"
 
 #: ../../source/processing/07_loops.md:3
 msgid "The for Loop"
-msgstr ""
+msgstr "Die for-Schleife"
 
 #: ../../source/processing/07_loops.md:5
 msgid "The `for` loop – simply put – repeats a command `n` times:"
-msgstr ""
+msgstr "Die `for`-Schleife wiederholt einen Befehl einfach `n`-mal:"
 
 #: ../../source/processing/07_loops.md:7 ../../source/processing/07_loops.md:30
 #: ../../source/processing/07_loops.md:156
 msgid "Example"
-msgstr ""
+msgstr "Beispiel"
 
 #: ../../source/processing/07_loops.md:9
 msgid "The following loop runs 5 times:"
-msgstr ""
+msgstr "Die folgende Schleife läuft 5-mal:"
 
 #: ../../source/processing/07_loops.md:16
 msgid "This program produces the output:"
-msgstr ""
+msgstr "Dieses Programm erzeugt die Ausgabe:"
 
 #: ../../source/processing/07_loops.md:26
-#, fuzzy
 msgid "The Counter Variable"
-msgstr "The counter variable"
+msgstr "Die Zählvariable"
 
 #: ../../source/processing/07_loops.md:28
 msgid "You can use the variable `i` as a counter. It increases (starting at 0):"
-msgstr ""
+msgstr "Die Variable `i` dient als Zähler. Sie wächst, beginnend bei 0:"
 
 #: ../../source/processing/07_loops.md:37
 msgid "This program prints:"
-msgstr ""
+msgstr "Dieses Programm gibt aus:"
 
 #: ../../source/processing/07_loops.md:47
 msgid "General Form"
-msgstr ""
+msgstr "Allgemeine Form"
 
 #: ../../source/processing/07_loops.md:49
 msgid "Generally, you write:"
-msgstr ""
+msgstr "Allgemein schreibst du:"
 
 #: ../../source/processing/07_loops.md:56
-#, fuzzy
 msgid "or"
 msgstr "oder"
 
 #: ../../source/processing/07_loops.md:63
 msgid "You can specify how many times the loop runs or define a specific range."
-msgstr ""
+msgstr "Du gibst an, wie oft die Schleife läuft, oder legst einen bestimmten Bereich fest."
 
 #: ../../source/processing/07_loops.md:65
 msgid "Examples: Drawing with Loops"
-msgstr ""
+msgstr "Beispiele: Zeichnen mit Schleifen"
 
 #: ../../source/processing/07_loops.md:67
 msgid "You can use loops to draw:"
-msgstr ""
+msgstr "Mit Schleifen kannst du zeichnen:"
 
 #: ../../source/processing/07_loops.md:80
 msgid "circles"
@@ -88,45 +86,43 @@ msgstr "Kreise"
 
 #: ../../source/processing/07_loops.md:82
 msgid "Checkerboard Pattern"
-msgstr ""
+msgstr "Schachbrettmuster"
 
 #: ../../source/processing/07_loops.md:84
 msgid ""
 "Using the modulo operator, you can check if a number is divisible by 2: "
 "`x is divisible by 2 if x % 2 == 0`."
-msgstr ""
+msgstr "Mit dem Modulo-Operator prüfst du, ob eine Zahl durch 2 teilbar ist: `x ist durch 2 teilbar, wenn x % 2 == 0`."
 
 #: ../../source/processing/07_loops.md:87
 msgid ""
 "This can be used to create checkerboard-like patterns by combining loops "
 "with `if` statements:"
-msgstr ""
+msgstr "Zusammen mit `if`-Anweisungen entstehen so Muster wie ein Schachbrett:"
 
 #: ../../source/processing/07_loops.md:104
 msgid "checkers"
 msgstr "Dame"
 
 #: ../../source/processing/07_loops.md:106
-#, fuzzy
 msgid "Graphs"
 msgstr "Diagramme"
 
 #: ../../source/processing/07_loops.md:108
 msgid "You can also draw graphs this way:"
-msgstr ""
+msgstr "Auch Diagramme lassen sich so zeichnen:"
 
 #: ../../source/processing/07_loops.md:123
 msgid "graphs"
 msgstr "Diagramme"
 
 #: ../../source/processing/07_loops.md:125
-#, fuzzy
 msgid "Nested Loops"
-msgstr "verschachtelte Schleife"
+msgstr "Verschachtelte Schleifen"
 
 #: ../../source/processing/07_loops.md:127
 msgid "Using nested loops, you can draw multi-dimensional patterns:"
-msgstr ""
+msgstr "Mit verschachtelten Schleifen zeichnest du mehrdimensionale Muster:"
 
 #: ../../source/processing/07_loops.md:141
 msgid "nested loop"
@@ -134,73 +130,72 @@ msgstr "verschachtelte Schleife"
 
 #: ../../source/processing/07_loops.md:145
 msgid "The while Loop"
-msgstr ""
+msgstr "Die while-Schleife"
 
 #: ../../source/processing/07_loops.md:147
 msgid "The `while` loop has the following structure:"
-msgstr ""
+msgstr "Die `while`-Schleife ist so aufgebaut:"
 
 #: ../../source/processing/07_loops.md:154
 msgid ""
 "As long as the condition is true, the loop repeats. This allows for "
 "infinite loops if the condition is never false."
-msgstr ""
+msgstr "Solange die Bedingung wahr ist, wiederholt sich die Schleife. Bleibt sie immer wahr, entsteht eine Endlosschleife."
 
 #: ../../source/processing/07_loops.md:158
 msgid "The following program generates a random pattern:"
-msgstr ""
+msgstr "Das folgende Programm erzeugt ein zufälliges Muster:"
 
 #: ../../source/processing/07_loops.md:175
 msgid "random color circles"
 msgstr "zufällige Farbkreise"
 
 #: ../../source/processing/07_loops.md:179
-#, fuzzy
 msgid "The Main Loop"
 msgstr "Die Hauptschleife"
 
 #: ../../source/processing/07_loops.md:181
 msgid "Your entire program technically runs inside a `while` loop:"
-msgstr ""
+msgstr "Dein ganzes Programm läuft technisch in einer `while`-Schleife:"
 
 #: ../../source/processing/07_loops.md:189
 msgid ""
 "The `for` loop is not suited for this since you need to know ahead of "
 "time how many iterations will occur."
-msgstr ""
+msgstr "Eine `for`-Schleife passt dafür nicht, weil du vorher wissen müsstest, wie viele Durchläufe es gibt."
 
 #: ../../source/processing/07_loops.md:193
 msgid "Loops Inside Registered Methods"
-msgstr ""
+msgstr "Schleifen in registrierten Methoden"
 
 #: ../../source/processing/07_loops.md:195
 msgid ""
 "If you want to use a loop inside an `act` method or an event handler, "
 "keep in mind:"
-msgstr ""
+msgstr "Wenn du eine Schleife in einer `act`-Methode oder einem Ereignis-Handler verwendest, beachte:"
 
 #: ../../source/processing/07_loops.md:197
 msgid ""
 "The entire loop is executed within **one frame**. This means loops are "
 "not suitable for controlling animations across frames (like moving a "
 "figure frame by frame). Instead, `act()` is called once per frame."
-msgstr ""
+msgstr "Die ganze Schleife läuft in **einem Frame**. Zur Steuerung von Bewegung über mehrere Frames (etwa eine Figur Bild für Bild verschieben) taugt sie deshalb nicht; dafür wird `act()` einmal pro Frame aufgerufen."
 
 #: ../../source/processing/07_loops.md:199
 msgid "Example: Traffic Light"
-msgstr ""
+msgstr "Beispiel: Ampel"
 
 #: ../../source/processing/07_loops.md:201
 msgid "A traffic light system can be modeled as a **state diagram**:"
-msgstr ""
+msgstr "Eine Ampel lässt sich als **Zustandsdiagramm** beschreiben:"
 
 #: ../../source/processing/07_loops.md:213
 msgid "Translated to code with a `while` loop:"
-msgstr ""
+msgstr "In Code mit einer `while`-Schleife übersetzt:"
 
 #: ../../source/processing/07_loops.md:237
 msgid "In a miniworlds program, this becomes part of the `act()` method:"
-msgstr ""
+msgstr "In einem miniworlds-Programm wird daraus ein Teil der `act()`-Methode:"
 
 #~ msgid "Schleifen"
 #~ msgstr "Loops"

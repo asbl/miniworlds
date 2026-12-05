@@ -21,6 +21,7 @@ class PlatformAdapter:
         self._raf = None
         self._raf_unavailable = False
         self._create_once_callable = None
+        self._resize_proxy = None
 
     def is_web(self) -> bool:
         return sys.platform == "emscripten"
@@ -117,6 +118,86 @@ class PlatformAdapter:
         if self.is_web():
             return
         pygame.display.toggle_fullscreen()
+
+    def get_window_inner_size(self) -> tuple[int, int]:
+        """Web only: inner size of the browser window in CSS pixels.
+
+        Returns ``(0, 0)`` when no DOM is available (e.g. inside a web
+        worker) or on the desktop.
+        """
+        if not self.is_web():
+            return (0, 0)
+        window = self._get_js_global("window")
+        if window is None:
+            return (0, 0)
+        return (int(window.innerWidth), int(window.innerHeight))
+
+    def set_canvas_css_size(self, width: int | None, height: int | None) -> None:
+        """Web only: set the CSS display size of the host canvas element.
+
+        The SDL drawing buffer keeps the world size; CSS stretches the
+        element on screen. Emscripten maps pointer coordinates from CSS
+        pixels back to buffer pixels, so mouse input stays correct on the
+        scaled canvas. Passing ``None`` resets the style to the canvas's
+        natural backing-store size. Desktop and DOM-less contexts (web
+        worker) are a no-op.
+        """
+        if not self.is_web():
+            return
+        canvas = self._get_dom_canvas()
+        if canvas is None:
+            return
+        style = canvas.style
+        style.width = f"{width}px" if width is not None else ""
+        style.height = f"{height}px" if height is not None else ""
+
+    def _get_js_global(self, name: str):
+        try:
+            import js
+        except ImportError:
+            return None
+        return getattr(js, name, None)
+
+    def install_resize_handler(self, callback) -> None:
+        """Web only: call ``callback`` when the browser window is resized.
+
+        The callback is kept alive by the adapter and must be removed with
+        :meth:`remove_resize_handler` (done when the mainloop finalizes).
+        """
+        if not self.is_web() or self._resize_proxy is not None:
+            return
+        window = self._get_js_global("window")
+        if window is None:
+            return
+        try:
+            from pyodide.ffi import create_proxy
+        except ImportError:
+            return
+        proxy = create_proxy(lambda _event=None: callback())
+        window.addEventListener("resize", proxy)
+        self._resize_proxy = proxy
+
+    def remove_resize_handler(self) -> None:
+        """Web only: detach a handler installed by :meth:`install_resize_handler`."""
+        if self._resize_proxy is None:
+            return
+        window = self._get_js_global("window")
+        if window is not None:
+            window.removeEventListener("resize", self._resize_proxy)
+        self._resize_proxy = None
+
+    def _get_dom_canvas(self):
+        # Prefer the canvas SDL/Emscripten actually renders into; fall back
+        # to the page's canvas element (both runner and examples use
+        # id="canvas").
+        module = self._get_js_global("Module")
+        canvas = getattr(module, "canvas", None) if module is not None else None
+        if canvas is not None:
+            return canvas
+        document = self._get_js_global("document")
+        if document is None:
+            return None
+        return document.getElementById("canvas") or document.querySelector("canvas")
 
     def display_info(self) -> pygame.display.Info:
         if not pygame.display.get_init():

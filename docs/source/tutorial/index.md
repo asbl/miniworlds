@@ -1,48 +1,49 @@
 # Tutorials
 
-## Kapitel in dieser Dokumentation
+## Chapters in this documentation
 
-Diese Kapitel sind frei verfügbar:
+These chapters are freely available:
 
-| Kapitel | Thema |
-|---------|-------|
-| [Konzepte und erste Schritte](../concepts/concept_imports.md) | Imports, Schleifen, Funktionen, `self` |
-| [Zeichnen mit Processing](../processing/01_first_steps_drawing.md) | Formen, Farben, Variablen, Bewegung, Listen, Bildverarbeitung |
-| [Hex-Welten](hex_world.md) | Sechseckige Welten für Brettspiele wie Catan |
-| [API-Referenz: World](../api/world.md) | Alle Eigenschaften und Methoden einer Welt |
+| Chapter | Topic |
+| --- | --- |
+| [First steps in the browser editor](browser_editor.md) | Programming without installing anything: start, try things out, understand errors |
+| [Concepts and first steps](../concepts/concept_imports.md) | Imports, loops, functions, `self` |
+| [Drawing with Processing](../processing/01_first_steps_drawing.md) | Shapes, colours, variables, movement, lists, image processing |
+| [Hex worlds](hex_world.md) | Hexagonal worlds for board games such as Catan |
+| [API reference: World](../api/world.md) | Every property and method of a world |
 
-Vollständige, lauffähige Programme liegen in der Beispielsammlung
+Complete, runnable programs live in the examples collection
 [miniworlds_examples](https://github.com/asbl/miniworlds_examples).
 
-## Hex-Welten
+## Hex worlds
 
-Ein Schritt-für-Schritt-Tutorial für sechseckige Welten (für Brettspiele wie
-Catan) findest du hier: [Tutorial: Hex Worlds](hex_world.md).
+A step-by-step tutorial for hexagonal worlds (for board games such as Catan)
+is here: [Tutorial: Hex Worlds](hex_world.md).
 
-## Interaktiver Kurs (Objects First)
+## Interactive course (Objects First)
 
-Der interaktive Kurs "Objects First" liegt außerhalb dieser Dokumentation im
-Kurs-Ordner `courses/miniworlds_examples` des Werkzeugs `course-sync`. Er ist
-nur mit Zugriff auf dieses Repository erreichbar.
+The interactive course "Objects First" lives outside this documentation in the
+course folder `courses/miniworlds_examples` of the tool `course-sync`. It is
+only reachable with access to that repository.
 
-Kursinhalte:
+Course contents:
 
-| Kapitel | Thema |
-|---------|-------|
+| Chapter | Topic |
+| --- | --- |
 | 001 | Installation |
-| 002 | Die erste Welt |
+| 002 | The first world |
 | 003 | Actors |
-| 004 | Bewegung |
-| 005 | Kollisionen |
+| 004 | Movement |
+| 005 | Collisions |
 | 006 | Events |
-| 007 | Fortgeschrittene Themen |
-| 008 | Tiled Worlds |
+| 007 | Advanced topics |
+| 008 | Tiled worlds |
 
-## Lokale Vorschau
+## Local preview
 
 ```bash
-cd <pfad-zu>/course-sync
+cd <path-to>/course-sync
 course-sync serve
 ```
 
-Danach ist die Vorschau unter <http://127.0.0.1:8765/> erreichbar.
+After that the preview is reachable at <http://127.0.0.1:8765/>.

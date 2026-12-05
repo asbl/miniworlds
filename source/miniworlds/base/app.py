@@ -99,11 +99,14 @@ class App:
             unittest: Whether the reset is being called in a unit test context.
             file: Optional file path to use for setting the base path.
         """
+        App.get_platform().remove_resize_handler()
         App._get_state_bridge().reset(unittest=unittest, file=file)
         App.init = False
         import miniworlds.base.manager.app_file_manager as app_file_manager
+        from miniworlds.appearances.managers.image_manager import ImageManager
 
         app_file_manager.FileManager.clear_cache()
+        ImageManager.clear_cache()
 
     @staticmethod
     def check_for_run_method():
@@ -260,6 +263,7 @@ class App:
 
     def _finalize_mainloop(self, finished_normally: bool) -> None:
         self._mainloop_started = False
+        self.platform.remove_resize_handler()
         runtime_host.stop(self)
         if self._unittest:
             return

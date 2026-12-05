@@ -21,28 +21,28 @@ msgstr ""
 
 #: ../../source/processing/05_movement.md:1
 msgid "Movement"
-msgstr ""
+msgstr "Bewegung"
 
 #: ../../source/processing/05_movement.md:3
 msgid ""
 "In this chapter, we’ll set elements in motion — with the help of "
 "variables."
-msgstr ""
+msgstr "In diesem Kapitel bringen wir Elemente in Bewegung – mit Hilfe von Variablen."
 
 #: ../../source/processing/05_movement.md:7
 msgid "Simple Movement"
-msgstr ""
+msgstr "Einfache Bewegung"
 
 #: ../../source/processing/05_movement.md:9
 msgid ""
 "You can create a simple movement by changing the `x` and `y` attributes "
 "of an object:"
-msgstr ""
+msgstr "Eine einfache Bewegung entsteht, wenn du die Attribute `x` und `y` eines Objekts veränderst:"
 
 #: ../../source/processing/05_movement.md:25
 #: ../../source/processing/05_movement.md:63
 msgid "**Output:**"
-msgstr ""
+msgstr "**Ausgabe:**"
 
 #: ../../source/processing/05_movement.md:27
 #: ../../source/processing/05_movement.md:65
@@ -50,7 +50,6 @@ msgid "moving"
 msgstr "bewegen"
 
 #: ../../source/processing/05_movement.md:31
-#, fuzzy
 msgid "The Modulo Operator"
 msgstr "Der Modulo-Operator"
 
@@ -58,36 +57,36 @@ msgstr "Der Modulo-Operator"
 msgid ""
 "The **modulo operator** is especially helpful for creating repeating "
 "movements."
-msgstr ""
+msgstr "Der **Modulo-Operator** hilft besonders bei wiederkehrenden Bewegungen."
 
 #: ../../source/processing/05_movement.md:35
 msgid "Python supports three types of division:"
-msgstr ""
+msgstr "Python kennt drei Arten der Division:"
 
 #: ../../source/processing/05_movement.md:37
 msgid "`13 / 3` gives the result `4.3333…`"
-msgstr ""
+msgstr "`13 / 3` ergibt `4.3333…`"
 
 #: ../../source/processing/05_movement.md:38
 msgid "`13 // 3` gives the **integer** result `4`"
-msgstr ""
+msgstr "`13 // 3` ergibt die **ganze Zahl** `4`"
 
 #: ../../source/processing/05_movement.md:39
 msgid "`13 % 3` returns the **remainder** of the division, in this case `1`"
-msgstr ""
+msgstr "`13 % 3` liefert den **Rest** der Division, hier `1`"
 
 #: ../../source/processing/05_movement.md:41
 msgid ""
 "Since the remainder is never greater than the divisor, we can use it for "
 "looping animations:"
-msgstr ""
+msgstr "Der Rest ist nie größer als der Divisor, deshalb eignet er sich für wiederholte Bewegung:"
 
 #: ../../source/processing/05_movement.md:60
 msgid ""
 "The variable `x` keeps increasing, but `x % 100` always returns a number "
 "between 0 and 99. This makes the circle loop back after reaching the "
 "edge."
-msgstr ""
+msgstr "Die Variable `x` wächst immer weiter, aber `x % 100` liefert immer eine Zahl zwischen 0 und 99. So springt der Kreis am Rand wieder an den Anfang."
 
 #~ msgid "Bewegung"
 #~ msgstr "Movement"

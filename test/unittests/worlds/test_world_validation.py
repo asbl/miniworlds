@@ -106,13 +106,16 @@ class TestWorldValidation(unittest.TestCase):
         with self.assertRaises(TypeError):
             World.size.__set__(world, (320, True))
 
-    def test_fps_setter_clamps_web_runtime_to_sixty_fps(self):
+    def test_fps_setter_keeps_high_fps_on_web(self):
+        # No artificial 60 fps cap in the browser: requestAnimationFrame
+        # pacing bounds the effective rate by the display refresh rate, so
+        # high-refresh displays can actually run at 120 fps.
         world = self._bare_world()
         world.app = SimpleNamespace(platform=SimpleNamespace(is_web=MagicMock(return_value=True)))
 
         World.fps.__set__(world, 120)
 
-        self.assertEqual(world.fps, 60)
+        self.assertEqual(world.fps, 120)
 
     def test_fps_setter_keeps_high_native_fps(self):
         world = self._bare_world()

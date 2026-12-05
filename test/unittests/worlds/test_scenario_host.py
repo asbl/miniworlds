@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import json
+import os
 import unittest
+from pathlib import Path
 
 from miniworlds import Actor, App, World
 from miniworlds.base import runtime_host
@@ -197,6 +199,59 @@ class TestScenarioHost(unittest.TestCase):
             del sys.modules["gf_inside"], sys.modules["gf_near"]
         self.assertIn(vars(inside), spaces)
         self.assertNotIn(vars(near), spaces)
+
+
+GOLDEN_DISPATCH_PATH = Path(__file__).parent / "golden" / "scenario_host_dispatch.json"
+
+
+class TestScenarioHostDispatchContract(unittest.TestCase):
+    """Golden snapshot of the editor-facing dispatch protocol.
+
+    miniworlds-editor drives the ScenarioHost exclusively through
+    ``dispatch(command, args_json)``. This pins the reply shapes of a fixed
+    command sequence; regenerate with ``MINIWORLDS_UPDATE_GOLDEN=1`` and
+    commit the golden file together with intentional protocol changes.
+    """
+
+    COMMANDS = [
+        ("classes", []),
+        ("constructor", ["Crab"]),
+        ("constructor", ["Ball"]),
+        ("speed", [2]),
+        ("speed", [0.5]),
+        ("status", []),
+        ("explode", []),
+    ]
+
+    def setUp(self):
+        App.reset(unittest=True, file=__file__)
+        self.world = World(200, 200)
+        self.host = ScenarioHost()
+        self.host.bind_program({"Crab": Crab, "Lobster": Lobster, "Ball": Ball})
+        self.host.start(self.world.app)
+
+    def tearDown(self):
+        self.host.close()
+        App.reset(unittest=True, file=__file__)
+
+    def test_dispatch_protocol_matches_golden_snapshot(self):
+        replies = [
+            json.loads(self.host.dispatch(command, json.dumps(args)))
+            for command, args in self.COMMANDS
+        ]
+        if os.environ.get("MINIWORLDS_UPDATE_GOLDEN"):
+            GOLDEN_DISPATCH_PATH.parent.mkdir(parents=True, exist_ok=True)
+            GOLDEN_DISPATCH_PATH.write_text(
+                json.dumps(replies, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+        self.assertTrue(
+            GOLDEN_DISPATCH_PATH.exists(),
+            "golden snapshot missing; regenerate with MINIWORLDS_UPDATE_GOLDEN=1",
+        )
+        self.assertEqual(
+            replies, json.loads(GOLDEN_DISPATCH_PATH.read_text(encoding="utf-8"))
+        )
 
 
 if __name__ == "__main__":

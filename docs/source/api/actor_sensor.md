@@ -10,7 +10,6 @@ nearby objects and interactions.
 ```{eval-rst}
 .. autoclass:: miniworlds.actors.sensors.sensor_actor.Sensor
    :members:
-   :noindex:
 ```
 
 ### Circle Sensor
@@ -18,5 +17,4 @@ nearby objects and interactions.
 ```{eval-rst}
 .. autoclass:: miniworlds.actors.sensors.circle_sensor.CircleSensor
    :members:
-   :noindex:
 ```

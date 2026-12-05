@@ -20,16 +20,15 @@ msgstr ""
 "Generated-By: Babel 2.17.0\n"
 
 #: ../../source/processing/04_variables.md:1
-#, fuzzy
 msgid "Values and Variables"
-msgstr "Values and variables"
+msgstr "Werte und Variablen"
 
 #: ../../source/processing/04_variables.md:3
 msgid ""
 "A **value** is something that can be stored in a computer and manipulated"
 " by a computer program. In this tutorial, values are referred to as "
 "**objects**, and the terms are used interchangeably."
-msgstr ""
+msgstr "Ein **Wert** ist etwas, das ein Computer speichern und ein Programm verändern kann. In diesem Tutorial heißen Werte auch **Objekte**; beide Begriffe meinen dasselbe."
 
 #: ../../source/processing/04_variables.md:6
 msgid ""
@@ -37,26 +36,25 @@ msgid ""
 "*primitive data types* (which can only store values) and *objects* (which"
 " also have attributes and methods). For example, the `world` class has an"
 " attribute `size` and a method `add_background`."
-msgstr ""
+msgstr "**Hinweis**: In anderen Programmiersprachen unterscheidet man *primitive Datentypen* (die nur Werte speichern) und *Objekte* (die auch Attribute und Methoden haben). Die Klasse `world` hat zum Beispiel das Attribut `size` und die Methode `add_background`."
 
 #: ../../source/processing/04_variables.md:10
 msgid ""
 "Python follows a simple philosophy: **everything is an object** — which "
 "is why we generally use the term *value*."
-msgstr ""
+msgstr "Python folgt einer einfachen Idee: **Alles ist ein Objekt** – deshalb sprechen wir hier meistens von einem *Wert*."
 
 #: ../../source/processing/04_variables.md:12
 msgid ""
 "Each value has a **data type**, which you can check using the `type()` "
 "function. The following program:"
-msgstr ""
+msgstr "Jeder Wert hat einen **Datentyp**; die Funktion `type()` zeigt ihn. Das folgende Programm:"
 
 #: ../../source/processing/04_variables.md:26
 msgid "...produces this output on the console:"
-msgstr ""
+msgstr "…gibt in der Konsole diese Ausgabe aus:"
 
 #: ../../source/processing/04_variables.md:36
-#, fuzzy
 msgid "Variables"
 msgstr "Variablen"
 
@@ -65,166 +63,166 @@ msgid ""
 "To access stored objects later, you need to save where they are. "
 "Technically, the *memory address* of an object is stored, but in Python, "
 "we use **names** to refer to objects."
-msgstr ""
+msgstr "Um ein gespeichertes Objekt später wiederzufinden, musst du dir merken, wo es liegt. Technisch wird die *Speicheradresse* gespeichert; in Python benutzt du dafür **Namen**."
 
 #: ../../source/processing/04_variables.md:45
 msgid ""
 "This stores the line in the variable named `line`. You can now use `line`"
 " to access and modify the object, for example:"
-msgstr ""
+msgstr "Das legt die Linie in der Variablen `line` ab. Über `line` kannst du das Objekt jetzt ansprechen und verändern, zum Beispiel:"
 
 #: ../../source/processing/04_variables.md:52
 msgid "You can also do calculations with variables, such as:"
-msgstr ""
+msgstr "Mit Variablen kannst du auch rechnen, etwa so:"
 
 #: ../../source/processing/04_variables.md:62
 msgid "Assignments"
-msgstr ""
+msgstr "Zuweisungen"
 
 #: ../../source/processing/04_variables.md:64
 msgid "Assignments use the `=` symbol:"
-msgstr ""
+msgstr "Zuweisungen benutzen das Zeichen `=`:"
 
 #: ../../source/processing/04_variables.md:70
 msgid "This means:"
-msgstr ""
+msgstr "Das bedeutet:"
 
 #: ../../source/processing/04_variables.md:72
 msgid "First, the **expression on the right** is evaluated."
-msgstr ""
+msgstr "Zuerst wird der **Ausdruck rechts** berechnet."
 
 #: ../../source/processing/04_variables.md:73
 msgid "Then, the **result** is stored in the variable on the left."
-msgstr ""
+msgstr "Dann wird das **Ergebnis** in der Variablen links gespeichert."
 
 #: ../../source/processing/04_variables.md:75
 msgid "After this code:"
-msgstr ""
+msgstr "Nach diesem Code:"
 
 #: ../../source/processing/04_variables.md:83
 msgid "`a` has the value `3`"
-msgstr ""
+msgstr "`a` hat den Wert `3`"
 
 #: ../../source/processing/04_variables.md:84
 msgid "`b` has the value `4`"
-msgstr ""
+msgstr "`b` hat den Wert `4`"
 
 #: ../../source/processing/04_variables.md:85
 msgid "`c` has the value `7`"
-msgstr ""
+msgstr "`c` hat den Wert `7`"
 
 #: ../../source/processing/04_variables.md:87
 msgid ""
 "You can also update object attributes, like moving a circle left or right"
 " using the keyboard:"
-msgstr ""
+msgstr "Du kannst auch Attribute von Objekten verändern, zum Beispiel einen Kreis mit der Tastatur nach links oder rechts bewegen:"
 
 #: ../../source/processing/04_variables.md:106
 msgid "The line `circle.x = circle.x + 1` means:"
-msgstr ""
+msgstr "Die Zeile `circle.x = circle.x + 1` bedeutet:"
 
 #: ../../source/processing/04_variables.md:108
 msgid "Compute `circle.x + 1`"
-msgstr ""
+msgstr "Berechne `circle.x + 1`"
 
 #: ../../source/processing/04_variables.md:109
 msgid "Store the result back into `circle.x`"
-msgstr ""
+msgstr "Schreibe das Ergebnis zurück in `circle.x`"
 
 #: ../../source/processing/04_variables.md:111
 msgid ""
 "**Note**: `=` does not mean mathematical equality. Instead, the right-"
 "hand expression is evaluated and the result is **assigned** to the left-"
 "hand side."
-msgstr ""
+msgstr "**Hinweis**: `=` bedeutet nicht „ist gleich“ im mathematischen Sinn. Der Ausdruck rechts wird berechnet und das Ergebnis der linken Seite **zugewiesen**."
 
 #: ../../source/processing/04_variables.md:115
 msgid ""
 "Some programming languages use a different symbol to avoid confusion for "
 "beginners."
-msgstr ""
+msgstr "Manche Programmiersprachen benutzen dafür ein anderes Zeichen, damit Anfänger nicht durcheinanderkommen."
 
 #: ../../source/processing/04_variables.md:119
 msgid "Usage"
-msgstr ""
+msgstr "Verwendung"
 
 #: ../../source/processing/04_variables.md:121
 msgid ""
 "You can use variables wherever you would use a number or string — as long"
 " as the **data type** is correct:"
-msgstr ""
+msgstr "Du kannst Variablen überall einsetzen, wo eine Zahl oder ein Text stehen könnte – solange der **Datentyp** passt:"
 
 #: ../../source/processing/04_variables.md:129
 msgid "This works because `(a, b)` is a tuple — exactly what `Line` expects."
-msgstr ""
+msgstr "Das funktioniert, weil `(a, b)` ein Tupel ist – genau das, was `Line` erwartet."
 
 #: ../../source/processing/04_variables.md:131
 msgid "But this will raise an error:"
-msgstr ""
+msgstr "Das dagegen führt zu einem Fehler:"
 
 #: ../../source/processing/04_variables.md:139
 msgid ""
 "`Line` expects a tuple as the first argument, but `a` is an integer. The "
 "error will be:"
-msgstr ""
+msgstr "`Line` erwartet als erstes Argument ein Tupel, `a` ist aber eine ganze Zahl. Die Fehlermeldung lautet:"
 
 #: ../../source/processing/04_variables.md:146
 msgid "Reading error messages often helps identify mistakes."
-msgstr ""
+msgstr "Fehlermeldungen zu lesen hilft oft, den Fehler zu finden."
 
 #: ../../source/processing/04_variables.md:150
 msgid "Scope"
-msgstr ""
+msgstr "Gültigkeitsbereich"
 
 #: ../../source/processing/04_variables.md:152
 msgid ""
 "In larger programs — especially when working in teams — variable names "
 "and their **scope** are important to prevent conflicts."
-msgstr ""
+msgstr "In größeren Programmen – besonders in Teamarbeit – sind Variablennamen und ihr **Gültigkeitsbereich** wichtig, damit sich nichts in die Quere kommt."
 
 #: ../../source/processing/04_variables.md:154
 msgid "A variable has different **scopes** depending on where it's defined:"
-msgstr ""
+msgstr "Je nachdem, wo eine Variable steht, hat sie einen anderen **Gültigkeitsbereich**:"
 
 #: ../../source/processing/04_variables.md:156
 msgid ""
 "A variable **inside** a function has **local scope** — it's only visible "
 "within that function."
-msgstr ""
+msgstr "Eine Variable **innerhalb** einer Funktion ist **lokal** – sie ist nur in dieser Funktion sichtbar."
 
 #: ../../source/processing/04_variables.md:157
 msgid ""
 "A variable **outside** any function is **global** — visible throughout "
 "the program."
-msgstr ""
+msgstr "Eine Variable **außerhalb** aller Funktionen ist **global** – sie ist im ganzen Programm sichtbar."
 
 #: ../../source/processing/04_variables.md:159
 msgid ""
 "⚠️ **Important**: If you want to *modify* a global variable inside a "
 "function, you must use the `global` keyword."
-msgstr ""
+msgstr "⚠️ **Wichtig**: Um eine globale Variable in einer Funktion zu *verändern*, brauchst du das Schlüsselwort `global`."
 
 #: ../../source/processing/04_variables.md:161
 msgid "This works:"
-msgstr ""
+msgstr "So funktioniert es:"
 
 #: ../../source/processing/04_variables.md:176
 msgid "Output: `3`"
-msgstr ""
+msgstr "Ausgabe: `3`"
 
 #: ../../source/processing/04_variables.md:180
 msgid "But this does NOT work:"
-msgstr ""
+msgstr "So funktioniert es aber NICHT:"
 
 #: ../../source/processing/04_variables.md:196
 msgid ""
 "This causes an error because `a` is treated as a local variable, but "
 "hasn’t been initialized yet."
-msgstr ""
+msgstr "Das führt zu einem Fehler, weil `a` hier als lokale Variable gilt, aber noch keinen Wert hat."
 
 #: ../../source/processing/04_variables.md:200
 msgid "This works again using `global`:"
-msgstr ""
+msgstr "Mit `global` funktioniert es wieder:"
 
 #~ msgid ""
 #~ "Ein `Wert` ist etwas, dass im "

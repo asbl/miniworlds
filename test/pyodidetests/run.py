@@ -31,6 +31,11 @@ HERE = Path(__file__).resolve().parent
 # Override with MINIWORLDS_PYMUNK_SPEC, e.g. for offline runs.
 PYMUNK_SPEC = os.environ.get("MINIWORLDS_PYMUNK_SPEC", "pymunk==7.4.0")
 
+# miniworlds-data is published on PyPI; installing it by name proves that the
+# PyPI wheel loads and runs under Pyodide (the editor precaches the same pin).
+# Override with MINIWORLDS_DATA_SPEC, e.g. for offline runs.
+DATA_SPEC = os.environ.get("MINIWORLDS_DATA_SPEC", "miniworlds-data==0.1.0")
+
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
@@ -286,17 +291,21 @@ def main() -> int:
         wheel_name = build_wheel(temp)
         build_student_project(temp)
         # The performance suite measures core miniworlds only, so it runs
-        # without the physics stack; the regular suite covers PhysicsWorld.
+        # without the physics and data stacks; the regular suite covers
+        # PhysicsWorld and miniworlds-data from PyPI.
         extra_wheels = []
         pymunk_spec = ""
+        data_spec = ""
         if not args.performance:
             extra_wheels = [build_physics_wheel(temp)]
             pymunk_spec = PYMUNK_SPEC
+            data_spec = DATA_SPEC
         runner_html = (HERE / "runner.html").read_text(encoding="utf-8")
         (temp / "runner.html").write_text(
             runner_html.replace("__MINIWORLDS_WHEEL__", wheel_name)
             .replace("__EXTRA_WHEELS__", json.dumps(extra_wheels))
-            .replace("__PYMUNK_SPEC__", pymunk_spec),
+            .replace("__PYMUNK_SPEC__", pymunk_spec)
+            .replace("__DATA_SPEC__", data_spec),
             encoding="utf-8",
         )
 

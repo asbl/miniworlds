@@ -1,6 +1,8 @@
 import asyncio
 import os
+import sys
 import unittest
+from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 import pygame
@@ -191,6 +193,112 @@ class TestPlatformFramePacing(unittest.TestCase):
             adapter.set_video_driver("x11")
 
         display.quit.assert_not_called()
+
+
+class TestPlatformResizeHandler(unittest.TestCase):
+    def test_resize_handler_is_noop_on_desktop(self):
+        adapter = PlatformAdapter()
+        adapter.is_web = lambda: False
+
+        adapter.install_resize_handler(lambda: None)
+
+        self.assertIsNone(adapter._resize_proxy)
+
+    def test_resize_handler_registers_and_removes_in_browser(self):
+        listeners = {}
+        window = SimpleNamespace(
+            addEventListener=lambda name, proxy: listeners.setdefault(name, proxy),
+            removeEventListener=lambda name, proxy: listeners.pop(name, None),
+        )
+        fake_js = SimpleNamespace(window=window)
+        fake_ffi = SimpleNamespace(create_proxy=lambda function: function)
+        adapter = PlatformAdapter()
+        adapter.is_web = lambda: True
+        calls = []
+
+        with patch.dict(sys.modules, {"pyodide": SimpleNamespace(), "pyodide.ffi": fake_ffi, "js": fake_js}):
+            adapter.install_resize_handler(lambda: calls.append(1))
+            self.assertIn("resize", listeners)
+            listeners["resize"](None)
+            self.assertEqual(calls, [1])
+
+            adapter.remove_resize_handler()
+
+        self.assertNotIn("resize", listeners)
+        self.assertIsNone(adapter._resize_proxy)
+
+
+class TestPlatformCanvasScaling(unittest.TestCase):
+    def _make_web_adapter(self, js_module):
+        adapter = PlatformAdapter()
+        adapter.is_web = lambda: True
+        return adapter, js_module
+
+    @staticmethod
+    def _fake_js(inner_size=(1280, 720), with_module_canvas=False):
+        canvas = SimpleNamespace(style=SimpleNamespace(width="", height=""))
+        document = SimpleNamespace(
+            getElementById=lambda element_id: canvas if element_id == "canvas" else None,
+            querySelector=lambda selector: canvas if selector == "canvas" else None,
+        )
+        module_canvas = None
+        if with_module_canvas:
+            module_canvas = SimpleNamespace(style=SimpleNamespace(width="", height=""))
+        module = SimpleNamespace(canvas=module_canvas) if with_module_canvas else None
+        window = SimpleNamespace(innerWidth=inner_size[0], innerHeight=inner_size[1])
+        return SimpleNamespace(window=window, document=document, Module=module), canvas
+
+    def test_canvas_css_size_is_noop_on_desktop(self):
+        adapter = PlatformAdapter()
+        adapter.is_web = lambda: False
+        fake_js, canvas = self._fake_js()
+
+        with patch.dict(sys.modules, {"js": fake_js}):
+            adapter.set_canvas_css_size(800, 600)
+            self.assertEqual(adapter.get_window_inner_size(), (0, 0))
+
+        self.assertEqual(canvas.style.width, "")
+        self.assertEqual(canvas.style.height, "")
+
+    def test_window_inner_size_reads_browser_window(self):
+        fake_js, _ = self._fake_js(inner_size=(1024, 768))
+        adapter, _ = self._make_web_adapter(fake_js)
+
+        with patch.dict(sys.modules, {"js": fake_js}):
+            self.assertEqual(adapter.get_window_inner_size(), (1024, 768))
+
+    def test_window_inner_size_is_zero_without_dom(self):
+        # e.g. inside a web worker: no window/document globals
+        fake_js = SimpleNamespace()
+        adapter, _ = self._make_web_adapter(fake_js)
+
+        with patch.dict(sys.modules, {"js": fake_js}):
+            self.assertEqual(adapter.get_window_inner_size(), (0, 0))
+            adapter.set_canvas_css_size(800, 600)  # must not raise
+
+    def test_set_canvas_css_size_sets_and_resets_style(self):
+        fake_js, canvas = self._fake_js()
+        adapter, _ = self._make_web_adapter(fake_js)
+
+        with patch.dict(sys.modules, {"js": fake_js}):
+            adapter.set_canvas_css_size(1024, 768)
+            self.assertEqual(canvas.style.width, "1024px")
+            self.assertEqual(canvas.style.height, "768px")
+
+            adapter.set_canvas_css_size(None, None)
+            self.assertEqual(canvas.style.width, "")
+            self.assertEqual(canvas.style.height, "")
+
+    def test_canvas_resolution_prefers_the_sdl_module_canvas(self):
+        fake_js, page_canvas = self._fake_js(with_module_canvas=True)
+        module_canvas = fake_js.Module.canvas
+        adapter, _ = self._make_web_adapter(fake_js)
+
+        with patch.dict(sys.modules, {"js": fake_js}):
+            adapter.set_canvas_css_size(640, 480)
+
+        self.assertEqual(module_canvas.style.width, "640px")
+        self.assertEqual(page_canvas.style.width, "")
 
 
 if __name__ == "__main__":

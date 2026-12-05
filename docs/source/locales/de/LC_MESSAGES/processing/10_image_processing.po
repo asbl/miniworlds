@@ -22,75 +22,74 @@ msgstr ""
 #: ../../source/processing/10_image_processing.md:1
 #: ../../source/processing/10_image_processing.md:113
 msgid "Image Processing"
-msgstr ""
+msgstr "Bildverarbeitung"
 
 #: ../../source/processing/10_image_processing.md:3
 msgid "What Are Images"
-msgstr ""
+msgstr "Was Bilder sind"
 
 #: ../../source/processing/10_image_processing.md:5
 msgid "Images consist of tiny pixels, each with a specific color."
-msgstr ""
+msgstr "Bilder bestehen aus winzigen Pixeln, jedes mit einer bestimmten Farbe."
 
 #: ../../source/processing/10_image_processing.md:7
 msgid ""
 "Image processing means changing and manipulating these pixels based on "
 "certain criteria."
-msgstr ""
+msgstr "Bildverarbeitung heißt, diese Pixel nach bestimmten Regeln zu verändern."
 
 #: ../../source/processing/10_image_processing.md:9
 msgid ""
 "To do this, we use `arrays`, which are a special form of lists (arrays "
 "have fixed sizes)."
-msgstr ""
+msgstr "Dafür nutzen wir `arrays`, eine besondere Form von Listen (Arrays haben eine feste Größe)."
 
 #: ../../source/processing/10_image_processing.md:11
 msgid "Loading the Background"
-msgstr ""
+msgstr "Den Hintergrund laden"
 
 #: ../../source/processing/10_image_processing.md:13
 msgid "In miniworlds, we can load the background using:"
-msgstr ""
+msgstr "In miniworlds lädst du den Hintergrund so:"
 
 #: ../../source/processing/10_image_processing.md:28
 msgid "The result is a nested, two-dimensional array:"
-msgstr ""
+msgstr "Das Ergebnis ist ein verschachteltes, zweidimensionales Array:"
 
 #: ../../source/processing/10_image_processing.md:30
 msgid ""
 "Each innermost list represents a 3-tuple of color values, e.g., \\[150, "
 "150, 150], describing the red, green, and blue components. Each component"
 " ranges from 0 to 255."
-msgstr ""
+msgstr "Jede innerste Liste ist ein 3-Tupel aus Farbwerten, zum Beispiel \\[150, 150, 150], mit Rot-, Grün- und Blau-Anteil. Jeder Anteil liegt zwischen 0 und 255."
 
 #: ../../source/processing/10_image_processing.md:32
 msgid "The image array consists of:"
-msgstr ""
+msgstr "Das Bild-Array besteht aus:"
 
 #: ../../source/processing/10_image_processing.md:34
 msgid "A list of columns"
-msgstr ""
+msgstr "einer Liste von Spalten"
 
 #: ../../source/processing/10_image_processing.md:35
 msgid "Each column contains a row for each pixel with a color value"
-msgstr ""
+msgstr "jede Spalte enthält je einen Eintrag pro Pixel mit einem Farbwert"
 
 #: ../../source/processing/10_image_processing.md:37
 msgid "Modifying the Background"
-msgstr ""
+msgstr "Den Hintergrund verändern"
 
 #: ../../source/processing/10_image_processing.md:160
-#, fuzzy
 msgid "Image Processing II (with Functions)"
-msgstr "Bildbearbeitung II (mit Funktionen)"
+msgstr "Bildverarbeitung II (mit Funktionen)"
 
 #: ../../source/processing/10_image_processing.md:162
 msgid "Brightness"
-msgstr ""
+msgstr "Helligkeit"
 
 #: ../../source/processing/10_image_processing.md:198
 msgid "Edge Detection"
-msgstr ""
+msgstr "Kantenerkennung"
 
 #~ msgid "Bildbearbeitung"
 #~ msgstr "Bildbearbeitung"
