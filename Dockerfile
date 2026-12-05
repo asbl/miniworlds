@@ -34,6 +34,9 @@ RUN pip install -e /app/source
 COPY test ./test
 COPY pytest.ini ./pytest.ini
 
+# Sphinx extensions that the tests import (the docs build itself stays out of the image)
+COPY docs/source/_ext/api_anchors.py ./docs/source/_ext/
+
 # Give full write permissions to /app (fixes PytestCacheWarning)
 RUN chmod -R 777 /app
 
