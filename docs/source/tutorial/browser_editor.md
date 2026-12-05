@@ -6,6 +6,10 @@ browser:
 
 <https://editor.opencoding.de/>
 
+No detours: [start the crab template](https://editor.opencoding.de/?template=krabbe&lang=en)
+puts a finished little game in front of you — play it, change it, and watch
+what the code does.
+
 ```{note}
 The editor is a separate project with its own documentation
 ([asbl/miniworlds-editor](https://github.com/asbl/miniworlds-editor)). This page
@@ -86,6 +90,8 @@ where an object was expected.
   link that jumps to the line.
 * **Copy report** copies versions, file list, start file and console as text,
   ready to send to your teacher.
+* The hint under an error links to the manual, where the same message is
+  explained in full: [Reading error messages](errors.md).
 
 ## Look things up without leaving the editor
 
@@ -123,9 +129,23 @@ files in an old encoding where umlauts break.
 
 If your teacher opens the editor inside a learning platform (for example
 Moodle), you will see a **Hand in** button; it hands in all files of your
-project. Links from the course page open a prepared project or template, so you
-start at the right place. Saving projects in class and administering them is an
-optional service, separate from the editor.
+project. Saving projects in class and administering them is an optional
+service, separate from the editor.
+
+Links from a course page open a prepared project or template, so you start at
+the right place instead of at the empty editor. The address says what to open:
+
+| Link | Opens |
+| --- | --- |
+| `?template=krabbe` | a template that comes with the editor |
+| `?zip=https://…/project.zip` | a project ZIP from any web address |
+| `&name=My Project` | the name of the new project |
+| `&lang=de` | the language of the editor (`de` or `en`) |
+
+The templates are `krabbe`, `sammler`, `pong`, `weltraum`, `huepfer` and
+`schlange`. Example: `https://editor.opencoding.de/?template=pong&lang=en`. The
+same link opens the same project again instead of making a copy, so a course
+page can point to one task for weeks.
 
 ## Limits
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 4.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 11:04+0100\n"
+"POT-Creation-Date: 2026-12-05 21:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -31,11 +31,11 @@ msgstr ""
 msgid "These chapters are freely available:"
 msgstr ""
 
-#: ../../source/tutorial/index.md:7 ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:7 ../../source/tutorial/index.md:32
 msgid "Chapter"
 msgstr ""
 
-#: ../../source/tutorial/index.md:7 ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:7 ../../source/tutorial/index.md:32
 msgid "Topic"
 msgstr ""
 
@@ -50,137 +50,145 @@ msgid ""
 msgstr ""
 
 #: ../../source/tutorial/index.md:9
+msgid "[Reading error messages](errors.md)"
+msgstr ""
+
+#: ../../source/tutorial/index.md:10
+msgid "What a traceback means, one section per kind of error"
+msgstr ""
+
+#: ../../source/tutorial/index.md:10
 msgid "[Concepts and first steps](../concepts/concept_imports.md)"
 msgstr ""
 
-#: ../../source/tutorial/index.md:10
+#: ../../source/tutorial/index.md:11
 msgid "Imports, loops, functions, `self`"
 msgstr ""
 
-#: ../../source/tutorial/index.md:10
+#: ../../source/tutorial/index.md:11
 msgid "[Drawing with Processing](../processing/01_first_steps_drawing.md)"
 msgstr ""
 
-#: ../../source/tutorial/index.md:11
+#: ../../source/tutorial/index.md:12
 msgid "Shapes, colours, variables, movement, lists, image processing"
 msgstr ""
 
-#: ../../source/tutorial/index.md:11
+#: ../../source/tutorial/index.md:12
 msgid "[Hex worlds](hex_world.md)"
 msgstr ""
 
-#: ../../source/tutorial/index.md:12
+#: ../../source/tutorial/index.md:13
 msgid "Hexagonal worlds for board games such as Catan"
 msgstr ""
 
-#: ../../source/tutorial/index.md:12
+#: ../../source/tutorial/index.md:13
 msgid "[API reference: World](../api/world.md)"
 msgstr ""
 
-#: ../../source/tutorial/index.md:13
+#: ../../source/tutorial/index.md:14
 msgid "Every property and method of a world"
 msgstr ""
 
-#: ../../source/tutorial/index.md:15
+#: ../../source/tutorial/index.md:16
 msgid ""
 "Complete, runnable programs live in the examples collection "
 "[miniworlds_examples](https://github.com/asbl/miniworlds_examples)."
 msgstr ""
 
-#: ../../source/tutorial/index.md:18
+#: ../../source/tutorial/index.md:19
 msgid "Hex worlds"
 msgstr ""
 
-#: ../../source/tutorial/index.md:20
+#: ../../source/tutorial/index.md:21
 msgid ""
 "A step-by-step tutorial for hexagonal worlds (for board games such as "
 "Catan) is here: [Tutorial: Hex Worlds](hex_world.md)."
 msgstr ""
 
-#: ../../source/tutorial/index.md:23
+#: ../../source/tutorial/index.md:24
 msgid "Interactive course (Objects First)"
 msgstr ""
 
-#: ../../source/tutorial/index.md:25
+#: ../../source/tutorial/index.md:26
 msgid ""
 "The interactive course \"Objects First\" lives outside this documentation"
 " in the course folder `courses/miniworlds_examples` of the tool `course-"
 "sync`. It is only reachable with access to that repository."
 msgstr ""
 
-#: ../../source/tutorial/index.md:29
+#: ../../source/tutorial/index.md:30
 msgid "Course contents:"
 msgstr ""
 
-#: ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:32
 msgid "001"
 msgstr ""
 
-#: ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:32
 msgid "Installation"
 msgstr ""
 
-#: ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:32
 msgid "002"
 msgstr ""
 
-#: ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:32
 msgid "The first world"
 msgstr ""
 
-#: ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:32
 msgid "003"
 msgstr ""
 
-#: ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:32
 msgid "Actors"
 msgstr ""
 
-#: ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:32
 msgid "004"
 msgstr ""
 
-#: ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:32
 msgid "Movement"
 msgstr ""
 
-#: ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:32
 msgid "005"
 msgstr ""
 
-#: ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:32
 msgid "Collisions"
 msgstr ""
 
-#: ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:32
 msgid "006"
 msgstr ""
 
-#: ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:32
 msgid "Events"
 msgstr ""
 
-#: ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:32
 msgid "007"
 msgstr ""
 
-#: ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:32
 msgid "Advanced topics"
 msgstr ""
 
-#: ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:32
 msgid "008"
 msgstr ""
 
-#: ../../source/tutorial/index.md:31
+#: ../../source/tutorial/index.md:32
 msgid "Tiled worlds"
 msgstr ""
 
-#: ../../source/tutorial/index.md:42
+#: ../../source/tutorial/index.md:43
 msgid "Local preview"
 msgstr ""
 
-#: ../../source/tutorial/index.md:49
+#: ../../source/tutorial/index.md:50
 msgid "After that the preview is reachable at <http://127.0.0.1:8765/>."
 msgstr ""
 
@@ -289,3 +297,4 @@ msgstr ""
 
 #~ msgid "Danach ist die Vorschau unter <http://127.0.0.1:8765/> erreichbar."
 #~ msgstr ""
+

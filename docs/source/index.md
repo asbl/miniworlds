@@ -10,6 +10,7 @@ Creating your first games with **miniworlds** is simple and fun.
 | I want to ... | Start here |
 | --- | --- |
 | write and run my first program, without installing anything | [First steps in the browser editor](tutorial/browser_editor.md) |
+| understand an error message | [Reading error messages](tutorial/errors.md) |
 | learn the basics: imports, loops, functions, `self` | [Concepts](concepts/concept_imports.md) |
 | draw shapes, colours and movement | [Drawing with miniworlds](processing/01_first_steps_drawing.md) |
 | learn tiles and hex boards | [Hex worlds](tutorial/hex_world.md) |
@@ -416,6 +417,7 @@ maxdepth: 1
 hidden: true
 ---
 tutorial/browser_editor
+tutorial/errors
 tutorial/index
 tutorial/hex_world
 processing/index

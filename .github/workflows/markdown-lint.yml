@@ -45,4 +45,5 @@ jobs:
           docs/source/api/world.md \
           docs/source/tutorial/index.md \
           docs/source/tutorial/hex_world.md \
-          docs/source/tutorial/browser_editor.md
+          docs/source/tutorial/browser_editor.md \
+          docs/source/tutorial/errors.md

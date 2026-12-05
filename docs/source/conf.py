@@ -29,6 +29,7 @@ sys.path.insert(0, os.path.abspath('../../libraries/miniworlds_turtle/source'))
 sys.path.insert(0, os.path.abspath('_ext'))
 
 from api_anchors import write as write_api_anchors  # noqa: E402
+from help_topics import write as write_help_topics  # noqa: E402
 
 # -- Project information -----------------------------------------------------
 
@@ -92,6 +93,7 @@ myst_enable_extensions = [
     "substitution",
     "tasklist",
     "attrs_inline",
+    "attrs_block",
 ]
 
 autodoc_default_options = {
@@ -327,12 +329,15 @@ def _skip_internal_member(app, what, name, obj, skip, options):
 # build writes `api_anchors.json` next to the pages: one entry per documented
 # engine object, `<page>#<anchor>` relative to the language root. See
 # `_ext/api_anchors.py` and "Documentation for pupils" in DEVELOP.md.
-def _write_api_anchors(app, exception):
-    if exception is not None or app.builder.format != 'html':
+def _write_editor_indexes(app, exception):
+    if exception is not None or app.builder.name != 'html':
         return
-    write_api_anchors(app.builder.outdir)
+    # Sphinx can leave the HTML of deleted source documents in incremental builds.
+    pages = [app.builder.get_target_uri(name) for name in app.env.found_docs]
+    write_api_anchors(app.builder.outdir, pages)
+    write_help_topics(app.builder.outdir, pages)
 
 
 def setup(app):
     app.connect("autodoc-skip-member", _skip_internal_member)
-    app.connect("build-finished", _write_api_anchors)
+    app.connect("build-finished", _write_editor_indexes)

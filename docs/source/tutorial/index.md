@@ -7,6 +7,7 @@ These chapters are freely available:
 | Chapter | Topic |
 | --- | --- |
 | [First steps in the browser editor](browser_editor.md) | Programming without installing anything: start, try things out, understand errors |
+| [Reading error messages](errors.md) | What a traceback means, one section per kind of error |
 | [Concepts and first steps](../concepts/concept_imports.md) | Imports, loops, functions, `self` |
 | [Drawing with Processing](../processing/01_first_steps_drawing.md) | Shapes, colours, variables, movement, lists, image processing |
 | [Hex worlds](hex_world.md) | Hexagonal worlds for board games such as Catan |

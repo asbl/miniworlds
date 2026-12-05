@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:42+0100\n"
+"POT-Creation-Date: 2026-12-05 20:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -63,9 +63,9 @@ msgstr ""
 
 #: ../../source/api/world.md:20
 msgid ""
-"For interactive IDE calls, see [Experimentieren aus einer "
-"IDE](experiment.md) for `pause()`, `invoke()`, `refresh()`, `resume()`, "
-"and versioned object handles."
+"For interactive IDE calls, see [Experimenting from an IDE](experiment.md)"
+" for `pause()`, `invoke()`, `refresh()`, `resume()`, and versioned object"
+" handles."
 msgstr ""
 
 #: ../../source/api/world.md:23
@@ -802,3 +802,11 @@ msgstr ""
 #~ "\\\\\\[\\:py\\:class\\:\\`float\\`\\, "
 #~ "\\:py\\:class\\:\\`float\\`\\]\\]`"
 #~ msgstr ""
+
+#~ msgid ""
+#~ "For interactive IDE calls, see "
+#~ "[Experimentieren aus einer IDE](experiment.md) "
+#~ "for `pause()`, `invoke()`, `refresh()`, "
+#~ "`resume()`, and versioned object handles."
+#~ msgstr ""
+

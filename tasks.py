@@ -31,6 +31,7 @@ Legacy flat task names stay available as compatibility aliases while the
 grouped interface becomes the documented surface.
 """
 
+import importlib.util
 import json
 import os
 import re
@@ -77,6 +78,7 @@ DOCS_PRIORITY_API_PAGES = (
 # translation shows up before it reaches the German documentation.
 DOCS_STUDENT_PAGES = (
     "tutorial/browser_editor",
+    "tutorial/errors",
     "tutorial/hex_world",
     "tutorial/index",
     "processing/index",
@@ -91,6 +93,11 @@ DOCS_STUDENT_PAGES = (
     "processing/09_lists",
     "processing/10_image_processing",
 )
+# Scope of the translation gate: the priority API pages, the tutorials and the
+# drawing course. The pages under ``libraries/`` are English-only on purpose;
+# their German catalogs are not maintained (875 of 877 messages are untranslated
+# as of 2026-12), so gating them would fail every push or force a translation of
+# all of them. Widen this list only together with those translations.
 DOCS_TRANSLATED_PAGES = tuple(f"api/{page}" for page in DOCS_PRIORITY_API_PAGES) + DOCS_STUDENT_PAGES
 DOCS_DE_API_FORBIDDEN_TEXT = (
     "Add multiple image sources",
@@ -1166,9 +1173,29 @@ def _catalog_problems(po_path: Path) -> list[str]:
     return problems
 
 
+def _editor_index_problems(html_root: Path) -> list[str]:
+    """Check the two indexes the browser editor reads against the pages next to them.
+
+    They are written during the build by the extensions in ``docs/source/_ext``:
+    ``api_anchors.py`` maps every documented engine object, ``help_topics.py``
+    every section of the error page. This compares each file with a fresh scan
+    of the same pages, so a broken hook, a stale build or a renamed page fails
+    ``docs.check`` instead of reaching the editor as a dead link.
+    """
+    problems = []
+    for name in ("api_anchors", "help_topics"):
+        spec = importlib.util.spec_from_file_location(
+            name, Path(REPO_ROOT) / "docs" / "source" / "_ext" / f"{name}.py"
+        )
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        problems.extend(module.problems(html_root))
+    return problems
+
+
 @task(name="check")
 def docs_check(c):
-    """Check the built German documentation and the catalogs it renders."""
+    """Check the built documentation, the catalogs it renders and the anchor index."""
     del c
 
     problems = []
@@ -1190,8 +1217,18 @@ def docs_check(c):
                 + ", ".join(matches)
             )
 
+    html_root = Path("docs") / "build" / "html"
+    index_problems = _editor_index_problems(html_root / "de") + _editor_index_problems(html_root / "en")
+    problems.extend(index_problems)
+    if not index_problems:
+        for name in ("api_anchors.json", "help_topics.json"):
+            de = json.loads((html_root / "de" / name).read_text(encoding="utf-8"))
+            en = json.loads((html_root / "en" / name).read_text(encoding="utf-8"))
+            if de != en:
+                problems.append(f"German and English {name} differ; the editor shares one index")
+
     if problems:
-        raise Exit("German documentation check failed: " + "; ".join(problems))
+        raise Exit("Documentation check failed: " + "; ".join(problems))
 
 
 @task(name="l10n-check")

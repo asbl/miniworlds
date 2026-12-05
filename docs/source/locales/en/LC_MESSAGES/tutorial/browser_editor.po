@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 4.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:54+0100\n"
+"POT-Creation-Date: 2026-12-05 22:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -34,7 +34,15 @@ msgstr ""
 msgid "<https://editor.opencoding.de/>"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:10
+#: ../../source/tutorial/browser_editor.md:9
+msgid ""
+"No detours: [start the crab "
+"template](https://editor.opencoding.de/?template=krabbe&lang=en) puts a "
+"finished little game in front of you — play it, change it, and watch what"
+" the code does."
+msgstr ""
+
+#: ../../source/tutorial/browser_editor.md:14
 msgid ""
 "The editor is a separate project with its own documentation ([asbl"
 "/miniworlds-editor](https://github.com/asbl/miniworlds-editor)). This "
@@ -42,136 +50,136 @@ msgid ""
 "are the same as in the rest of this manual."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:16
+#: ../../source/tutorial/browser_editor.md:20
 msgid "Choose how to start"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:18
+#: ../../source/tutorial/browser_editor.md:22
 msgid ""
 "When you open the editor for the first time, a card asks what you want to"
 " start with:"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:21
+#: ../../source/tutorial/browser_editor.md:25
 msgid ""
 "**My own world** – a small example with one figure that moves, ready to "
 "change."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:23
+#: ../../source/tutorial/browser_editor.md:27
 msgid ""
 "**Import project …** – bring your own program along: a folder, a ZIP "
 "file, or single Python files."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:25
+#: ../../source/tutorial/browser_editor.md:29
 msgid "**Start with a teacher code** – enter the code you got from your teacher."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:26
+#: ../../source/tutorial/browser_editor.md:30
 msgid ""
 "**Templates** – finished small games you can play first and then change, "
 "for example a crab, a snake, Pong or a collector game."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:29
+#: ../../source/tutorial/browser_editor.md:33
 msgid ""
 "The first start takes a moment: the editor loads Python, then miniworlds."
 " After that, the editor and the engine are cached, so starting the next "
 "program is fast."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:34
+#: ../../source/tutorial/browser_editor.md:38
 msgid ""
 "Some browsers cannot store projects permanently. If the editor says "
 "**Storage: memory only**, download your project as a ZIP file before you "
 "close the tab."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:39
+#: ../../source/tutorial/browser_editor.md:43
 msgid "The screen"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:41
+#: ../../source/tutorial/browser_editor.md:45
 msgid "Area"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:41
+#: ../../source/tutorial/browser_editor.md:45
 msgid "What it is for"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:41
+#: ../../source/tutorial/browser_editor.md:45
 msgid "**Files** (left)"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:43
+#: ../../source/tutorial/browser_editor.md:47
 msgid "your project files, `main.py` and everything else"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:43
+#: ../../source/tutorial/browser_editor.md:47
 msgid "**Classes**"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:44
+#: ../../source/tutorial/browser_editor.md:48
 msgid "a diagram of your classes; create figures and link images here"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:44
+#: ../../source/tutorial/browser_editor.md:48
 msgid "**Objects**"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:45
+#: ../../source/tutorial/browser_editor.md:49
 msgid "your figures and worlds, with \"React to …\" for events"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:45
+#: ../../source/tutorial/browser_editor.md:49
 msgid "**Reference**"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:46
+#: ../../source/tutorial/browser_editor.md:50
 msgid "miniworlds methods and properties, with search"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:46
+#: ../../source/tutorial/browser_editor.md:50
 msgid "**History**"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:47
+#: ../../source/tutorial/browser_editor.md:51
 msgid "earlier versions of your project, one click away"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:47
+#: ../../source/tutorial/browser_editor.md:51
 msgid "**Editor** (middle)"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:48
+#: ../../source/tutorial/browser_editor.md:52
 msgid "your Python code"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:48
+#: ../../source/tutorial/browser_editor.md:52
 msgid "**World** (right)"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:49
+#: ../../source/tutorial/browser_editor.md:53
 msgid "the running world, above the **Console**"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:51
+#: ../../source/tutorial/browser_editor.md:55
 msgid ""
 "The world has a switch between two modes: **Program** runs your program "
 "like a normal script, **Experiment** starts it paused so you can try "
 "things out step by step."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:55
+#: ../../source/tutorial/browser_editor.md:59
 msgid "Write and run"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:57
+#: ../../source/tutorial/browser_editor.md:61
 msgid "Write your program in `main.py` and press **Run**:"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:72
+#: ../../source/tutorial/browser_editor.md:76
 msgid ""
 "**Stop** ends the program, **Restart Python** loads the runtime from "
 "scratch when something got stuck. If your project has no `main.py`, the "
@@ -179,11 +187,11 @@ msgid ""
 "certain file."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:76
+#: ../../source/tutorial/browser_editor.md:80
 msgid "When something goes wrong"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:78
+#: ../../source/tutorial/browser_editor.md:82
 msgid ""
 "Errors are explained where they happen, not only printed. Under the "
 "marked line you get a card that says what Python means in plain words, "
@@ -191,33 +199,39 @@ msgid ""
 "or that a value is `None` where an object was expected."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:83
+#: ../../source/tutorial/browser_editor.md:87
 msgid "**Fix: “wrong” → “right”** suggests a correction for typos."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:84
+#: ../../source/tutorial/browser_editor.md:88
 msgid ""
 "**Back to the last version that ran** returns to the last state that "
 "worked."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:85
+#: ../../source/tutorial/browser_editor.md:89
 msgid ""
 "The **Console** shows your `print` output and every error; each error has"
 " a link that jumps to the line."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:87
+#: ../../source/tutorial/browser_editor.md:91
 msgid ""
 "**Copy report** copies versions, file list, start file and console as "
 "text, ready to send to your teacher."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:90
+#: ../../source/tutorial/browser_editor.md:93
+msgid ""
+"The hint under an error links to the manual, where the same message is "
+"explained in full: [Reading error messages](errors.md)."
+msgstr ""
+
+#: ../../source/tutorial/browser_editor.md:96
 msgid "Look things up without leaving the editor"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:92
+#: ../../source/tutorial/browser_editor.md:98
 msgid ""
 "The **Reference** tab lists the classes and their members, with search "
 "(for example `turn` or `move`). Click an entry to read its description; "
@@ -226,53 +240,53 @@ msgid ""
 "documentation."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:97
+#: ../../source/tutorial/browser_editor.md:103
 msgid ""
 "These helpers, the class diagram and the experiment mode need miniworlds "
 "4.4.0.15 or newer. With an older version the program still runs, but "
 "without these panels."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:101
+#: ../../source/tutorial/browser_editor.md:107
 msgid "Experiment: try things out without restarting"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:103
+#: ../../source/tutorial/browser_editor.md:109
 msgid ""
 "In **Experiment** mode the world starts paused and the program keeps "
 "running:"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:105
+#: ../../source/tutorial/browser_editor.md:111
 msgid ""
 "**Step** executes one frame, **Continue** lets the world run, **Pause** "
 "stops it again."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:107
+#: ../../source/tutorial/browser_editor.md:113
 msgid ""
 "**Speed** changes the pace, **Reset** starts over with the remembered "
 "start setup."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:109
+#: ../../source/tutorial/browser_editor.md:115
 msgid ""
 "Click a figure to see its values; right-click the world to create a new "
 "figure or to call a method of an existing one."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:111
+#: ../../source/tutorial/browser_editor.md:117
 msgid ""
 "**Save the world …** turns the current figures into Python code for "
 "`on_setup`, so a world you built by clicking becomes part of your "
 "program."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:114
+#: ../../source/tutorial/browser_editor.md:120
 msgid "Save, check, take it with you"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:116
+#: ../../source/tutorial/browser_editor.md:122
 msgid ""
 "Your project is stored automatically, but only in this browser on this "
 "device. **Download ZIP** gives you a file you can keep, hand in, or open "
@@ -281,62 +295,117 @@ msgid ""
 " the files, and Python files in an old encoding where umlauts break."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:122
+#: ../../source/tutorial/browser_editor.md:128
 msgid "In class"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:124
+#: ../../source/tutorial/browser_editor.md:130
 msgid ""
 "If your teacher opens the editor inside a learning platform (for example "
 "Moodle), you will see a **Hand in** button; it hands in all files of your"
-" project. Links from the course page open a prepared project or template,"
-" so you start at the right place. Saving projects in class and "
-"administering them is an optional service, separate from the editor."
+" project. Saving projects in class and administering them is an optional "
+"service, separate from the editor."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:130
+#: ../../source/tutorial/browser_editor.md:135
+msgid ""
+"Links from a course page open a prepared project or template, so you "
+"start at the right place instead of at the empty editor. The address says"
+" what to open:"
+msgstr ""
+
+#: ../../source/tutorial/browser_editor.md:138
+msgid "Link"
+msgstr ""
+
+#: ../../source/tutorial/browser_editor.md:138
+msgid "Opens"
+msgstr ""
+
+#: ../../source/tutorial/browser_editor.md:138
+msgid "`?template=krabbe`"
+msgstr ""
+
+#: ../../source/tutorial/browser_editor.md:140
+msgid "a template that comes with the editor"
+msgstr ""
+
+#: ../../source/tutorial/browser_editor.md:140
+msgid "`?zip=https://…/project.zip`"
+msgstr ""
+
+#: ../../source/tutorial/browser_editor.md:141
+msgid "a project ZIP from any web address"
+msgstr ""
+
+#: ../../source/tutorial/browser_editor.md:141
+msgid "`&name=My Project`"
+msgstr ""
+
+#: ../../source/tutorial/browser_editor.md:142
+msgid "the name of the new project"
+msgstr ""
+
+#: ../../source/tutorial/browser_editor.md:142
+msgid "`&lang=de`"
+msgstr ""
+
+#: ../../source/tutorial/browser_editor.md:143
+msgid "the language of the editor (`de` or `en`)"
+msgstr ""
+
+#: ../../source/tutorial/browser_editor.md:145
+msgid ""
+"The templates are `krabbe`, `sammler`, `pong`, `weltraum`, `huepfer` and "
+"`schlange`. Example: "
+"`https://editor.opencoding.de/?template=pong&lang=en`. The same link "
+"opens the same project again instead of making a copy, so a course page "
+"can point to one task for weeks."
+msgstr ""
+
+#: ../../source/tutorial/browser_editor.md:150
 msgid "Limits"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:132
+#: ../../source/tutorial/browser_editor.md:152
 msgid ""
 "Only packages that the browser runtime provides can be installed; "
 "packages with compiled C extensions usually are not available."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:134
+#: ../../source/tutorial/browser_editor.md:154
 msgid ""
 "Sound is not played in the browser. Your program keeps running, but "
 "without audio."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:136
+#: ../../source/tutorial/browser_editor.md:156
 msgid "A very large world runs more slowly in the browser than on your computer."
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:138
+#: ../../source/tutorial/browser_editor.md:158
 msgid "Where to continue"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:140
+#: ../../source/tutorial/browser_editor.md:160
 msgid ""
 "[Concepts and first steps](../concepts/concept_imports.md) – imports, "
 "loops, functions, `self`"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:142
+#: ../../source/tutorial/browser_editor.md:162
 msgid ""
 "[Drawing with miniworlds](../processing/01_first_steps_drawing.md) – "
 "shapes, colours, movement"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:144
+#: ../../source/tutorial/browser_editor.md:164
 msgid ""
 "[Guides](../patterns/01_drag_and_drop.md) – drag and drop, scrolling, "
 "game over, levels"
 msgstr ""
 
-#: ../../source/tutorial/browser_editor.md:146
+#: ../../source/tutorial/browser_editor.md:166
 msgid ""
 "[API reference: World](../api/world.md) and [Actor](../api/actor.md) – "
 "every property and method"
@@ -346,5 +415,19 @@ msgstr ""
 #~ "the figures and worlds your code "
 #~ "creates, with \"React to …\" for "
 #~ "events"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "If your teacher opens the editor "
+#~ "inside a learning platform (for example"
+#~ " Moodle), you will see a **Hand "
+#~ "in** button; it hands in all files"
+#~ " of your project. Links from the "
+#~ "course page open a prepared project "
+#~ "or template, so you start at the"
+#~ " right place. Saving projects in "
+#~ "class and administering them is an "
+#~ "optional service, separate from the "
+#~ "editor."
 #~ msgstr ""
 

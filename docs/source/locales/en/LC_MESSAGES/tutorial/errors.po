@@ -1,0 +1,380 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2015-2026, Andreas Siebel
+# This file is distributed under the same license as the miniworlds package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: miniworlds 4.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 21:41+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/tutorial/errors.md:1
+msgid "Reading error messages"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:3
+msgid ""
+"An error message looks long and unfriendly, but it is short once you know"
+" how to read it: Python says **where** it stopped and **what** it did not"
+" understand."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:15
+msgid "Read it from the bottom up:"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:17
+msgid ""
+"The **last line** names the error. Here: `AttributeError`, something "
+"about an attribute."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:19
+msgid ""
+"The line above it is the code that failed — `player.mov(3)` — with a "
+"marker under the part Python complains about."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:21
+msgid "The lines above that lead you to the file and line number."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:23
+msgid ""
+"The editor shows the same message with a sentence in plain words next to "
+"it. This page is the long version: what each kind of error means and what"
+" usually helps."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:28
+msgid "A word is not known"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:34
+msgid ""
+"The name does not exist — usually a typo in a word you used before, or "
+"the line that creates the name never ran. If Python suggests a name, it "
+"is often right."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:38
+msgid ""
+"An `UnboundLocalError` with the same shape means: the name exists, but "
+"**in this function** nothing was assigned to it before it was read. The "
+"assignment in the function makes the name local for the whole function; "
+"put it before the first line that reads it."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:44
+msgid "An object has no such attribute"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:50
+msgid ""
+"You called or read something that the object does not have: a typo in the"
+" method name, a misspelled property, or the wrong object. Look up the "
+"correct name in the [API reference](../api/actor.md) or use the tab "
+"completion in the editor."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:55
+msgid ""
+"If the message says `'NoneType' object has no attribute …`, the object is"
+" **None** — the thing you wanted is missing, for example because a "
+"`find_*` call found nothing, or a function returned nothing and you kept "
+"its result."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:60
+msgid "A method without `self`"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:66
+msgid ""
+"Calling `Actor.move()` directly leaves `self` empty. Use `player.move(2)`, where `player` is the figure you want to "
+"move. Python passes that figure as `self`. If you define your own method for a figure, put `self` first in its "
+"parameter list so the method can access that figure."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:73
+msgid "Indentation"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:80
+msgid ""
+"After a colon the next line has to be indented — four spaces, everywhere "
+"the same amount. The first message means the block is missing, the second"
+" one means a line is further right than the lines around it. Mixed spaces"
+" and tabs count as an indentation error as well; the editor converts tabs"
+" to four spaces."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:86
+msgid "Python does not understand the line"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:92
+msgid ""
+"Something in the line breaks Python's rules; the marker points at the "
+"place. Check the line and the line **before** it:"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:95
+msgid ""
+"a colon missing at the end of the line (after `if`, `else`, `for`, "
+"`while`, `def`, `class`),"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:97
+msgid "a bracket that is opened but never closed, or the wrong kind of bracket,"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:98
+msgid "a quotation mark that is opened but never closed,"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:99
+msgid "a comma missing between two values,"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:100
+msgid "`=` where `==` belongs: `=` assigns, `==` compares."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:103
+msgid "Wrong type, wrong number of arguments"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:111
+msgid ""
+"The value has the wrong type for what you do with it. Text and numbers do"
+" not mix: use `str(number)` to put a number into text, `int(text)` to "
+"read a number from a text. A colour is a tuple `(255, 0, 0)`, a position "
+"too."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:115
+msgid ""
+"The second shape of this error is about the **call**: you gave more "
+"arguments than the method has parameters. Look at the signature in the "
+"API reference; for methods of a class, `self` is already taken care of."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:120
+msgid "Outside the list"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:126
+msgid ""
+"The position does not exist. Counting starts at `0`, so a list with three"
+" elements has the positions `0`, `1`, `2` — the last one is `len(list) - "
+"1`. The most common cause is an empty list, or a loop that runs one step "
+"too far (`for i in range(len(list) + 1)`)."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:132
+msgid "The key is missing"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:138
+msgid ""
+"A dictionary has no entry with this key — a typo, or the key was never "
+"stored. Check first instead of guessing:"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:147
+msgid "Dividing by zero"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:153
+msgid ""
+"The divisor is `0`. This rarely happens with a number you typed, but "
+"often with a value you calculated: a counter that is still `0`, a length,"
+" a difference. Guard the calculation:"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:163
+msgid "A text that is not a number"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:169
+msgid ""
+"`int()` and `float()` need a text that really is a number. `\"3\"` works,"
+" `\"3.5\"` does not work for `int` — and text with a unit, a comma or a "
+"letter does not work at all. Strip what is not a number before "
+"converting; `input()` always returns text, never a number."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:175
+msgid "A module is not there"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:181
+msgid ""
+"The name of the module is wrong — the package is called `miniworlds`, and"
+" it is imported as a whole:"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:188
+msgid ""
+"In the browser editor only the modules that belong to miniworlds are "
+"installed. Anything else has to come from the standard library (`random`,"
+" `math`, `time`, …), which is available without an installation."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:193
+msgid "A file is not there"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:199
+msgid ""
+"The path starts at the project folder, not at your computer, and capital "
+"letters count: `Player.png` is a different file than `player.png`. Images"
+" belong in the folder `images`, sounds in `sounds`. Look in the file tree"
+" of the editor for the exact spelling."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:204
+msgid ""
+"A `UnicodeDecodeError` with the same shape means: the file exists, but it"
+" is not text — an image, for example. Check which file your code wanted "
+"to read."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:208
+msgid "The program waits for input that never comes"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:214
+msgid ""
+"The program called `input()`, but no input was left. In the browser "
+"editor the console asks for the line; if the program runs from a file or "
+"from a test, the answer has to be given in advance."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:219
+msgid "A function that never stops calling itself"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:225
+msgid ""
+"A function calls itself again and again. The condition that should end "
+"the recursion is missing or never becomes true — often a counter that is "
+"not increased, or a case that is never reached."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:230
+msgid "A number that is too large"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:236
+msgid ""
+"The number does not fit, for example a huge power like `10 ** 10 ** 10`, "
+"or a conversion to a floating point number that is out of range. Use "
+"smaller values, or ask yourself whether the number should be that large "
+"at all."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:241
+msgid "An `assert` that does not hold"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:247
+msgid ""
+"The condition in an `assert` line was false. That is a check you (or an "
+"example) built in on purpose: look at the values in that line. If no "
+"`assert` appears in your code, it comes from an example or a test that "
+"the program uses."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:251
+msgid "When nothing helps"
+msgstr ""
+
+#: ../../source/tutorial/errors.md:253
+msgid "Read the **last line** once more, slowly. It names the kind of error."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:254
+msgid "Look at the line the traceback points to — and at the line before it."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:255
+msgid "Print what you are unsure about: `print(spieler, spieler.position)`."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:256
+msgid "Change **one** thing, then run again."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:257
+msgid ""
+"Ask with the whole message: in the editor, \"Copy report\" puts versions,"
+" program and console into one text you can paste into a mail or a chat."
+msgstr ""
+
+#: ../../source/tutorial/errors.md:260
+msgid ""
+"More about working in the browser editor: [First steps in the browser "
+"editor](browser_editor.md)."
+msgstr ""
+
+#~ msgid "A word is not known {#error-name}"
+#~ msgstr ""
+
+#~ msgid "An object has no such attribute {#error-attribute}"
+#~ msgstr ""
+
+#~ msgid "A method without `self` {#error-self}"
+#~ msgstr ""
+
+#~ msgid "Indentation {#error-indent}"
+#~ msgstr ""
+
+#~ msgid "Python does not understand the line {#error-syntax}"
+#~ msgstr ""
+
+#~ msgid "Wrong type, wrong number of arguments {#error-type}"
+#~ msgstr ""
+
+#~ msgid "Outside the list {#error-index}"
+#~ msgstr ""
+
+#~ msgid "The key is missing {#error-key}"
+#~ msgstr ""
+
+#~ msgid "Dividing by zero {#error-zero}"
+#~ msgstr ""
+
+#~ msgid "A text that is not a number {#error-value}"
+#~ msgstr ""
+
+#~ msgid "A module is not there {#error-import}"
+#~ msgstr ""
+
+#~ msgid "A file is not there {#error-file}"
+#~ msgstr ""
+
+#~ msgid "The program waits for input that never comes {#error-input}"
+#~ msgstr ""
+
+#~ msgid "A function that never stops calling itself {#error-recursion}"
+#~ msgstr ""
+
+#~ msgid "A number that is too large {#error-number}"
+#~ msgstr ""
+
+#~ msgid "An `assert` that does not hold {#error-assert}"
+#~ msgstr ""
+

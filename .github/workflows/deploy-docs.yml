@@ -14,8 +14,15 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v3
 
-    - name: Checkout physics submodule
-      run: git submodule update --init libraries/physics
+    - name: Checkout documentation submodules
+      # The API pages under libraries/ import their packages for autodoc, and the
+      # anchor index only covers what the build can import.
+      run: |
+        git submodule update --init \
+          libraries/physics \
+          libraries/miniworlds_data \
+          libraries/miniworlds_robot \
+          libraries/miniworlds_turtle
 
     - name: Set up Python
       uses: actions/setup-python@v4
@@ -33,7 +40,7 @@ jobs:
         PYTHONPATH: ${{ github.workspace }}/source
       run: invoke build.docs
 
-    - name: Check priority API translations
+    - name: Check docs (catalogs, German pages, anchor index)
       run: invoke docs.check
 
     - name: Add redirect to German docs at root

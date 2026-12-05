@@ -1,0 +1,11 @@
+{% extends "sphinx_book_theme/layout.html" %}
+
+{% block docs_body %}
+  {% if language == "de" and pagename.startswith("libraries/") %}
+    <aside class="admonition note">
+      <p class="admonition-title">Sprache der Bibliotheksdokumentation</p>
+      <p>Die Dokumentation der Zusatzbibliotheken ist auf Englisch.</p>
+    </aside>
+  {% endif %}
+  {{ super() }}
+{% endblock %}
