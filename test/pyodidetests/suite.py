@@ -737,6 +737,87 @@ def test_miniworlds_data_list_world_loads_from_pypi_in_browser() -> None:
     world.reset_all()
 
 
+async def test_web_scaled_canvas_maps_pointer_to_world_coordinates() -> None:
+    """A CSS-stretched canvas keeps mouse coordinates in buffer pixels."""
+    _reset()
+
+    class ScaledWorld(World):
+        def __init__(self):
+            self.clicks = []
+            super().__init__(128, 96)
+
+        def on_mouse_left_down(self, position):
+            self.clicks.append(position)
+
+    world = ScaledWorld()
+    tasks = []
+    previous_hook = getattr(builtins, "_h5p_register_background_task", None)
+    builtins._h5p_register_background_task = tasks.append
+    try:
+        world.run(fullscreen=True)
+        for _ in range(300):
+            if world.app._mainloop_started and world.frame >= 1:
+                break
+            await asyncio.sleep(0.01)
+        assert world.frame >= 1
+
+        from js import MouseEvent, document
+        from pyodide.ffi import to_js
+
+        canvas = document.getElementById("canvas")
+        rect = canvas.getBoundingClientRect()
+        center_x = rect.left + rect.width / 2
+        center_y = rect.top + rect.height / 2
+        # SDL tracks the cursor from mousemove events; the click handler
+        # takes its position from that state, so move first.
+        canvas.dispatchEvent(
+            MouseEvent.new(
+                "mousemove",
+                to_js(
+                    {
+                        "clientX": center_x,
+                        "clientY": center_y,
+                        "button": 0,
+                        "buttons": 0,
+                        "bubbles": True,
+                    }
+                ),
+            )
+        )
+        await asyncio.sleep(0.2)
+        canvas.dispatchEvent(
+            MouseEvent.new(
+                "mousedown",
+                to_js(
+                    {
+                        "clientX": center_x,
+                        "clientY": center_y,
+                        "button": 0,
+                        "buttons": 1,
+                        "bubbles": True,
+                    }
+                ),
+            )
+        )
+        for _ in range(300):
+            if world.clicks:
+                break
+            await asyncio.sleep(0.01)
+        assert world.clicks, "synthetic DOM mouse event did not reach the world"
+        # The canvas is CSS-stretched to the window size while the buffer
+        # stays 128x96; Emscripten maps CSS pixels back to buffer pixels.
+        x, y = world.clicks[0]
+        assert abs(x - 64) <= 2 and abs(y - 48) <= 2, world.clicks[0]
+
+        world.app.quit()
+        await asyncio.wait_for(tasks[0], timeout=5)
+    finally:
+        if previous_hook is None:
+            delattr(builtins, "_h5p_register_background_task")
+        else:
+            builtins._h5p_register_background_task = previous_hook
+
+
 TESTS = [
     test_survivor_queries_pooling_and_offscreen_collisions,
     test_shared_sprite_transforms_survive_mutation_and_budget_eviction,
@@ -770,6 +851,7 @@ TESTS = [
     test_web_fullscreen_program_keeps_world_sized_canvas,
     test_web_frame_updates_and_canvas_rendering,
     test_miniworlds_data_list_world_loads_from_pypi_in_browser,
+    test_web_scaled_canvas_maps_pointer_to_world_coordinates,
 ]
 
 
