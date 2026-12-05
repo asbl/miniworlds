@@ -72,6 +72,26 @@ DOCS_PRIORITY_API_PAGES = (
     "world_toolbar",
     "world_manager_sound",
 )
+# Pages a pupil reads before looking anything up: the tutorials and the drawing
+# course. They are checked like the priority API pages, so a missing German
+# translation shows up before it reaches the German documentation.
+DOCS_STUDENT_PAGES = (
+    "tutorial/browser_editor",
+    "tutorial/hex_world",
+    "tutorial/index",
+    "processing/index",
+    "processing/01_first_steps_drawing",
+    "processing/02_color_and_contour",
+    "processing/03_interactionmd",
+    "processing/04_variables",
+    "processing/05_movement",
+    "processing/06_ifelse",
+    "processing/07_loops",
+    "processing/08_functions",
+    "processing/09_lists",
+    "processing/10_image_processing",
+)
+DOCS_TRANSLATED_PAGES = tuple(f"api/{page}" for page in DOCS_PRIORITY_API_PAGES) + DOCS_STUDENT_PAGES
 DOCS_DE_API_FORBIDDEN_TEXT = (
     "Add multiple image sources",
     "Broadcast a message",
@@ -1155,14 +1175,16 @@ def docs_check(c):
 
 @task(name="l10n-check")
 def docs_l10n_check(c):
-    """Refresh locale catalogs and fail if priority API translations are missing.
+    """Refresh locale catalogs and fail if tracked translations are missing.
 
     Rebuilds the gettext templates and updates the ``.po`` catalogs exactly
     like ``build.docs`` does in the docs workflow, then fails if a German
-    priority API catalog contains untranslated or fuzzy messages (fuzzy
-    messages render as English in the German docs). Run this after
-    changing docstrings or ``docs/source`` pages: it catches missing
-    translations before a push turns the docs workflow red.
+    catalog of ``DOCS_TRANSLATED_PAGES`` contains untranslated or fuzzy
+    messages (fuzzy messages render as English in the German docs). That list
+    holds the priority API pages and the pages a pupil reads first: the
+    tutorials and the drawing course. Run this after changing docstrings or
+    ``docs/source`` pages: it catches missing translations before a push turns
+    the docs workflow red.
 
     On failure the refreshed catalogs are left in place so the new messages
     can be translated and committed. On success the catalogs are restored if
@@ -1194,12 +1216,10 @@ def docs_l10n_check(c):
         )
 
     problems = []
-    for page in DOCS_PRIORITY_API_PAGES:
-        po_path = (
-            Path("docs") / "source" / "locales" / "de" / "LC_MESSAGES" / "api" / f"{page}.po"
-        )
+    for page in DOCS_TRANSLATED_PAGES:
+        po_path = Path("docs") / "source" / "locales" / "de" / "LC_MESSAGES" / f"{page}.po"
         if not po_path.exists():
-            problems.append(f"Missing German API catalog: {po_path}")
+            problems.append(f"Missing German catalog: {po_path}")
             continue
         with po_path.open(encoding="utf-8") as handle:
             catalog = read_po(handle)

@@ -20,7 +20,6 @@ msgstr ""
 "Generated-By: Babel 2.17.0\n"
 
 #: ../../source/processing/08_functions.md:1
-#, fuzzy
 msgid "Functions"
 msgstr "Funktionen"
 
@@ -28,26 +27,26 @@ msgstr "Funktionen"
 msgid ""
 "So far, you’ve used methods that belong to a `World` or an `Actor`, such "
 "as `on_setup` or `act`."
-msgstr ""
+msgstr "Bisher hast du Methoden benutzt, die zu einer `World` oder einem `Actor` gehören, etwa `on_setup` oder `act`."
 
 #: ../../source/processing/08_functions.md:5
 msgid ""
 "Now you’ll learn how to define your own functions. Functions are "
 "*subprograms* that allow you to reuse code instead of writing it over and"
 " over."
-msgstr ""
+msgstr "Jetzt lernst du, eigene Funktionen zu definieren. Funktionen sind *Teilprogramme*: Du schreibst Code einmal und verwendest ihn mehrfach."
 
 #: ../../source/processing/08_functions.md:9
 msgid "First Example"
-msgstr ""
+msgstr "Erstes Beispiel"
 
 #: ../../source/processing/08_functions.md:11
 msgid "Suppose you want to create four red circles as shown in this image:"
-msgstr ""
+msgstr "Angenommen, du willst vier rote Kreise erzeugen wie im Bild:"
 
 #: ../../source/processing/08_functions.md:13
 msgid "This can be done like so:"
-msgstr ""
+msgstr "Das geht so:"
 
 #: ../../source/processing/08_functions.md:32
 msgid "![4 red circles](../_images/processing/4red_circles.png)"
@@ -61,102 +60,101 @@ msgstr "4 rote Kreise"
 msgid ""
 "This works, but if you wanted to change all four circles to green, you’d "
 "need to update the color in four places."
-msgstr ""
+msgstr "Das funktioniert, aber für vier grüne Kreise müsstest du die Farbe an vier Stellen ändern."
 
 #: ../../source/processing/08_functions.md:36
 msgid ""
 "Instead, you can move the logic for creating and coloring a circle into a"
 " function:"
-msgstr ""
+msgstr "Stattdessen packst du das Erzeugen und Färben eines Kreises in eine Funktion:"
 
 #: ../../source/processing/08_functions.md:55
-#, fuzzy
 msgid "This defines a function `create_circle`:"
-msgstr "Here, a function `create_circle` was defined."
+msgstr "Das definiert eine Funktion `create_circle`:"
 
 #: ../../source/processing/08_functions.md:57
 msgid "The **name** of the function is `create_circle`"
-msgstr ""
+msgstr "Der **Name** der Funktion ist `create_circle`"
 
 #: ../../source/processing/08_functions.md:58
 msgid ""
 "It takes two **parameters**: `x` and `y`, which specify where to place "
 "the circle."
-msgstr ""
+msgstr "Sie hat zwei **Parameter**: `x` und `y`, die festlegen, wo der Kreis liegt."
 
 #: ../../source/processing/08_functions.md:59
 msgid "The **body** of the function creates the circle and sets its color."
-msgstr ""
+msgstr "Der **Rumpf** der Funktion erzeugt den Kreis und setzt seine Farbe."
 
 #: ../../source/processing/08_functions.md:60
 msgid ""
 "The function is called using its **name** and the appropriate "
 "**arguments**, e.g., `(20, 20)`."
-msgstr ""
+msgstr "Aufgerufen wird die Funktion mit ihrem **Namen** und den passenden **Argumenten**, zum Beispiel `(20, 20)`."
 
 #: ../../source/processing/08_functions.md:64
 msgid "General Syntax: Defining Functions"
-msgstr ""
+msgstr "Allgemeine Syntax: Funktionen definieren"
 
 #: ../../source/processing/08_functions.md:66
 msgid ""
 "When you want to automate something more complex (e.g. creating Actors), "
 "you can define your own function:"
-msgstr ""
+msgstr "Für aufwendigere Abläufe (etwa Actors erzeugen) definierst du eine eigene Funktion:"
 
 #: ../../source/processing/08_functions.md:73
 msgid "Example:"
-msgstr ""
+msgstr "Beispiel:"
 
 #: ../../source/processing/08_functions.md:81
 msgid "Each function consists of:"
-msgstr ""
+msgstr "Jede Funktion besteht aus:"
 
 #: ../../source/processing/08_functions.md:83
 msgid ""
 "The **signature**: the first line that includes the function name and "
 "parameters (e.g., `x` and `y`)."
-msgstr ""
+msgstr "Der **Signatur**: die erste Zeile mit Funktionsnamen und Parametern (etwa `x` und `y`)."
 
 #: ../../source/processing/08_functions.md:84
 msgid ""
 "The **body**: a block of indented code that executes when the function is"
 " called."
-msgstr ""
+msgstr "Dem **Rumpf**: ein eingerückter Codeblock, der beim Aufruf ausgeführt wird."
 
 #: ../../source/processing/08_functions.md:86
 msgid ""
 "The commands inside the function are executed from top to bottom when the"
 " function is invoked."
-msgstr ""
+msgstr "Beim Aufruf laufen die Befehle in der Funktion von oben nach unten."
 
 #: ../../source/processing/08_functions.md:90
 msgid "Calling Functions"
-msgstr ""
+msgstr "Funktionen aufrufen"
 
 #: ../../source/processing/08_functions.md:92
 msgid ""
 "To call a function, use its name followed by parentheses and pass the "
 "required arguments:"
-msgstr ""
+msgstr "Zum Aufrufen nimmst du den Namen mit Klammern und übergibst die nötigen Argumente:"
 
 #: ../../source/processing/08_functions.md:98
 msgid "This would create an actor at `x=4`, `y=2`."
-msgstr ""
+msgstr "Das erzeugt einen Actor an `x=4`, `y=2`."
 
 #: ../../source/processing/08_functions.md:102
 msgid "Drawing Complex Shapes"
-msgstr ""
+msgstr "Aufwendige Formen zeichnen"
 
 #: ../../source/processing/08_functions.md:104
 msgid "Functions can help you draw more complex shapes:"
-msgstr ""
+msgstr "Funktionen helfen bei aufwendigeren Formen:"
 
 #: ../../source/processing/08_functions.md:127
 msgid ""
 "This defines a `create_face` function that draws a smiley face, which can"
 " be used at various positions."
-msgstr ""
+msgstr "Das definiert eine Funktion `create_face`, die ein Smiley zeichnet und an verschiedenen Stellen eingesetzt werden kann."
 
 #: ../../source/processing/08_functions.md:129
 msgid "![faces](../_images/processing/face3.png)"
@@ -168,17 +166,17 @@ msgstr "Gesichter"
 
 #: ../../source/processing/08_functions.md:133
 msgid "Assigning Properties and Registering Methods"
-msgstr ""
+msgstr "Eigenschaften setzen und Methoden registrieren"
 
 #: ../../source/processing/08_functions.md:135
 msgid "The following program creates “raindrops” automatically."
-msgstr ""
+msgstr "Das folgende Programm erzeugt automatisch „Regentropfen“."
 
 #: ../../source/processing/08_functions.md:137
 msgid ""
 "Inside the `raindrop` function, each drop is configured and assigned "
 "behavior using registered methods:"
-msgstr ""
+msgstr "In der Funktion `raindrop` wird jeder Tropfen eingerichtet und bekommt über registrierte Methoden sein Verhalten:"
 
 #~ msgid ""
 #~ "Du hast bisher Methoden verwendet, die"

@@ -21,24 +21,19 @@ msgstr ""
 
 #: ../../source/processing/01_first_steps_drawing.md:1
 msgid "Drawing with Miniworlds – Basics"
-msgstr ""
+msgstr "Zeichnen mit Miniworlds – Grundlagen"
 
 #: ../../source/processing/01_first_steps_drawing.md:3
-#, fuzzy
 msgid "Foreword"
-msgstr "Preface"
+msgstr "Vorwort"
 
 #: ../../source/processing/01_first_steps_drawing.md:5
-#, fuzzy
 msgid ""
 "This tutorial is heavily inspired by the fantastic lecture notes by Prof."
 " Dr. Michael Kipp: "
 "[https://michaelkipp.de/processing/](https://michaelkipp.de/processing/),"
 " which are based on Processing."
-msgstr ""
-"This tutorial is heavily inspired by the great lecture script by Prof. "
-"Dr. Michael Kipp https://michaelkipp.de/processing/, which relates to "
-"Processing."
+msgstr "Dieses Tutorial orientiert sich stark an den hervorragenden Vorlesungsunterlagen von Prof. Dr. Michael Kipp: [https://michaelkipp.de/processing/](https://michaelkipp.de/processing/), die auf Processing basieren."
 
 #: ../../source/processing/01_first_steps_drawing.md:7
 msgid ""
@@ -46,23 +41,23 @@ msgid ""
 "but implements them in slightly different ways. In this tutorial, you’ll "
 "learn programming with Miniworlds using its *Processing mode*, which is "
 "modeled after the popular visual programming environment."
-msgstr ""
+msgstr "Die Miniworlds-Variante von Processing übernimmt einige Ideen und Konzepte, setzt sie aber etwas anders um. In diesem Tutorial lernst du das Programmieren mit Miniworlds im *Processing-Modus*, der sich an der bekannten visuellen Programmierumgebung orientiert."
 
 #: ../../source/processing/01_first_steps_drawing.md:12
 msgid "How Does Drawing Work on a Computer?"
-msgstr ""
+msgstr "Wie funktioniert Zeichnen auf einem Computer?"
 
 #: ../../source/processing/01_first_steps_drawing.md:14
 msgid ""
 "Monitors consist of a grid of tiny squares. These are so small they "
 "appear as points to us. These tiny squares are called *pixels*."
-msgstr ""
+msgstr "Bildschirme bestehen aus einem Raster winziger Quadrate. Sie sind so klein, dass sie uns als Punkte erscheinen. Diese Quadrate heißen *Pixel*."
 
 #: ../../source/processing/01_first_steps_drawing.md:16
 msgid ""
 "Pixels are arranged in a *coordinate system*, which usually starts in the"
 " **top-left corner**:"
-msgstr ""
+msgstr "Die Pixel liegen in einem *Koordinatensystem*, das meist in der **linken oberen Ecke** beginnt:"
 
 #: ../../source/processing/01_first_steps_drawing.md:18
 msgid "coordinates"
@@ -73,37 +68,36 @@ msgid ""
 "Computer scientists usually start counting at 0.   That means the top-"
 "left corner is (0, 0), and if the screen is 800×600 pixels, the bottom-"
 "right corner is (799, 599)."
-msgstr ""
+msgstr "In der Informatik beginnt man beim Zählen meist bei 0. Die linke obere Ecke ist also (0, 0), und bei einem Bildschirm mit 800×600 Pixeln liegt die rechte untere Ecke bei (799, 599)."
 
 #: ../../source/processing/01_first_steps_drawing.md:27
-#, fuzzy
 msgid "The First Program"
-msgstr "The first program"
+msgstr "Das erste Programm"
 
 #: ../../source/processing/01_first_steps_drawing.md:29
 msgid "A Miniworlds program typically consists of the following parts:"
-msgstr ""
+msgstr "Ein Miniworlds-Programm besteht meist aus diesen Teilen:"
 
 #: ../../source/processing/01_first_steps_drawing.md:40
 msgid "**Line 1**: Imports the Miniworlds library"
-msgstr ""
+msgstr "**Zeile 1**: Importiert die Miniworlds-Bibliothek"
 
 #: ../../source/processing/01_first_steps_drawing.md:41
 msgid "**Line 2**: Creates the game world"
-msgstr ""
+msgstr "**Zeile 2**: Erzeugt die Spielwelt"
 
 #: ../../source/processing/01_first_steps_drawing.md:42
 msgid ""
 "**Last line**: Starts the main loop with `world.run()` – this must always"
 " be the final line of your program"
-msgstr ""
+msgstr "**Letzte Zeile**: startet die Hauptschleife mit `world.run()` – sie muss immer die letzte Zeile deines Programms sein"
 
 #: ../../source/processing/01_first_steps_drawing.md:44
 msgid ""
 "Everything in between can be your own code or comments. Comments start "
 "with `#` and are ignored by the computer. They are written for **humans**"
 " to help understand the code."
-msgstr ""
+msgstr "Alles dazwischen ist dein eigener Code oder ein Kommentar. Kommentare beginnen mit `#` und werden vom Computer ignoriert. Sie sind für **Menschen** geschrieben und helfen, den Code zu verstehen."
 
 #: ../../source/processing/01_first_steps_drawing.md:47
 #: ../../source/processing/01_first_steps_drawing.md:108
@@ -112,7 +106,7 @@ msgstr ""
 #: ../../source/processing/01_first_steps_drawing.md:217
 #: ../../source/processing/01_first_steps_drawing.md:237
 msgid "Example:"
-msgstr ""
+msgstr "Beispiel:"
 
 #: ../../source/processing/01_first_steps_drawing.md:59
 msgid "A pixel"
@@ -120,31 +114,27 @@ msgstr "Ein Pixel"
 
 #: ../../source/processing/01_first_steps_drawing.md:61
 msgid "You can also set the window size by passing width and height to `World`:"
-msgstr ""
+msgstr "Du kannst die Fenstergröße auch setzen, indem du `World` Breite und Höhe übergibst:"
 
 #: ../../source/processing/01_first_steps_drawing.md:72
 msgid "Drawing Basic Shapes"
-msgstr ""
+msgstr "Grundformen zeichnen"
 
 #: ../../source/processing/01_first_steps_drawing.md:74
-#, fuzzy
 msgid "Lines"
 msgstr "Linien"
 
 #: ../../source/processing/01_first_steps_drawing.md:76
 msgid "Syntax:"
-msgstr ""
+msgstr "Syntax:"
 
 #: ../../source/processing/01_first_steps_drawing.md:82
-#, fuzzy
 msgid "Both `startpoint` and `endpoint` are tuples, e.g., `(1, 2)`."
-msgstr ""
-"The parameters `startpoint` and `endpoint` are each tuples, e.g., (1, 2) "
-"for x=1 and y=2."
+msgstr "`startpoint` und `endpoint` sind Tupel, zum Beispiel `(1, 2)`."
 
 #: ../../source/processing/01_first_steps_drawing.md:84
 msgid "Draw a line from (10, 10) to (100, 200):"
-msgstr ""
+msgstr "Zeichne eine Linie von (10, 10) nach (100, 200):"
 
 #: ../../source/processing/01_first_steps_drawing.md:94
 msgid "![A line](../_images/processing/line2.png)"
@@ -155,13 +145,12 @@ msgid "A line"
 msgstr "Eine Zeile"
 
 #: ../../source/processing/01_first_steps_drawing.md:98
-#, fuzzy
 msgid "Circles"
-msgstr "Ein Kreis"
+msgstr "Kreise"
 
 #: ../../source/processing/01_first_steps_drawing.md:105
 msgid "The position refers to the **center** of the circle."
-msgstr ""
+msgstr "Die Position meint den **Mittelpunkt** des Kreises."
 
 #: ../../source/processing/01_first_steps_drawing.md:118
 msgid "![A circle](../_images/processing/circle.png)"
@@ -172,13 +161,12 @@ msgid "A circle"
 msgstr "Ein Kreis"
 
 #: ../../source/processing/01_first_steps_drawing.md:122
-#, fuzzy
 msgid "Rectangles"
-msgstr "Ein Rechteck"
+msgstr "Rechtecke"
 
 #: ../../source/processing/01_first_steps_drawing.md:128
 msgid "`position` is the **center** corner of the rectangle"
-msgstr ""
+msgstr "`position` ist die **Mitte** des Rechtecks"
 
 #: ../../source/processing/01_first_steps_drawing.md:140
 msgid "![A rectangle](../_images/processing/rectangle.png)"
@@ -192,18 +180,17 @@ msgstr "Ein Rechteck"
 msgid ""
 "It is often easier to draw a rectangle starting from the top-left "
 "position. You can do this with the method `from_center`:"
-msgstr ""
+msgstr "Oft ist es einfacher, ein Rechteck von der linken oberen Ecke aus zu zeichnen. Das geht mit der Methode `from_center`:"
 
 #: ../../source/processing/01_first_steps_drawing.md:150
-#, fuzzy
 msgid "Ellipses"
-msgstr "Ellipse"
+msgstr "Ellipsen"
 
 #: ../../source/processing/01_first_steps_drawing.md:156
 msgid ""
 "Like rectangles, but the shape is oval and fits inside the given "
 "rectangle."
-msgstr ""
+msgstr "Wie Rechtecke, nur oval: Die Ellipse passt in das angegebene Rechteck."
 
 #: ../../source/processing/01_first_steps_drawing.md:168
 msgid "![An ellipse](../_images/processing/ellipse.png)"
@@ -215,16 +202,15 @@ msgstr "Eine Ellipse"
 
 #: ../../source/processing/01_first_steps_drawing.md:172
 msgid "Centered Rectangles and Ellipses"
-msgstr ""
+msgstr "Zentrierte Rechtecke und Ellipsen"
 
 #: ../../source/processing/01_first_steps_drawing.md:174
-#, fuzzy
 msgid "1. `from_center`"
-msgstr "1. vom_Zentrum"
+msgstr "1. `from_center`"
 
 #: ../../source/processing/01_first_steps_drawing.md:176
 msgid "Use `.from_center()` to draw an ellipse centered on a point:"
-msgstr ""
+msgstr "Mit `.from_center()` zeichnest du eine Ellipse um einen Punkt herum:"
 
 #: ../../source/processing/01_first_steps_drawing.md:186
 msgid "from_center Method"
@@ -232,34 +218,33 @@ msgstr "from_center Methode"
 
 #: ../../source/processing/01_first_steps_drawing.md:188
 msgid "2. Using `.center`"
-msgstr ""
+msgstr "2. Mit `.center`"
 
 #: ../../source/processing/01_first_steps_drawing.md:190
 msgid "You can manually center an ellipse like this:"
-msgstr ""
+msgstr "Du kannst eine Ellipse auch von Hand zentrieren:"
 
 #: ../../source/processing/01_first_steps_drawing.md:203
 msgid "More Complex Shapes"
-msgstr ""
+msgstr "Aufwendigere Formen"
 
 #: ../../source/processing/01_first_steps_drawing.md:205
-#, fuzzy
 msgid "Arcs"
-msgstr "Bogen"
+msgstr "Bögen"
 
 #: ../../source/processing/01_first_steps_drawing.md:211
 msgid "`position`: center of bounding box"
-msgstr ""
+msgstr "`position`: Mitte des umschließenden Rechtecks"
 
 #: ../../source/processing/01_first_steps_drawing.md:212
 msgid "`width` and `height`: ellipse size"
-msgstr ""
+msgstr "`width` und `height`: Größe der Ellipse"
 
 #: ../../source/processing/01_first_steps_drawing.md:213
 msgid ""
 "`start_angle`, `end_angle`: angles in degrees, counterclockwise from the "
 "right"
-msgstr ""
+msgstr "`start_angle`, `end_angle`: Winkel in Grad, gegen den Uhrzeigersinn ab rechts"
 
 #: ../../source/processing/01_first_steps_drawing.md:215
 msgid "Arc - Start and Endangle"
@@ -271,7 +256,7 @@ msgstr "Dreieck"
 
 #: ../../source/processing/01_first_steps_drawing.md:235
 msgid "Each point is a tuple like `(x, y)`."
-msgstr ""
+msgstr "Jeder Punkt ist ein Tupel wie `(x, y)`."
 
 #: ../../source/processing/01_first_steps_drawing.md:249
 msgid "Polygon"
@@ -279,19 +264,19 @@ msgstr "Vieleck"
 
 #: ../../source/processing/01_first_steps_drawing.md:255
 msgid "`pointlist` is a list of tuples. For example, a triangle as a polygon:"
-msgstr ""
+msgstr "`pointlist` ist eine Liste von Tupeln. Ein Dreieck als Polygon zum Beispiel so:"
 
 #: ../../source/processing/01_first_steps_drawing.md:268
 msgid "🧠 Training Exercises"
-msgstr ""
+msgstr "🧠 Übungsaufgaben"
 
 #: ../../source/processing/01_first_steps_drawing.md:270
 msgid "Exercise 1.1 – House with Shapes"
-msgstr ""
+msgstr "Aufgabe 1.1 – Haus aus Formen"
 
 #: ../../source/processing/01_first_steps_drawing.md:272
 msgid "Draw a house using basic shapes:"
-msgstr ""
+msgstr "Zeichne ein Haus aus Grundformen:"
 
 #: ../../source/processing/01_first_steps_drawing.md:274
 msgid "![House](../_images/processing/house2.png)"
@@ -303,15 +288,15 @@ msgstr "Haus"
 
 #: ../../source/processing/01_first_steps_drawing.md:294
 msgid "Exercise 1.2 – Face"
-msgstr ""
+msgstr "Aufgabe 1.2 – Gesicht"
 
 #: ../../source/processing/01_first_steps_drawing.md:296
 msgid "Draw a face using basic shapes:"
-msgstr ""
+msgstr "Zeichne ein Gesicht aus Grundformen:"
 
 #: ../../source/processing/01_first_steps_drawing.md:298
 msgid "![Face](../_images/processing/face1.png)"
-msgstr ""
+msgstr "![Gesicht](../_images/processing/face1.png)"
 
 #: ../../source/processing/01_first_steps_drawing.md:298
 msgid "Face"

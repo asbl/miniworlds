@@ -21,171 +21,165 @@ msgstr ""
 
 #: ../../source/processing/06_ifelse.md:1
 msgid "Conditionals (If Statements)"
-msgstr ""
+msgstr "Bedingungen (if-Anweisungen)"
 
 #: ../../source/processing/06_ifelse.md:3
 msgid ""
 "You need conditionals whenever your program should behave differently "
 "based on a certain condition."
-msgstr ""
+msgstr "Bedingungen brauchst du immer dann, wenn dein Programm sich je nach Lage anders verhalten soll."
 
 #: ../../source/processing/06_ifelse.md:7
 msgid "First Example"
-msgstr ""
+msgstr "Erstes Beispiel"
 
 #: ../../source/processing/06_ifelse.md:9
 msgid ""
 "For example, if you want to check whether a player has reached a certain "
 "score in your game, you can write:"
-msgstr ""
+msgstr "Willst du zum Beispiel prüfen, ob ein Spieler eine bestimmte Punktzahl erreicht hat, schreibst du:"
 
 #: ../../source/processing/06_ifelse.md:18
 msgid "General Syntax"
-msgstr ""
+msgstr "Allgemeine Syntax"
 
 #: ../../source/processing/06_ifelse.md:27
 msgid "Boolean Expressions"
-msgstr ""
+msgstr "Boolesche Ausdrücke"
 
 #: ../../source/processing/06_ifelse.md:29
 msgid ""
 "A **condition** is an expression that evaluates to `True` or `False`. "
 "Such expressions are called **boolean expressions**."
-msgstr ""
+msgstr "Eine **Bedingung** ist ein Ausdruck, der zu `True` oder `False` ausgewertet wird. Solche Ausdrücke heißen **boolesche Ausdrücke**."
 
 #: ../../source/processing/06_ifelse.md:31
 msgid ""
 "The simplest boolean expressions are just `True` and `False`. But you "
 "usually create them using **comparisons**, for example:"
-msgstr ""
+msgstr "Die einfachsten booleschen Ausdrücke sind `True` und `False`. Meist entstehen sie aber durch **Vergleiche**, zum Beispiel:"
 
 #: ../../source/processing/06_ifelse.md:42
 msgid "These expressions can include variables and be more complex."
-msgstr ""
+msgstr "Solche Ausdrücke dürfen Variablen enthalten und komplizierter werden."
 
 #: ../../source/processing/06_ifelse.md:44
 msgid ""
 "⚠️ **Note:** Use `==` for comparisons. A single `=` is used for "
 "assignments!"
-msgstr ""
+msgstr "⚠️ **Hinweis:** Zum Vergleichen nimmst du `==`. Ein einzelnes `=` weist zu!"
 
 #: ../../source/processing/06_ifelse.md:48
 msgid "Comparison Operators"
-msgstr ""
+msgstr "Vergleichsoperatoren"
 
 #: ../../source/processing/06_ifelse.md:50
 msgid "Here are the most common comparison operators:"
-msgstr ""
+msgstr "Das sind die wichtigsten Vergleichsoperatoren:"
 
 #: ../../source/processing/06_ifelse.md:52
 msgid "`<` : less than"
-msgstr ""
+msgstr "`<` : kleiner als"
 
 #: ../../source/processing/06_ifelse.md:53
-#, fuzzy
 msgid "`<=`: less than or equal"
-msgstr "`<`: Kleiner als"
+msgstr "`<=`: kleiner oder gleich"
 
 #: ../../source/processing/06_ifelse.md:54
-#, fuzzy
 msgid "`==`: equal"
-msgstr "`==`: Gleich"
+msgstr "`==`: gleich"
 
 #: ../../source/processing/06_ifelse.md:55
 msgid "`>=`: greater than or equal"
-msgstr ""
+msgstr "`>=`: größer oder gleich"
 
 #: ../../source/processing/06_ifelse.md:56
-#, fuzzy
 msgid "`>` : greater than"
-msgstr "`>` Größer als"
+msgstr "`>` : größer als"
 
 #: ../../source/processing/06_ifelse.md:60
-#, fuzzy
 msgid "Code Blocks"
-msgstr "Code-Blöcke"
+msgstr "Codeblöcke"
 
 #: ../../source/processing/06_ifelse.md:62
 msgid ""
 "If you want to run multiple statements when a condition is true, group "
 "them in a code block using indentation:"
-msgstr ""
+msgstr "Sollen bei erfüllter Bedingung mehrere Anweisungen laufen, gruppierst du sie über die Einrückung in einem Codeblock:"
 
 #: ../../source/processing/06_ifelse.md:71
 msgid ""
 "The first two lines will only run if `points > 100`. The last line runs "
 "regardless."
-msgstr ""
+msgstr "Die ersten beiden Zeilen laufen nur bei `points > 100`. Die letzte Zeile läuft immer."
 
 #: ../../source/processing/06_ifelse.md:75
-#, fuzzy
 msgid "Elif and Else"
-msgstr "Elif und Else"
+msgstr "elif und else"
 
 #: ../../source/processing/06_ifelse.md:77
 msgid "Use `elif` (else-if) and `else` for alternative branches:"
-msgstr ""
+msgstr "Für alternative Zweige nimmst du `elif` (else-if) und `else`:"
 
 #: ../../source/processing/06_ifelse.md:89
 msgid "General syntax:"
-msgstr ""
+msgstr "Allgemeine Syntax:"
 
 #: ../../source/processing/06_ifelse.md:100
 msgid ""
 "You can use as many `elif` branches as needed. `else` and `elif` are "
 "optional."
-msgstr ""
+msgstr "Du kannst beliebig viele `elif`-Zweige verwenden. `else` und `elif` sind freiwillig."
 
 #: ../../source/processing/06_ifelse.md:104
 msgid "Complete Example"
-msgstr ""
+msgstr "Vollständiges Beispiel"
 
 #: ../../source/processing/06_ifelse.md:106
 msgid ""
 "A rectangle moves from right to left. When it reaches the left edge, it "
 "should reappear on the right."
-msgstr ""
+msgstr "Ein Rechteck läuft von rechts nach links. Erreicht es den linken Rand, soll es rechts wieder auftauchen."
 
 #: ../../source/processing/06_ifelse.md:108
 msgid "Initial version:"
-msgstr ""
+msgstr "Erste Fassung:"
 
 #: ../../source/processing/06_ifelse.md:123
 msgid "Now add the logic to reset its position:"
-msgstr ""
+msgstr "Jetzt die Logik, die die Position zurücksetzt:"
 
 #: ../../source/processing/06_ifelse.md:142
 msgid "Another Example – Simple Flappy Bird"
-msgstr ""
+msgstr "Ein weiteres Beispiel – einfaches Flappy Bird"
 
 #: ../../source/processing/06_ifelse.md:144
 msgid "Let’s program a basic version of Flappy Bird."
-msgstr ""
+msgstr "Wir programmieren eine einfache Fassung von Flappy Bird."
 
 #: ../../source/processing/06_ifelse.md:146
 msgid "We’ll use a ball that falls down and jumps up on key press:"
-msgstr ""
+msgstr "Ein Ball fällt nach unten und springt bei Tastendruck nach oben:"
 
 #: ../../source/processing/06_ifelse.md:173
 msgid "Add a key press to make the ball jump:"
-msgstr ""
+msgstr "Ein Tastendruck lässt den Ball springen:"
 
 #: ../../source/processing/06_ifelse.md:184
-#, fuzzy
 msgid "Collision Detection"
-msgstr "Kollisionen"
+msgstr "Kollisionen erkennen"
 
 #: ../../source/processing/06_ifelse.md:186
 msgid "Now let’s detect if the ball hits the rectangle using a **sensor**:"
-msgstr ""
+msgstr "Jetzt erkennen wir mit einem **Sensor**, ob der Ball das Rechteck trifft:"
 
 #: ../../source/processing/06_ifelse.md:200
 msgid "These lines detect a collision and stop the world:"
-msgstr ""
+msgstr "Diese Zeilen erkennen die Berührung und stoppen die Welt:"
 
 #: ../../source/processing/06_ifelse.md:208
 msgid "The final result is a simple Flappy Bird-like game."
-msgstr ""
+msgstr "Am Ende steht ein einfaches Spiel im Stil von Flappy Bird."
 
 #~ msgid "Verzweigungen"
 #~ msgstr "Branches"

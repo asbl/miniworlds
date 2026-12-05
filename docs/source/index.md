@@ -5,6 +5,18 @@ designed for students to create 2D mini-worlds and games.
 
 Creating your first games with **miniworlds** is simple and fun.
 
+## Where to start
+
+| I want to ... | Start here |
+| --- | --- |
+| write and run my first program, without installing anything | [First steps in the browser editor](tutorial/browser_editor.md) |
+| learn the basics: imports, loops, functions, `self` | [Concepts](concepts/concept_imports.md) |
+| draw shapes, colours and movement | [Drawing with miniworlds](processing/01_first_steps_drawing.md) |
+| learn tiles and hex boards | [Hex worlds](tutorial/hex_world.md) |
+| build a game from a known pattern | [Guides](patterns/01_drag_and_drop.md) |
+| look up a class or method | [API reference: World](api/world.md) |
+| see complete programs | [miniworlds_examples](https://github.com/asbl/miniworlds_examples) |
+
 ## Examples
 
 ### Two actors controlled by keyboard
@@ -403,6 +415,7 @@ caption: Tutorial
 maxdepth: 1
 hidden: true
 ---
+tutorial/browser_editor
 tutorial/index
 tutorial/hex_world
 processing/index

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-02 10:35+0200\n"
+"POT-Creation-Date: 2026-12-05 10:42+0100\n"
 "PO-Revision-Date: 2025-07-07 17:40+0200\n"
 "Last-Translator: gpt-po v1.1.1\n"
 "Language: de\n"
@@ -19,45 +19,43 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: ../../source/index.md:400
+#: ../../source/index.md:412
 msgid "Tutorial"
 msgstr "Anleitung"
 
-#: ../../source/index.md:410
+#: ../../source/index.md:424
 msgid "Concepts"
 msgstr "Konzepte"
 
-#: ../../source/index.md:426
+#: ../../source/index.md:440
 msgid "Guides"
 msgstr "Tutorials"
 
-#: ../../source/index.md:441
+#: ../../source/index.md:458
 msgid "API > Basics"
 msgstr "API > Grundlagen"
 
-#: ../../source/index.md:456
+#: ../../source/index.md:474
 msgid "API > Actor Classes"
 msgstr "API > Actor Classes"
 
-#: ../../source/index.md:471
-#, fuzzy
+#: ../../source/index.md:489
 msgid "API > World Classes"
-msgstr "API > Actor Classes"
+msgstr "API > Welt-Klassen"
 
-#: ../../source/index.md:486
-#, fuzzy
+#: ../../source/index.md:504
 msgid "API > Special World classes"
-msgstr "API > Actor Classes"
+msgstr "API > Spezielle Welt-Klassen"
 
-#: ../../source/index.md:499
+#: ../../source/index.md:518
 msgid "Helpers"
 msgstr "Helfer"
 
-#: ../../source/index.md:510
+#: ../../source/index.md:529
 msgid "Sub-Libraries"
-msgstr ""
+msgstr "Zusatzbibliotheken"
 
-#: ../../source/index.md:523
+#: ../../source/index.md:538
 msgid "Legal Notice"
 msgstr "Impressum"
 
@@ -79,85 +77,149 @@ msgid "Creating your first games with **miniworlds** is simple and fun."
 msgstr "Deine ersten Spiele mit miniworlds zu erstellen ist einfach!"
 
 #: ../../source/index.md:8
+msgid "Where to start"
+msgstr "Wo du anfängst"
+
+#: ../../source/index.md:10
+msgid "I want to ..."
+msgstr "Ich möchte …"
+
+#: ../../source/index.md:10
+msgid "Start here"
+msgstr "Hier starten"
+
+#: ../../source/index.md:10
+msgid "write and run my first program, without installing anything"
+msgstr "mein erstes Programm schreiben und starten, ohne etwas zu installieren"
+
+#: ../../source/index.md:10
+msgid "[First steps in the browser editor](tutorial/browser_editor.md)"
+msgstr "[Erste Schritte im Browser-Editor](tutorial/browser_editor.md)"
+
+#: ../../source/index.md:12
+msgid "learn the basics: imports, loops, functions, `self`"
+msgstr "die Grundlagen lernen: Imports, Schleifen, Funktionen, `self`"
+
+#: ../../source/index.md:13
+msgid "[Concepts](concepts/concept_imports.md)"
+msgstr "[Konzepte](concepts/concept_imports.md)"
+
+#: ../../source/index.md:13
+msgid "draw shapes, colours and movement"
+msgstr "Formen, Farben und Bewegung zeichnen"
+
+#: ../../source/index.md:13
+msgid "[Drawing with miniworlds](processing/01_first_steps_drawing.md)"
+msgstr "[Zeichnen mit miniworlds](processing/01_first_steps_drawing.md)"
+
+#: ../../source/index.md:14
+msgid "learn tiles and hex boards"
+msgstr "Kachel- und Sechseck-Welten kennenlernen"
+
+#: ../../source/index.md:14
+msgid "[Hex worlds](tutorial/hex_world.md)"
+msgstr "[Hex-Welten](tutorial/hex_world.md)"
+
+#: ../../source/index.md:15
+msgid "build a game from a known pattern"
+msgstr "ein Spiel nach einem bekannten Muster bauen"
+
+#: ../../source/index.md:15
+msgid "[Guides](patterns/01_drag_and_drop.md)"
+msgstr "[Tutorials](patterns/01_drag_and_drop.md)"
+
+#: ../../source/index.md:16
+msgid "look up a class or method"
+msgstr "eine Klasse oder Methode nachschlagen"
+
+#: ../../source/index.md:16
+msgid "[API reference: World](api/world.md)"
+msgstr "[API-Referenz: World](api/world.md)"
+
+#: ../../source/index.md:17
+msgid "see complete programs"
+msgstr "vollständige Programme sehen"
+
+#: ../../source/index.md:17
+msgid "[miniworlds_examples](https://github.com/asbl/miniworlds_examples)"
+msgstr "[Beispiele](https://github.com/asbl/miniworlds_examples)"
+
+#: ../../source/index.md:20
 msgid "Examples"
 msgstr "Beispiele"
 
-#: ../../source/index.md:10
+#: ../../source/index.md:22
 msgid "Two actors controlled by keyboard"
 msgstr "Zwei tastaturgesteuerte Actors"
 
-#: ../../source/index.md:12
+#: ../../source/index.md:24
 msgid "Two actors that are controlled using the keyboard."
 msgstr "Zwei tastaturgesteuerte Actors"
 
-#: ../../source/index.md:36 ../../source/index.md:40
+#: ../../source/index.md:48 ../../source/index.md:52
 msgid "Example: Two actors"
 msgstr "Beispiel: Zwei Actors"
 
-#: ../../source/index.md:43
+#: ../../source/index.md:55
 msgid "Skeetshooting"
 msgstr "Tontaubenschießen"
 
-#: ../../source/index.md:45
+#: ../../source/index.md:57
 msgid "A randomly placed target can be \"shot\" with the mouse."
 msgstr "Ein zufälliges Ziel kann mit der Maus \"abgeschossen\" werden."
 
-#: ../../source/index.md:78 ../../source/index.md:82 ../../source/index.md:180
-#: ../../source/index.md:184
+#: ../../source/index.md:90 ../../source/index.md:94 ../../source/index.md:192
+#: ../../source/index.md:196
 msgid "Example: Skeetshooting"
 msgstr "Beispiel: Tontaubenschießen"
 
-#: ../../source/index.md:85
+#: ../../source/index.md:97
 msgid "Aircrafts"
 msgstr "Flugzeuge"
 
-#: ../../source/index.md:87
+#: ../../source/index.md:99
 msgid "Classic game where you control an aircraft, avoid and shoot enemies."
 msgstr ""
 "Ein klassisches Spiel, bei dem man ein Flugzeug steuert, dass Gegnern "
 "ausweicht und diese abschießen kann."
 
-#: ../../source/index.md:187
-#, fuzzy
+#: ../../source/index.md:199
 msgid "RPG Template with console and sidebar"
-msgstr "RPG mit Konsole und Seitenleiste"
+msgstr "RPG-Vorlage mit Konsole und Seitenleiste"
 
-#: ../../source/index.md:380 ../../source/index.md:384
+#: ../../source/index.md:392 ../../source/index.md:396
 msgid "Example: RPG"
 msgstr "Beispiel: RPG"
 
-#: ../../source/index.md:387
+#: ../../source/index.md:399
 msgid "Credits"
 msgstr "Credits"
 
-#: ../../source/index.md:389
-#, fuzzy
+#: ../../source/index.md:401
 msgid ""
 "`Greenfoot <https://www.greenfoot.org/>`\\_ Miniworlds is strongly "
 "inspired by Greenfoot."
 msgstr ""
-"`Greenfoot <https://www.greenfoot.org/>`_  Miniworlds ist stark von "
+"`Greenfoot <https://www.greenfoot.org/>`\\_ Miniworlds ist stark von "
 "Greenfoot inspiriert."
 
-#: ../../source/index.md:392
-#, fuzzy
+#: ../../source/index.md:404
 msgid ""
 "`Kenney Assets <https://www.kenney.nl/assets>`\\_ Most images in the "
 "examples are based on Kenney Assets"
 msgstr ""
-"`Kenney Assets <https://www.kenney.nl/assets>`_  Die meisten Bilder der "
+"`Kenney Assets <https://www.kenney.nl/assets>`\\_ Die meisten Bilder der "
 "Beispiele basieren auf Kenney Assets"
 
-#: ../../source/index.md:395
+#: ../../source/index.md:407
 msgid "Links"
 msgstr "Links"
 
-#: ../../source/index.md:397
+#: ../../source/index.md:409
 msgid "[Github Repository](https://github.com/asbl/miniworlds)"
 msgstr "[Github-Repository](https://github.com/asbl/miniworlds)"
 
-#: ../../source/index.md:398
-#, fuzzy
+#: ../../source/index.md:410
 msgid "[Examples](https://github.com/asbl/miniworlds_examples)"
 msgstr "[Beispiele](https://github.com/asbl/miniworlds_examples)"
 

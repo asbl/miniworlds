@@ -20,83 +20,82 @@ msgstr ""
 "Generated-By: Babel 2.17.0\n"
 
 #: ../../source/processing/09_lists.md:1
-#, fuzzy
 msgid "Lists"
-msgstr "Hör zu"
+msgstr "Listen"
 
 #: ../../source/processing/09_lists.md:3
 msgid ""
 "Often, you want to access many similar elements at the same time, for "
 "example: months."
-msgstr ""
+msgstr "Oft willst du viele ähnliche Elemente gleichzeitig ansprechen, zum Beispiel Monate."
 
 #: ../../source/processing/09_lists.md:5
 msgid ""
 "Suppose you want to store the average monthly temperatures in a city and "
 "you have collected the following data:"
-msgstr ""
+msgstr "Angenommen, du willst die durchschnittlichen Monatstemperaturen einer Stadt speichern und hast diese Daten gesammelt:"
 
 #: ../../source/processing/09_lists.md:22
 msgid ""
 "If the data is to be processed further, this becomes impractical, as "
 "you'd need to handle each value individually. Lists are used instead."
-msgstr ""
+msgstr "Für die Weiterverarbeitung ist das unpraktisch, weil du jeden Wert einzeln behandeln müsstest. Dafür gibt es Listen."
 
 #: ../../source/processing/09_lists.md:24
 msgid ""
 "Lists group similar elements under a common **name** and access them "
 "using an **index**."
-msgstr ""
+msgstr "Listen fassen ähnliche Elemente unter einem gemeinsamen **Namen** zusammen und sprechen sie über einen **Index** an."
 
 #: ../../source/processing/09_lists.md:26
 msgid "What are Lists?"
-msgstr ""
+msgstr "Was sind Listen?"
 
 #: ../../source/processing/09_lists.md:28
 msgid ""
 "Lists are a collection of data where each item is identified by an index."
 " The individual values are called *elements*."
-msgstr ""
+msgstr "Eine Liste ist eine Sammlung von Daten, in der jedes Element über einen Index erreichbar ist. Die einzelnen Werte heißen *Elemente*."
 
 #: ../../source/processing/09_lists.md:30
 msgid "Creating Lists"
-msgstr ""
+msgstr "Listen anlegen"
 
 #: ../../source/processing/09_lists.md:32
 msgid "You can create lists in Python using square brackets:"
-msgstr ""
+msgstr "In Python legst du Listen mit eckigen Klammern an:"
 
 #: ../../source/processing/09_lists.md:39
 msgid "Lists can contain different data types, so this is also valid:"
-msgstr ""
+msgstr "Listen dürfen verschiedene Datentypen enthalten, das ist also auch gültig:"
 
 #: ../../source/processing/09_lists.md:45
 msgid "Length of a List"
-msgstr ""
+msgstr "Länge einer Liste"
 
 #: ../../source/processing/09_lists.md:47
 msgid "The length of a list can be calculated with `len()`:"
-msgstr ""
+msgstr "Die Länge einer Liste liefert `len()`:"
 
 #: ../../source/processing/09_lists.md:54
 msgid "Accessing Elements"
-msgstr ""
+msgstr "Auf Elemente zugreifen"
 
 #: ../../source/processing/09_lists.md:56
 msgid "You access elements of a list using an index:"
-msgstr ""
+msgstr "Elemente erreichst du über einen Index:"
 
 #: ../../source/processing/09_lists.md:62
 msgid "Example:"
-msgstr ""
+msgstr "Beispiel:"
 
 #: ../../source/processing/09_lists.md:71
 msgid "Changing List Elements"
-msgstr ""
+msgstr "Elemente verändern"
 
 #: ../../source/processing/09_lists.md:73
 msgid "You can modify elements by index:"
-msgstr ""
+msgstr "Elemente änderst du über den Index:"
 
 #: ../../source/processing/09_lists.md:81
 msgid "append()"
@@ -106,7 +105,7 @@ msgstr "append()"
 msgid ""
 "Python lists are dynamic and can be changed. Use `append()` to add an "
 "element:"
-msgstr ""
+msgstr "Python-Listen sind veränderbar. Mit `append()` hängst du ein Element an:"
 
 #: ../../source/processing/09_lists.md:91
 msgid "in"
@@ -114,19 +113,19 @@ msgstr "in"
 
 #: ../../source/processing/09_lists.md:93
 msgid "The `in` keyword checks if an element is in a list:"
-msgstr ""
+msgstr "Das Schlüsselwort `in` prüft, ob ein Element in der Liste steht:"
 
 #: ../../source/processing/09_lists.md:101
 msgid "Example: Months"
-msgstr ""
+msgstr "Beispiel: Monate"
 
 #: ../../source/processing/09_lists.md:103
 msgid "Instead of using individual variables, we can use a list for the months:"
-msgstr ""
+msgstr "Statt einzelner Variablen nutzen wir eine Liste für die Monate:"
 
 #: ../../source/processing/09_lists.md:121
 msgid "Or:"
-msgstr ""
+msgstr "Oder:"
 
 #: ../../source/processing/09_lists.md:159
 msgid "![months](../_images/months.png)"
@@ -138,19 +137,19 @@ msgstr "Monate"
 
 #: ../../source/processing/09_lists.md:161
 msgid "Storing Graphical Objects"
-msgstr ""
+msgstr "Grafik-Objekte speichern"
 
 #: ../../source/processing/09_lists.md:163
 msgid ""
 "We can also store objects in lists. This is often used for collision "
 "detection."
-msgstr ""
+msgstr "Auch Objekte lassen sich in Listen speichern. Das wird oft für Kollisionen genutzt."
 
 #: ../../source/processing/09_lists.md:165
 msgid ""
 "For example, we want to create a program where green circles should be "
 "collected and red ones avoided:"
-msgstr ""
+msgstr "Ein Programm, in dem grüne Kreise eingesammelt und rote gemieden werden, zum Beispiel:"
 
 #~ msgid ""
 #~ "Oft wollen wir viele ähnliche Elemente"

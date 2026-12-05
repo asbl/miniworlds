@@ -8,6 +8,7 @@ on:
       - docs/source/index.md
       - docs/source/api/actor.md
       - docs/source/api/world.md
+      - docs/source/tutorial/**
       - .github/workflows/markdown-lint.yml
   push:
     branches:
@@ -18,6 +19,7 @@ on:
       - docs/source/index.md
       - docs/source/api/actor.md
       - docs/source/api/world.md
+      - docs/source/tutorial/**
       - .github/workflows/markdown-lint.yml
 
 jobs:
@@ -40,4 +42,7 @@ jobs:
           DEVELOP.md \
           docs/source/index.md \
           docs/source/api/actor.md \
-          docs/source/api/world.md
+          docs/source/api/world.md \
+          docs/source/tutorial/index.md \
+          docs/source/tutorial/hex_world.md \
+          docs/source/tutorial/browser_editor.md

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 4.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 06:37+0100\n"
+"POT-Creation-Date: 2026-12-05 11:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -24,154 +24,164 @@ msgid "Tutorials"
 msgstr ""
 
 #: ../../source/tutorial/index.md:3
-msgid "Kapitel in dieser Dokumentation"
+msgid "Chapters in this documentation"
 msgstr ""
 
 #: ../../source/tutorial/index.md:5
-msgid "Diese Kapitel sind frei verfügbar:"
+msgid "These chapters are freely available:"
 msgstr ""
 
-#: ../../source/tutorial/index.md
-msgid "Kapitel"
+#: ../../source/tutorial/index.md:7 ../../source/tutorial/index.md:31
+msgid "Chapter"
 msgstr ""
 
-#: ../../source/tutorial/index.md
-msgid "Thema"
+#: ../../source/tutorial/index.md:7 ../../source/tutorial/index.md:31
+msgid "Topic"
 msgstr ""
 
-#: ../../source/tutorial/index.md
-msgid "[Konzepte und erste Schritte](../concepts/concept_imports.md)"
+#: ../../source/tutorial/index.md:7
+msgid "[First steps in the browser editor](browser_editor.md)"
 msgstr ""
 
-#: ../../source/tutorial/index.md
-msgid "Imports, Schleifen, Funktionen, `self`"
-msgstr ""
-
-#: ../../source/tutorial/index.md
-msgid "[Zeichnen mit Processing](../processing/01_first_steps_drawing.md)"
-msgstr ""
-
-#: ../../source/tutorial/index.md
-msgid "Formen, Farben, Variablen, Bewegung, Listen, Bildverarbeitung"
-msgstr ""
-
-#: ../../source/tutorial/index.md
-msgid "[Hex-Welten](hex_world.md)"
-msgstr ""
-
-#: ../../source/tutorial/index.md
-msgid "Sechseckige Welten für Brettspiele wie Catan"
-msgstr ""
-
-#: ../../source/tutorial/index.md
-msgid "[API-Referenz: World](../api/world.md)"
-msgstr ""
-
-#: ../../source/tutorial/index.md
-msgid "Alle Eigenschaften und Methoden einer Welt"
-msgstr ""
-
-#: ../../source/tutorial/index.md:14
+#: ../../source/tutorial/index.md:9
 msgid ""
-"Vollständige, lauffähige Programme liegen in der Beispielsammlung "
+"Programming without installing anything: start, try things out, "
+"understand errors"
+msgstr ""
+
+#: ../../source/tutorial/index.md:9
+msgid "[Concepts and first steps](../concepts/concept_imports.md)"
+msgstr ""
+
+#: ../../source/tutorial/index.md:10
+msgid "Imports, loops, functions, `self`"
+msgstr ""
+
+#: ../../source/tutorial/index.md:10
+msgid "[Drawing with Processing](../processing/01_first_steps_drawing.md)"
+msgstr ""
+
+#: ../../source/tutorial/index.md:11
+msgid "Shapes, colours, variables, movement, lists, image processing"
+msgstr ""
+
+#: ../../source/tutorial/index.md:11
+msgid "[Hex worlds](hex_world.md)"
+msgstr ""
+
+#: ../../source/tutorial/index.md:12
+msgid "Hexagonal worlds for board games such as Catan"
+msgstr ""
+
+#: ../../source/tutorial/index.md:12
+msgid "[API reference: World](../api/world.md)"
+msgstr ""
+
+#: ../../source/tutorial/index.md:13
+msgid "Every property and method of a world"
+msgstr ""
+
+#: ../../source/tutorial/index.md:15
+msgid ""
+"Complete, runnable programs live in the examples collection "
 "[miniworlds_examples](https://github.com/asbl/miniworlds_examples)."
 msgstr ""
 
-#: ../../source/tutorial/index.md:17
-msgid "Hex-Welten"
+#: ../../source/tutorial/index.md:18
+msgid "Hex worlds"
 msgstr ""
 
-#: ../../source/tutorial/index.md:19
+#: ../../source/tutorial/index.md:20
 msgid ""
-"Ein Schritt-für-Schritt-Tutorial für sechseckige Welten (für Brettspiele "
-"wie Catan) findest du hier: [Tutorial: Hex Worlds](hex_world.md)."
+"A step-by-step tutorial for hexagonal worlds (for board games such as "
+"Catan) is here: [Tutorial: Hex Worlds](hex_world.md)."
 msgstr ""
 
-#: ../../source/tutorial/index.md:22
-msgid "Interaktiver Kurs (Objects First)"
+#: ../../source/tutorial/index.md:23
+msgid "Interactive course (Objects First)"
 msgstr ""
 
-#: ../../source/tutorial/index.md:24
+#: ../../source/tutorial/index.md:25
 msgid ""
-"Der interaktive Kurs \"Objects First\" liegt außerhalb dieser "
-"Dokumentation im Kurs-Ordner `courses/miniworlds_examples` des Werkzeugs "
-"`course-sync`. Er ist nur mit Zugriff auf dieses Repository erreichbar."
+"The interactive course \"Objects First\" lives outside this documentation"
+" in the course folder `courses/miniworlds_examples` of the tool `course-"
+"sync`. It is only reachable with access to that repository."
 msgstr ""
 
-#: ../../source/tutorial/index.md:28
-msgid "Kursinhalte:"
+#: ../../source/tutorial/index.md:29
+msgid "Course contents:"
 msgstr ""
 
-#: ../../source/tutorial/index.md
+#: ../../source/tutorial/index.md:31
 msgid "001"
 msgstr ""
 
-#: ../../source/tutorial/index.md
+#: ../../source/tutorial/index.md:31
 msgid "Installation"
 msgstr ""
 
-#: ../../source/tutorial/index.md
+#: ../../source/tutorial/index.md:31
 msgid "002"
 msgstr ""
 
-#: ../../source/tutorial/index.md
-msgid "Die erste Welt"
+#: ../../source/tutorial/index.md:31
+msgid "The first world"
 msgstr ""
 
-#: ../../source/tutorial/index.md
+#: ../../source/tutorial/index.md:31
 msgid "003"
 msgstr ""
 
-#: ../../source/tutorial/index.md
+#: ../../source/tutorial/index.md:31
 msgid "Actors"
 msgstr ""
 
-#: ../../source/tutorial/index.md
+#: ../../source/tutorial/index.md:31
 msgid "004"
 msgstr ""
 
-#: ../../source/tutorial/index.md
-msgid "Bewegung"
+#: ../../source/tutorial/index.md:31
+msgid "Movement"
 msgstr ""
 
-#: ../../source/tutorial/index.md
+#: ../../source/tutorial/index.md:31
 msgid "005"
 msgstr ""
 
-#: ../../source/tutorial/index.md
-msgid "Kollisionen"
+#: ../../source/tutorial/index.md:31
+msgid "Collisions"
 msgstr ""
 
-#: ../../source/tutorial/index.md
+#: ../../source/tutorial/index.md:31
 msgid "006"
 msgstr ""
 
-#: ../../source/tutorial/index.md
+#: ../../source/tutorial/index.md:31
 msgid "Events"
 msgstr ""
 
-#: ../../source/tutorial/index.md
+#: ../../source/tutorial/index.md:31
 msgid "007"
 msgstr ""
 
-#: ../../source/tutorial/index.md
-msgid "Fortgeschrittene Themen"
+#: ../../source/tutorial/index.md:31
+msgid "Advanced topics"
 msgstr ""
 
-#: ../../source/tutorial/index.md
+#: ../../source/tutorial/index.md:31
 msgid "008"
 msgstr ""
 
-#: ../../source/tutorial/index.md
-msgid "Tiled Worlds"
+#: ../../source/tutorial/index.md:31
+msgid "Tiled worlds"
 msgstr ""
 
-#: ../../source/tutorial/index.md:41
-msgid "Lokale Vorschau"
+#: ../../source/tutorial/index.md:42
+msgid "Local preview"
 msgstr ""
 
-#: ../../source/tutorial/index.md:48
-msgid "Danach ist die Vorschau unter <http://127.0.0.1:8765/> erreichbar."
+#: ../../source/tutorial/index.md:49
+msgid "After that the preview is reachable at <http://127.0.0.1:8765/>."
 msgstr ""
 
 #~ msgid ""
@@ -182,4 +192,100 @@ msgstr ""
 #~ msgstr ""
 
 #~ msgid "Kursinhalte"
+#~ msgstr ""
+
+#~ msgid "Kapitel in dieser Dokumentation"
+#~ msgstr ""
+
+#~ msgid "Diese Kapitel sind frei verfügbar:"
+#~ msgstr ""
+
+#~ msgid "Kapitel"
+#~ msgstr ""
+
+#~ msgid "Thema"
+#~ msgstr ""
+
+#~ msgid "[Erste Schritte im Browser-Editor](browser_editor.md)"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Ohne Installation programmieren: starten, "
+#~ "ausprobieren, Fehler verstehen"
+#~ msgstr ""
+
+#~ msgid "[Konzepte und erste Schritte](../concepts/concept_imports.md)"
+#~ msgstr ""
+
+#~ msgid "Imports, Schleifen, Funktionen, `self`"
+#~ msgstr ""
+
+#~ msgid "[Zeichnen mit Processing](../processing/01_first_steps_drawing.md)"
+#~ msgstr ""
+
+#~ msgid "Formen, Farben, Variablen, Bewegung, Listen, Bildverarbeitung"
+#~ msgstr ""
+
+#~ msgid "[Hex-Welten](hex_world.md)"
+#~ msgstr ""
+
+#~ msgid "Sechseckige Welten für Brettspiele wie Catan"
+#~ msgstr ""
+
+#~ msgid "[API-Referenz: World](../api/world.md)"
+#~ msgstr ""
+
+#~ msgid "Alle Eigenschaften und Methoden einer Welt"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Vollständige, lauffähige Programme liegen in"
+#~ " der Beispielsammlung "
+#~ "[miniworlds_examples](https://github.com/asbl/miniworlds_examples)."
+#~ msgstr ""
+
+#~ msgid "Hex-Welten"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Ein Schritt-für-Schritt-Tutorial für "
+#~ "sechseckige Welten (für Brettspiele wie "
+#~ "Catan) findest du hier: [Tutorial: Hex"
+#~ " Worlds](hex_world.md)."
+#~ msgstr ""
+
+#~ msgid "Interaktiver Kurs (Objects First)"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Der interaktive Kurs \"Objects First\" "
+#~ "liegt außerhalb dieser Dokumentation im "
+#~ "Kurs-Ordner `courses/miniworlds_examples` des "
+#~ "Werkzeugs `course-sync`. Er ist nur "
+#~ "mit Zugriff auf dieses Repository "
+#~ "erreichbar."
+#~ msgstr ""
+
+#~ msgid "Kursinhalte:"
+#~ msgstr ""
+
+#~ msgid "Die erste Welt"
+#~ msgstr ""
+
+#~ msgid "Bewegung"
+#~ msgstr ""
+
+#~ msgid "Kollisionen"
+#~ msgstr ""
+
+#~ msgid "Fortgeschrittene Themen"
+#~ msgstr ""
+
+#~ msgid "Tiled Worlds"
+#~ msgstr ""
+
+#~ msgid "Lokale Vorschau"
+#~ msgstr ""
+
+#~ msgid "Danach ist die Vorschau unter <http://127.0.0.1:8765/> erreichbar."
 #~ msgstr ""

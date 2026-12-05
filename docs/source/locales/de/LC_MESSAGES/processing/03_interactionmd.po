@@ -20,183 +20,177 @@ msgstr ""
 "Generated-By: Babel 2.17.0\n"
 
 #: ../../source/processing/03_interactionmd.md:1
-#, fuzzy
 msgid "Interaction"
 msgstr "Interaktion"
 
 #: ../../source/processing/03_interactionmd.md:3
-#, fuzzy
 msgid "`on_setup` and `act`"
-msgstr "on_setup und act"
+msgstr "`on_setup` und `act`"
 
 #: ../../source/processing/03_interactionmd.md:5
 msgid ""
 "Until now, you've written commands sequentially, and they were executed "
 "from top to bottom."
-msgstr ""
+msgstr "Bisher hast du Befehle nacheinander geschrieben; sie wurden von oben nach unten ausgeführt."
 
 #: ../../source/processing/03_interactionmd.md:7
 msgid ""
 "If you want to write an interactive program, you'll need to break away "
 "from that pattern."
-msgstr ""
+msgstr "Für ein interaktives Programm musst du dieses Muster verlassen."
 
 #: ../../source/processing/03_interactionmd.md:9
 msgid ""
 "You can **register** methods that are called at certain times or in "
 "response to specific events."
-msgstr ""
+msgstr "Du kannst Methoden **registrieren**, die zu bestimmten Zeitpunkten oder bei bestimmten Ereignissen aufgerufen werden."
 
 #: ../../source/processing/03_interactionmd.md:11
 msgid "We’ll start with two simple methods: `on_setup` and `act`:"
-msgstr ""
+msgstr "Wir beginnen mit zwei einfachen Methoden: `on_setup` und `act`:"
 
 #: ../../source/processing/03_interactionmd.md:13
 msgid "`on_setup` is called **once** when the `World` is created."
-msgstr ""
+msgstr "`on_setup` wird **einmal** aufgerufen, wenn die `World` erzeugt wird."
 
 #: ../../source/processing/03_interactionmd.md:14
 msgid "`act` is called **continuously**, once per time unit (or frame)."
-msgstr ""
+msgstr "`act` wird **fortlaufend** aufgerufen, einmal pro Zeiteinheit (Frame)."
 
 #: ../../source/processing/03_interactionmd.md:16
-#, fuzzy
 msgid "The following program:"
-msgstr "The following program:"
+msgstr "Das folgende Programm:"
 
 #: ../../source/processing/03_interactionmd.md:33
 msgid "Produces the output:"
-msgstr ""
+msgstr "erzeugt diese Ausgabe:"
 
 #: ../../source/processing/03_interactionmd.md:44
-#, fuzzy
 msgid "Code Blocks"
-msgstr "Code-Blöcke"
+msgstr "Codeblöcke"
 
 #: ../../source/processing/03_interactionmd.md:46
 msgid ""
 "The line `def on_setup(self):` ends with a colon. Below it is a **code "
 "block**."
-msgstr ""
+msgstr "Die Zeile `def on_setup(self):` endet mit einem Doppelpunkt. Darunter steht ein **Codeblock**."
 
 #: ../../source/processing/03_interactionmd.md:48
 msgid ""
 "The contents of the function are **indented**. Everything with the same "
 "indentation belongs to the same block."
-msgstr ""
+msgstr "Der Inhalt der Funktion ist **eingerückt**. Alles mit derselben Einrückung gehört zum selben Block."
 
 #: ../../source/processing/03_interactionmd.md:65
 msgid ""
 "When `on_setup` is called, only the indented four lines are executed—not "
 "the last one."
-msgstr ""
+msgstr "Beim Aufruf von `on_setup` werden nur die vier eingerückten Zeilen ausgeführt – nicht die letzte."
 
 #: ../../source/processing/03_interactionmd.md:67
 msgid ""
 "**Note**: In Python, it's standard to use **4 spaces** for indentation. "
 "Technically, any consistent indentation (2, 3, 5 spaces or tabs) is "
 "valid, but using 4 spaces is considered good style."
-msgstr ""
+msgstr "**Hinweis**: In Python sind **4 Leerzeichen** Einrückung Standard. Technisch geht jede gleichbleibende Einrückung (2, 3, 5 Leerzeichen oder Tabs), 4 Leerzeichen gelten aber als guter Stil."
 
 #: ../../source/processing/03_interactionmd.md:72
-#, fuzzy
 msgid "Frame Rate – How Often Is `act()` Called?"
-msgstr "Bildrate - Wie oft wird act() aufgerufen"
+msgstr "Bildrate – wie oft wird `act()` aufgerufen?"
 
 #: ../../source/processing/03_interactionmd.md:74
 msgid ""
 "You can configure how often `act()` is called using the `world.fps` and "
 "`world.speed` attributes:"
-msgstr ""
+msgstr "Wie oft `act()` aufgerufen wird, steuerst du über `world.fps` und `world.speed`:"
 
 #: ../../source/processing/03_interactionmd.md:76
 msgid ""
 "`world.fps` sets the **frame rate** (frames per second). Like a flipbook,"
 " this defines how often the screen is redrawn. Default is 60 frames per "
 "second."
-msgstr ""
+msgstr "`world.fps` setzt die **Bildrate** (Frames pro Sekunde). Wie bei einem Daumenkino legt sie fest, wie oft der Bildschirm neu gezeichnet wird. Standard sind 60 Bilder pro Sekunde."
 
 #: ../../source/processing/03_interactionmd.md:79
 msgid ""
 "`world.frame` stores the current frame number. It counts upward from the "
 "start."
-msgstr ""
+msgstr "`world.frame` enthält die aktuelle Frame-Nummer. Sie zählt ab dem Start nach oben."
 
 #: ../../source/processing/03_interactionmd.md:81
 msgid ""
 "`world.speed` defines how often `act()` is called per second. A value of "
 "60 means `act()` is called once every 60 frames."
-msgstr ""
+msgstr "`world.speed` legt fest, wie oft `act()` pro Sekunde aufgerufen wird. Bei 60 wird `act()` alle 60 Frames einmal ausgeführt."
 
 #: ../../source/processing/03_interactionmd.md:101
 msgid "This will produce:"
-msgstr ""
+msgstr "Das ergibt:"
 
 #: ../../source/processing/03_interactionmd.md:111
 msgid ""
 "Because only **1 frame per second** is rendered, and `act()` is triggered"
 " every 3rd frame—so every 3 seconds."
-msgstr ""
+msgstr "Denn es wird nur **1 Frame pro Sekunde** gezeichnet und `act()` jedes dritte Frame ausgelöst – also alle 3 Sekunden."
 
 #: ../../source/processing/03_interactionmd.md:115
 msgid "⚠️ Warning: Incorrect Indentation"
-msgstr ""
+msgstr "⚠️ Achtung: falsche Einrückung"
 
 #: ../../source/processing/03_interactionmd.md:117
 msgid ""
 "Be careful with indentation, as incorrect placement can lead to "
 "unexpected behavior."
-msgstr ""
+msgstr "Achte auf die Einrückung: falsche Einrückung führt zu unerwartetem Verhalten."
 
 #: ../../source/processing/03_interactionmd.md:119
 msgid "Example:"
-msgstr ""
+msgstr "Beispiel:"
 
 #: ../../source/processing/03_interactionmd.md:141
 #: ../../source/processing/03_interactionmd.md:303
 msgid "Output:"
-msgstr ""
+msgstr "Ausgabe:"
 
 #: ../../source/processing/03_interactionmd.md:152
 msgid "Explanation:"
-msgstr ""
+msgstr "Erklärung:"
 
 #: ../../source/processing/03_interactionmd.md:154
 msgid "`on_setup()` is called immediately after creating the `World`."
-msgstr ""
+msgstr "`on_setup()` wird direkt nach dem Erzeugen der `World` aufgerufen."
 
 #: ../../source/processing/03_interactionmd.md:155
 msgid "Then the two unindented `print()` statements are run."
-msgstr ""
+msgstr "Danach laufen die beiden nicht eingerückten `print()`-Zeilen."
 
 #: ../../source/processing/03_interactionmd.md:156
 msgid "Finally, after `run()` is started, `act()` is triggered repeatedly."
-msgstr ""
+msgstr "Erst wenn `run()` läuft, wird `act()` immer wieder ausgelöst."
 
 #: ../../source/processing/03_interactionmd.md:158
 msgid "Make sure your statements are inside the correct code blocks."
-msgstr ""
+msgstr "Achte darauf, dass deine Anweisungen im richtigen Codeblock stehen."
 
 #: ../../source/processing/03_interactionmd.md:162
-#, fuzzy
 msgid "Mouse Interactions"
-msgstr "Maus-Interaktionen"
+msgstr "Maus-Interaktion"
 
 #: ../../source/processing/03_interactionmd.md:164
 msgid ""
 "In **miniworlds**, interactions occur via **events**, such as keyboard "
 "and mouse input."
-msgstr ""
+msgstr "In **miniworlds** läuft Interaktion über **Ereignisse**, etwa Tastatur- und Maus-Eingaben."
 
 #: ../../source/processing/03_interactionmd.md:166
 msgid ""
 "You can use `world.mouse.get_position()` to retrieve the current mouse "
 "position:"
-msgstr ""
+msgstr "Mit `world.mouse.get_position()` liest du die aktuelle Mausposition:"
 
 #: ../../source/processing/03_interactionmd.md:184
 msgid "This draws a circle that follows the mouse:"
-msgstr ""
+msgstr "So zeichnet ein Kreis der Maus hinterher:"
 
 #: ../../source/processing/03_interactionmd.md:186
 msgid "Get the mouse position"
@@ -204,14 +198,13 @@ msgstr "Ermittle die Mausposition"
 
 #: ../../source/processing/03_interactionmd.md:188
 msgid "To draw lines, you need the current and previous mouse position:"
-msgstr ""
+msgstr "Für Linien brauchst du die aktuelle und die vorherige Mausposition:"
 
 #: ../../source/processing/03_interactionmd.md:206
 msgid "Draw lines using mouse"
-msgstr ""
+msgstr "Linien mit der Maus zeichnen"
 
 #: ../../source/processing/03_interactionmd.md:210
-#, fuzzy
 msgid "Listener Methods"
 msgstr "Listener-Methoden"
 
@@ -219,43 +212,43 @@ msgstr "Listener-Methoden"
 msgid ""
 "You can respond to specific events like mouse clicks by registering "
 "**listener methods**, e.g., `on_mouse_left`:"
-msgstr ""
+msgstr "Auf bestimmte Ereignisse wie einen Mausklick reagierst du mit **Listener-Methoden**, zum Beispiel `on_mouse_left`:"
 
 #: ../../source/processing/03_interactionmd.md:238
 msgid "Mouse click to change color"
-msgstr ""
+msgstr "Mausklick ändert die Farbe"
 
 #: ../../source/processing/03_interactionmd.md:242
 msgid "Keyboard Input"
-msgstr ""
+msgstr "Tastatur-Eingaben"
 
 #: ../../source/processing/03_interactionmd.md:244
 msgid "You can also respond to keyboard input:"
-msgstr ""
+msgstr "Auch auf Tastendrücke kannst du reagieren:"
 
 #: ../../source/processing/03_interactionmd.md:268
 msgid "This program responds to pressing **A** or **B**:"
-msgstr ""
+msgstr "Dieses Programm reagiert auf **A** oder **B**:"
 
 #: ../../source/processing/03_interactionmd.md:270
 msgid "<kbd>a</kbd>: red ellipse"
-msgstr ""
+msgstr "<kbd>a</kbd>: rote Ellipse"
 
 #: ../../source/processing/03_interactionmd.md:271
 msgid "<kbd>b</kbd>: green ellipse"
-msgstr ""
+msgstr "<kbd>b</kbd>: grüne Ellipse"
 
 #: ../../source/processing/03_interactionmd.md:275
 msgid "Using Randomness"
-msgstr ""
+msgstr "Zufall nutzen"
 
 #: ../../source/processing/03_interactionmd.md:277
 msgid "Python's `random` library lets you create interesting visual effects."
-msgstr ""
+msgstr "Mit der Bibliothek `random` von Python entstehen interessante Effekte."
 
 #: ../../source/processing/03_interactionmd.md:279
 msgid "For example, this creates a circle with a random color:"
-msgstr ""
+msgstr "Ein Kreis in einer zufälligen Farbe zum Beispiel so:"
 
 #: ../../source/processing/03_interactionmd.md:305
 msgid "changing colors"

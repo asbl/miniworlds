@@ -21,44 +21,43 @@ msgstr ""
 
 #: ../../source/processing/02_color_and_contour.md:1
 msgid "Colors and Outlines"
-msgstr ""
+msgstr "Farben und Umrandungen"
 
 #: ../../source/processing/02_color_and_contour.md:3
 msgid "Filling Shapes with Color"
-msgstr ""
+msgstr "Formen mit Farbe füllen"
 
 #: ../../source/processing/02_color_and_contour.md:5
 msgid ""
 "You can fill a geometric shape with color using the `fill_color` "
 "attribute:"
-msgstr ""
+msgstr "Du füllst eine Form mit dem Attribut `fill_color`:"
 
 #: ../../source/processing/02_color_and_contour.md:23
 msgid "A **color** is specified as a 3-tuple:"
-msgstr ""
+msgstr "Eine **Farbe** gibst du als 3-Tupel an:"
 
 #: ../../source/processing/02_color_and_contour.md:25
 msgid "The first value is the *red* component"
-msgstr ""
+msgstr "Der erste Wert ist der *Rot*-Anteil"
 
 #: ../../source/processing/02_color_and_contour.md:26
 msgid "The second value is the *green* component"
-msgstr ""
+msgstr "Der zweite Wert ist der *Grün*-Anteil"
 
 #: ../../source/processing/02_color_and_contour.md:27
 msgid "The third value is the *blue* component"
-msgstr ""
+msgstr "Der dritte Wert ist der *Blau*-Anteil"
 
 #: ../../source/processing/02_color_and_contour.md:29
 msgid "By mixing these values, you get a specific color:"
-msgstr ""
+msgstr "Aus der Mischung dieser Werte entsteht eine bestimmte Farbe:"
 
 #: ../../source/processing/02_color_and_contour.md:31
 msgid "rgb colors"
 msgstr "RGB-Farben"
 
 #: ../../source/processing/02_color_and_contour.md:33
-#, fuzzy
 msgid "Variables"
 msgstr "Variablen"
 
@@ -68,33 +67,32 @@ msgid ""
 "without assigning them names, so we couldn’t refer to them later. In this"
 " case, we gave names to the rectangles (e.g., `r`), so we can access and "
 "modify them later."
-msgstr ""
+msgstr "Hier kommen *Variablen* ins Spiel. In den Beispielen davor haben wir Objekte erzeugt, ohne ihnen einen Namen zu geben – später konnten wir sie deshalb nicht mehr ansprechen. Jetzt geben wir den Rechtecken Namen (zum Beispiel `r`), sodass wir sie später verändern können."
 
 #: ../../source/processing/02_color_and_contour.md:38
 msgid ""
 "For example, `r.fill_color = (255, 0, 0)` means we are changing the fill "
 "color of the rectangle named `r`."
-msgstr ""
+msgstr "`r.fill_color = (255, 0, 0)` bedeutet zum Beispiel: Wir ändern die Füllfarbe des Rechtecks, das `r` heißt."
 
 #: ../../source/processing/02_color_and_contour.md:42
-#, fuzzy
 msgid "Border"
-msgstr "Grenzen"
+msgstr "Rand"
 
 #: ../../source/processing/02_color_and_contour.md:44
 msgid ""
 "Any geometric shape can have a **border**. You can set the border’s "
 "thickness using the `border` attribute (an integer), and its color with "
 "`border_color`."
-msgstr ""
+msgstr "Jede Form kann einen **Rand** haben. Seine Dicke setzt du mit `border` (eine ganze Zahl), seine Farbe mit `border_color`."
 
 #: ../../source/processing/02_color_and_contour.md:47
 msgid "The following example creates a red rectangle with a yellow border:"
-msgstr ""
+msgstr "Das folgende Beispiel erzeugt ein rotes Rechteck mit gelbem Rand:"
 
 #: ../../source/processing/02_color_and_contour.md:61
 msgid "Output:"
-msgstr ""
+msgstr "Ausgabe:"
 
 #: ../../source/processing/02_color_and_contour.md:63
 msgid "borders"
@@ -102,20 +100,19 @@ msgstr "Grenzen"
 
 #: ../../source/processing/02_color_and_contour.md:67
 msgid "Fill Toggle"
-msgstr ""
+msgstr "Füllung an- und abschalten"
 
 #: ../../source/processing/02_color_and_contour.md:69
 msgid ""
 "You can also create shapes with only a border and no fill. Use the `fill`"
 " attribute to control whether the shape has a fill."
-msgstr ""
+msgstr "Du kannst Formen auch nur mit Rand und ohne Füllung zeichnen. Das Attribut `fill` entscheidet, ob die Form gefüllt ist."
 
 #: ../../source/processing/02_color_and_contour.md:72
 msgid "This rectangle has no fill:"
-msgstr ""
+msgstr "Dieses Rechteck hat keine Füllung:"
 
 #: ../../source/processing/02_color_and_contour.md:88
-#, fuzzy
 msgid "The World"
 msgstr "Die Welt"
 
@@ -123,25 +120,23 @@ msgstr "Die Welt"
 msgid ""
 "All shapes are drawn on a `World`. The `World` itself has properties like"
 " size and background color that can be customized."
-msgstr ""
+msgstr "Alle Formen werden auf einer `World` gezeichnet. Die `World` hat selbst Eigenschaften wie Größe und Hintergrundfarbe, die du einstellen kannst."
 
 #: ../../source/processing/02_color_and_contour.md:93
 msgid "See the following example, which sets the size and background color:"
-msgstr ""
+msgstr "Im folgenden Beispiel werden Größe und Hintergrundfarbe gesetzt:"
 
 #: ../../source/processing/02_color_and_contour.md:112
-#, fuzzy
 msgid "🧠 Training"
-msgstr "Schulung"
+msgstr "🧠 Übung"
 
 #: ../../source/processing/02_color_and_contour.md:114
-#, fuzzy
 msgid "Exercise 2.1: Black Face"
-msgstr "Übung 2.1: Black Face"
+msgstr "Aufgabe 2.1: Schwarzes Gesicht"
 
 #: ../../source/processing/02_color_and_contour.md:116
 msgid "Draw the following shape:"
-msgstr ""
+msgstr "Zeichne die folgende Form:"
 
 #: ../../source/processing/02_color_and_contour.md:118
 msgid "![Face](../_images/processing/face2.png)"
