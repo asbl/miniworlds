@@ -111,6 +111,7 @@ class Window:
                     self.mode = True
         if web:
             self._scale_web_canvas()
+            self.app.platform.install_resize_handler(self._scale_web_canvas)
         self._surface.set_alpha(None)
 
     def _scale_web_canvas(self) -> None:

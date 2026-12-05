@@ -63,6 +63,7 @@ class TestWindowPosition(unittest.TestCase):
             toggle_fullscreen=Mock(),
             get_window_inner_size=Mock(return_value=(1024, 768)),
             set_canvas_css_size=Mock(),
+            install_resize_handler=Mock(),
         )
         window = Window.__new__(Window)
         window.app = SimpleNamespace(init=True, platform=platform)
@@ -87,6 +88,7 @@ class TestWindowPosition(unittest.TestCase):
             set_mode=Mock(return_value=surface),
             get_window_inner_size=Mock(return_value=(1000, 800)),
             set_canvas_css_size=Mock(),
+            install_resize_handler=Mock(),
         )
         window = Window.__new__(Window)
         window.app = SimpleNamespace(init=True, platform=platform)
@@ -108,6 +110,7 @@ class TestWindowPosition(unittest.TestCase):
             set_mode=Mock(return_value=surface),
             get_window_inner_size=Mock(return_value=(500, 1000)),
             set_canvas_css_size=Mock(),
+            install_resize_handler=Mock(),
         )
         window = Window.__new__(Window)
         window.app = SimpleNamespace(init=True, platform=platform)
@@ -128,6 +131,7 @@ class TestWindowPosition(unittest.TestCase):
             set_mode=Mock(return_value=surface),
             get_window_inner_size=Mock(return_value=(1024, 768)),
             set_canvas_css_size=Mock(),
+            install_resize_handler=Mock(),
         )
         window = Window.__new__(Window)
         window.app = SimpleNamespace(init=True, platform=platform)
@@ -148,6 +152,7 @@ class TestWindowPosition(unittest.TestCase):
             set_mode=Mock(return_value=surface),
             get_window_inner_size=Mock(return_value=(0, 0)),
             set_canvas_css_size=Mock(),
+            install_resize_handler=Mock(),
         )
         window = Window.__new__(Window)
         window.app = SimpleNamespace(init=True, platform=platform)

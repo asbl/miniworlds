@@ -42,8 +42,8 @@ def test_add_image_from_path_keeps_original_source_size(tmp_path):
     assert entry["image"].get_size() == (64, 64)
 
 
-def _write_png(path):
-    surf = pygame.Surface((2, 2))
+def _write_png(path, size=(2, 2)):
+    surf = pygame.Surface(size)
     surf.fill((255, 0, 0))
     pygame.image.save(surf, str(path))
     return str(path).replace("/", os.sep)
@@ -80,3 +80,25 @@ def test_app_reset_clears_image_cache(tmp_path):
     App.reset(unittest=True, file=__file__)
 
     assert not ImageManager._images_dict
+
+
+def test_image_cache_respects_the_byte_budget(tmp_path):
+    pygame.init()
+    ImageManager.clear_cache()
+    old_bytes = ImageManager.MAX_CACHE_BYTES
+    old_size = ImageManager.MAX_CACHE_SIZE
+    ImageManager.MAX_CACHE_BYTES = 40 * 1024  # ~2 surfaces of 64x64
+    ImageManager.MAX_CACHE_SIZE = 100
+    try:
+        paths = [_write_png(tmp_path / f"big_{i}.png", size=(64, 64)) for i in range(4)]
+        for path in paths:
+            ImageManager.load_image(path)
+        assert ImageManager._cache_bytes <= ImageManager.MAX_CACHE_BYTES
+        assert len(ImageManager._images_dict) < len(paths)
+        assert list(ImageManager._images_dict) == paths[-len(ImageManager._images_dict):]
+    finally:
+        ImageManager.MAX_CACHE_BYTES = old_bytes
+        ImageManager.MAX_CACHE_SIZE = old_size
+        ImageManager.clear_cache()
+
+    assert ImageManager._cache_bytes == 0

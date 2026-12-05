@@ -724,6 +724,10 @@ def test_miniworlds_data_list_world_loads_from_pypi_in_browser() -> None:
     # miniworlds-data is installed by name from PyPI (see runner.html), so
     # this proves the published wheel imports and runs inside Pyodide.
     _reset()
+    from js import window
+
+    install_error = getattr(window, "pyodideDataInstallError", None)
+    assert not install_error, f"miniworlds-data install failed: {install_error}"
     from miniworlds_data import ListWorld
 
     world = ListWorld([5, 2, 9, 1, 6, 3], cell_width=40, bar_height=80)
@@ -761,8 +765,11 @@ async def test_web_scaled_canvas_maps_pointer_to_world_coordinates() -> None:
             await asyncio.sleep(0.01)
         assert world.frame >= 1
 
-        from js import MouseEvent, document
-        from pyodide.ffi import to_js
+        try:
+            from js import MouseEvent, document
+            from pyodide.ffi import to_js
+        except ImportError:
+            return  # no DOM (web worker): the CSS scaling is a no-op there
 
         canvas = document.getElementById("canvas")
         rect = canvas.getBoundingClientRect()

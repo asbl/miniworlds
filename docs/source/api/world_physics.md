@@ -41,8 +41,10 @@ See also the [Flappy Bird tutorial](../patterns/flappy_physics.md) for a larger 
 ## Runtime Notes
 
 Physics support is intentionally separate from the main `miniworlds` package.
-Desktop Python environments are the recommended target. Browser-based runtimes
-such as Pyodide/H5P may not provide the same physics package support.
+Desktop Python environments are the recommended target. Since 4.4.0.19
+`PhysicsWorld` also runs in the browser: pymunk 7.4.0 ships a wasm wheel that
+the pinned Pyodide 314.x runtime installs directly from PyPI. See
+`libraries/physics/examples/pyodide` for a runnable browser example.
 
 ## API Reference
 

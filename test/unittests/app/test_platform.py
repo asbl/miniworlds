@@ -195,6 +195,39 @@ class TestPlatformFramePacing(unittest.TestCase):
         display.quit.assert_not_called()
 
 
+class TestPlatformResizeHandler(unittest.TestCase):
+    def test_resize_handler_is_noop_on_desktop(self):
+        adapter = PlatformAdapter()
+        adapter.is_web = lambda: False
+
+        adapter.install_resize_handler(lambda: None)
+
+        self.assertIsNone(adapter._resize_proxy)
+
+    def test_resize_handler_registers_and_removes_in_browser(self):
+        listeners = {}
+        window = SimpleNamespace(
+            addEventListener=lambda name, proxy: listeners.setdefault(name, proxy),
+            removeEventListener=lambda name, proxy: listeners.pop(name, None),
+        )
+        fake_js = SimpleNamespace(window=window)
+        fake_ffi = SimpleNamespace(create_proxy=lambda function: function)
+        adapter = PlatformAdapter()
+        adapter.is_web = lambda: True
+        calls = []
+
+        with patch.dict(sys.modules, {"pyodide": SimpleNamespace(), "pyodide.ffi": fake_ffi, "js": fake_js}):
+            adapter.install_resize_handler(lambda: calls.append(1))
+            self.assertIn("resize", listeners)
+            listeners["resize"](None)
+            self.assertEqual(calls, [1])
+
+            adapter.remove_resize_handler()
+
+        self.assertNotIn("resize", listeners)
+        self.assertIsNone(adapter._resize_proxy)
+
+
 class TestPlatformCanvasScaling(unittest.TestCase):
     def _make_web_adapter(self, js_module):
         adapter = PlatformAdapter()

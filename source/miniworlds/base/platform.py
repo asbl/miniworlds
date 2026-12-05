@@ -21,6 +21,7 @@ class PlatformAdapter:
         self._raf = None
         self._raf_unavailable = False
         self._create_once_callable = None
+        self._resize_proxy = None
 
     def is_web(self) -> bool:
         return sys.platform == "emscripten"
@@ -156,6 +157,34 @@ class PlatformAdapter:
         except ImportError:
             return None
         return getattr(js, name, None)
+
+    def install_resize_handler(self, callback) -> None:
+        """Web only: call ``callback`` when the browser window is resized.
+
+        The callback is kept alive by the adapter and must be removed with
+        :meth:`remove_resize_handler` (done when the mainloop finalizes).
+        """
+        if not self.is_web() or self._resize_proxy is not None:
+            return
+        window = self._get_js_global("window")
+        if window is None:
+            return
+        try:
+            from pyodide.ffi import create_proxy
+        except ImportError:
+            return
+        proxy = create_proxy(lambda _event=None: callback())
+        window.addEventListener("resize", proxy)
+        self._resize_proxy = proxy
+
+    def remove_resize_handler(self) -> None:
+        """Web only: detach a handler installed by :meth:`install_resize_handler`."""
+        if self._resize_proxy is None:
+            return
+        window = self._get_js_global("window")
+        if window is not None:
+            window.removeEventListener("resize", self._resize_proxy)
+        self._resize_proxy = None
 
     def _get_dom_canvas(self):
         # Prefer the canvas SDL/Emscripten actually renders into; fall back

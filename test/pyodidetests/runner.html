@@ -40,9 +40,15 @@ await micropip.install([${JSON.stringify(wheelUrl)}])
       const dataSpec = "__DATA_SPEC__";
       if (dataSpec) {
         window.pyodideTestProgress = "installing miniworlds-data from PyPI";
-        await pyodide.runPythonAsync(
-          "import micropip\nawait micropip.install(" + JSON.stringify(dataSpec) + ", deps=False)"
-        );
+        try {
+          await pyodide.runPythonAsync(
+            "import micropip\nawait micropip.install(" + JSON.stringify(dataSpec) + ", deps=False)"
+          );
+        } catch (error) {
+          // Keep the suite running: only the miniworlds-data test should fail
+          // when PyPI is unreachable or the pinned release was yanked.
+          window.pyodideDataInstallError = String(error?.message || error);
+        }
       }
       // pymunk ships PyPI wasm wheels (pyemscripten_2026_0) since 7.3.0,
       // which Pyodide 314 installs directly by name. run.py fills in
