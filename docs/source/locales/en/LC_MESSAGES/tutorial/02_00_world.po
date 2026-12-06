@@ -1,0 +1,121 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023, Andreas Siebel
+# This file is distributed under the same license as the miniworlds package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: miniworlds 2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 22:22+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: gpt-po v1.1.1\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/tutorial/02_00_world.md:1
+msgid "Worlds and backgrounds"
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:3
+msgid ""
+"A world gives your actors a place to live. Here you will choose its size "
+"and add a background image."
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:6
+msgid "Getting Started"
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:8
+msgid "To create a world, you only need a few lines of code:"
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:20
+msgid "What happens in this code?"
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:22
+msgid ""
+"**Import the library**: The first line imports the Miniworlds library, "
+"which provides all the necessary functions."
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:24
+msgid ""
+"**Create a world**: The call `World(600, 300)` creates a new world. This "
+"defines the world’s size: 600 pixels wide and 300 pixels tall."
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:26
+msgid ""
+"**Start the world**: `world.run()` starts the world and displays it on "
+"screen. You can think of this line like pressing “Play” — the world "
+"becomes visible only after this."
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:30
+msgid "Take a look at the following image showing the first step:"
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:32
+msgid "![First miniworlds Example](../_images/01firstworld.png)"
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:32
+#: ../../source/tutorial/02_00_world.md:63
+msgid "First miniworlds Example"
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:34
+msgid "Adding a Background"
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:36
+msgid ""
+"To avoid having an empty world, you can add an image as a background. "
+"You’ll need an image saved in the `images` folder of your project. Your "
+"project structure might look like this:"
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:47
+msgid ""
+"Once you’ve placed your image (e.g., `grass.png`) in the `images` folder,"
+" you can add it to your world using the `add_background` method:"
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:63
+msgid "![First miniworlds Example](../_images/pixel_addbackground.png)"
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:65
+msgid "What’s happening here?"
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:67
+msgid ""
+"The method `add_background(\"images/grass.png\")` loads the image "
+"`grass.png` from the specified path and sets it as the background for "
+"your world."
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:73
+msgid ""
+"There are different types of `Worlds` in Miniworlds. The `TiledWorld` is "
+"specifically designed for games using tiled layouts, such as top-down "
+"RPGs."
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:80
+msgid "[Concept: Naming and Variables](../concepts/concept_naming.md)"
+msgstr ""
+
+#: ../../source/tutorial/02_00_world.md:84
+msgid "[Concept: Imports](../concepts/concept_imports.md)"
+msgstr ""

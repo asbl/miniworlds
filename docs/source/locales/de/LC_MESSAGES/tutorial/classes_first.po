@@ -1,0 +1,145 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 5, Andreas Siebel
+# This file is distributed under the same license as the miniworlds package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: miniworlds 4.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 23:04+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/tutorial/classes_first.md:1
+msgid "Miniworlds tutorial (Classes First)"
+msgstr "Miniworlds-Tutorial (Classes First)"
+
+#: ../../source/tutorial/classes_first.md:3
+msgid ""
+"Build a game in which a blue player collects gold coins. You will define "
+"a class for the player, give the world its own setup method and keep "
+"score. Use [Your first world](first_world.md) to set up Python or the "
+"browser editor. You can run every program here without downloading "
+"images."
+msgstr ""
+"Baue ein Spiel, in dem eine blaue Figur Goldmünzen sammelt. Du definierst"
+" eine Klasse für die Figur, gibst der Welt eine eigene Methode zum "
+"Einrichten und zählst die Punkte. Unter [Deine erste "
+"Welt](first_world.md) findest du Hilfe beim Einrichten von Python oder "
+"beim Start im Browser-Editor. Für die Programme auf dieser Seite brauchst"
+" du keine Bilddateien."
+
+#: ../../source/tutorial/classes_first.md:8
+msgid "Define a player"
+msgstr "Eine Spielfigur definieren"
+
+#: ../../source/tutorial/classes_first.md:10
+msgid ""
+"`class Player(Circle)` defines a new kind of circle. Each time you create"
+" a `Player`, miniworlds calls its `on_setup()` method. Miniworlds also "
+"calls the keyboard methods by name while you hold an arrow key. Inside a "
+"method, `self` is the player whose method is running."
+msgstr ""
+"`class Player(Circle)` definiert eine neue Art von Kreis. Jedes Mal, wenn"
+" du einen `Player` erzeugst, ruft miniworlds seine Methode `on_setup()` "
+"auf. Solange du eine Pfeiltaste gedrückt hältst, ruft miniworlds die "
+"passende Tastaturmethode anhand ihres Namens auf. In einer Methode "
+"bezeichnet `self` die Spielfigur, für die die Methode gerade läuft."
+
+#: ../../source/tutorial/classes_first.md:36
+msgid ""
+"Click inside the world and hold an arrow key. The circle moves four "
+"pixels at a time. The limits in the methods leave room for its radius of "
+"16 pixels."
+msgstr ""
+"Klicke in die Welt und halte eine Pfeiltaste gedrückt. Der Kreis bewegt "
+"sich in Schritten von vier Pixeln. Die Grenzen in den Methoden "
+"berücksichtigen seinen Radius von 16 Pixeln."
+
+#: ../../source/tutorial/classes_first.md:39
+msgid "Blue player on a light blue world"
+msgstr "Blaue Spielfigur auf hellblauem Hintergrund"
+
+#: ../../source/tutorial/classes_first.md:42
+msgid "The world with one player."
+msgstr "Die Welt mit einer Spielfigur."
+
+#: ../../source/tutorial/classes_first.md:45
+msgid "Put setup in the world class"
+msgstr "Die Welt in ihrer Klasse einrichten"
+
+#: ../../source/tutorial/classes_first.md:47
+msgid ""
+"Keep the import and the `Player` class. Replace everything after the "
+"class with this code. `CoinGame` inherits from `World`, just as `Player` "
+"inherits from `Circle`."
+msgstr ""
+"Behalte den Import und die Klasse `Player`. Ersetze den Code nach der "
+"Klasse durch dieses Beispiel. `CoinGame` erbt von `World`, genau wie "
+"`Player` von `Circle` erbt."
+
+#: ../../source/tutorial/classes_first.md:62
+msgid ""
+"The result looks the same. `world.run()` starts the game and calls the "
+"world's `on_setup()` method. The method stores the player in "
+"`self.player` so other methods on this world can refer to it."
+msgstr ""
+"Das Ergebnis sieht gleich aus. `world.run()` startet das Spiel und ruft "
+"die Methode `on_setup()` der Welt auf. Dort speichert die Welt ihre "
+"Spielfigur als `self.player`, damit auch andere Methoden dieser Welt "
+"darauf zugreifen können."
+
+#: ../../source/tutorial/classes_first.md:66
+msgid "Add coins and keep score"
+msgstr "Münzen hinzufügen und Punkte zählen"
+
+#: ../../source/tutorial/classes_first.md:68
+msgid ""
+"Replace your program with the complete version below. Each `Coin` has the"
+" same appearance. A coin is collected when the player detects it. The "
+"player gets the score display through `self.world` and updates it with "
+"`inc()`."
+msgstr ""
+"Ersetze dein Programm durch die vollständige Version unten. Alle "
+"`Coin`-Objekte sehen gleich aus. Sobald die Spielfigur eine Münze "
+"erkennt, sammelt sie sie ein. Über `self.world` greift die Figur auf die "
+"Punktanzeige zu und erhöht den Wert mit `inc()`."
+
+#: ../../source/tutorial/classes_first.md:123
+msgid ""
+"Use the four arrow keys to collect the coins. The score rises once for "
+"each coin. Press **R** to reset the world. The world runs `on_setup()` "
+"again to place the player, create the coins and set the score back to "
+"zero."
+msgstr ""
+"Sammle die Münzen mit den vier Pfeiltasten ein. Jede Münze gibt einen "
+"Punkt. Drücke **R**, um die Welt zurückzusetzen. Die Welt ruft erneut "
+"`on_setup()` auf, um die Spielfigur und die Münzen zu platzieren und den "
+"Punktestand wieder auf null zu setzen."
+
+#: ../../source/tutorial/classes_first.md:127
+msgid "Blue player, two gold coins and a score of one"
+msgstr "Blaue Spielfigur, zwei Goldmünzen und ein Punkt"
+
+#: ../../source/tutorial/classes_first.md:130
+msgid "The game after collecting the first coin."
+msgstr "Das Spiel, nachdem du die erste Münze eingesammelt hast."
+
+#: ../../source/tutorial/classes_first.md:133
+msgid ""
+"Try placing a fourth coin by adding a position to the list in "
+"`CoinGame.on_setup()`. For a larger example with actors that use classes,"
+" continue with the [Maze game](../patterns/maze_game.md)."
+msgstr ""
+"Platziere eine vierte Münze, indem du der Liste in `CoinGame.on_setup()` "
+"eine Position hinzufügst. Ein größeres Beispiel mit Klassen für die "
+"Spielfiguren findest du im [Labyrinth-Spiel](../patterns/maze_game.md)."

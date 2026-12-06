@@ -55,6 +55,12 @@ world.run()
 Click inside the world and hold the left or right arrow key. The blue circle
 moves along the horizontal axis.
 
+```{figure} ../_images/tutorial_objects_first_world.png
+:alt: Blue circle in the middle of a light blue world
+
+The first world before you move the circle.
+```
+
 - `World(400, 240)` creates a world 400 pixels wide and 240 pixels high.
 - `Circle((200, 120), 20)` places a circle with radius 20 at the centre.
 - `@player.register` connects each function to the circle. While you hold an
@@ -70,6 +76,7 @@ Then add an `on_key_pressed_up` function before `world.run()`. Decrease
 `self.y` to make the circle move up. In a pixel world, `x` increases to the
 right and `y` increases downwards.
 
-If the program stops with an error, see
-[Reading error messages](errors.md). For another project, return to the
-[tutorials](index.md).
+Continue with [Worlds and backgrounds](02_00_world.md) in the
+[Objects First tutorial](objects_first.md), or build a game with your own
+classes in [Classes First](classes_first.md). If the program stops with an
+error, see [Reading error messages](errors.md).

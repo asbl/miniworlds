@@ -1,0 +1,113 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 5, Andreas Siebel
+# This file is distributed under the same license as the miniworlds package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: miniworlds 4.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 23:04+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/tutorial/classes_first.md:1
+msgid "Miniworlds tutorial (Classes First)"
+msgstr ""
+
+#: ../../source/tutorial/classes_first.md:3
+msgid ""
+"Build a game in which a blue player collects gold coins. You will define "
+"a class for the player, give the world its own setup method and keep "
+"score. Use [Your first world](first_world.md) to set up Python or the "
+"browser editor. You can run every program here without downloading "
+"images."
+msgstr ""
+
+#: ../../source/tutorial/classes_first.md:8
+msgid "Define a player"
+msgstr ""
+
+#: ../../source/tutorial/classes_first.md:10
+msgid ""
+"`class Player(Circle)` defines a new kind of circle. Each time you create"
+" a `Player`, miniworlds calls its `on_setup()` method. Miniworlds also "
+"calls the keyboard methods by name while you hold an arrow key. Inside a "
+"method, `self` is the player whose method is running."
+msgstr ""
+
+#: ../../source/tutorial/classes_first.md:36
+msgid ""
+"Click inside the world and hold an arrow key. The circle moves four "
+"pixels at a time. The limits in the methods leave room for its radius of "
+"16 pixels."
+msgstr ""
+
+#: ../../source/tutorial/classes_first.md:39
+msgid "Blue player on a light blue world"
+msgstr ""
+
+#: ../../source/tutorial/classes_first.md:42
+msgid "The world with one player."
+msgstr ""
+
+#: ../../source/tutorial/classes_first.md:45
+msgid "Put setup in the world class"
+msgstr ""
+
+#: ../../source/tutorial/classes_first.md:47
+msgid ""
+"Keep the import and the `Player` class. Replace everything after the "
+"class with this code. `CoinGame` inherits from `World`, just as `Player` "
+"inherits from `Circle`."
+msgstr ""
+
+#: ../../source/tutorial/classes_first.md:62
+msgid ""
+"The result looks the same. `world.run()` starts the game and calls the "
+"world's `on_setup()` method. The method stores the player in "
+"`self.player` so other methods on this world can refer to it."
+msgstr ""
+
+#: ../../source/tutorial/classes_first.md:66
+msgid "Add coins and keep score"
+msgstr ""
+
+#: ../../source/tutorial/classes_first.md:68
+msgid ""
+"Replace your program with the complete version below. Each `Coin` has the"
+" same appearance. A coin is collected when the player detects it. The "
+"player gets the score display through `self.world` and updates it with "
+"`inc()`."
+msgstr ""
+
+#: ../../source/tutorial/classes_first.md:123
+msgid ""
+"Use the four arrow keys to collect the coins. The score rises once for "
+"each coin. Press **R** to reset the world. The world runs `on_setup()` "
+"again to place the player, create the coins and set the score back to "
+"zero."
+msgstr ""
+
+#: ../../source/tutorial/classes_first.md:127
+msgid "Blue player, two gold coins and a score of one"
+msgstr ""
+
+#: ../../source/tutorial/classes_first.md:130
+msgid "The game after collecting the first coin."
+msgstr ""
+
+#: ../../source/tutorial/classes_first.md:133
+msgid ""
+"Try placing a fourth coin by adding a position to the list in "
+"`CoinGame.on_setup()`. For a larger example with actors that use classes,"
+" continue with the [Maze game](../patterns/maze_game.md)."
+msgstr ""

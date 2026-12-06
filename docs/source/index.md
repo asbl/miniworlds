@@ -13,6 +13,10 @@ install miniworlds on your computer later.
 
 ## Learn and look up
 
+- [Miniworlds tutorial (Objects First)](tutorial/objects_first.md) — a course
+  from worlds and actors to movement, collisions and game state.
+- [Miniworlds tutorial (Classes First)](tutorial/classes_first.md) — build a
+  coin game with classes for the world and its actors.
 - [Drawing with miniworlds](processing/index.rst) — a course from shapes and
   colours to animation and image processing.
 - [Python concepts](concepts/index.md) — imports, variables, loops, functions
@@ -40,9 +44,6 @@ examples use images from [Kenney](https://www.kenney.nl/assets).
 :hidden:
 
 tutorial/index
-tutorial/browser_editor
-tutorial/first_world
-tutorial/errors
 ```
 
 ```{toctree}

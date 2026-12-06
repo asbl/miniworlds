@@ -1,0 +1,297 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023, Andreas Siebel
+# This file is distributed under the same license as the miniworlds package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: miniworlds 2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 22:22+0100\n"
+"PO-Revision-Date: 2025-07-07 20:12+0200\n"
+"Last-Translator: gpt-po v1.1.1\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/tutorial/03_00_actors.md:1
+msgid "Actors"
+msgstr "Actors"
+
+#: ../../source/tutorial/03_00_actors.md:3
+msgid "Actors: Building Blocks of Your World"
+msgstr "Actors: Die Bausteine deiner Welt"
+
+#: ../../source/tutorial/03_00_actors.md:5
+msgid ""
+"An **actor** is anything in your world that can move or be changed. It "
+"could be a character controlled by the player or an object like a wall or"
+" obstacle. In Miniworlds, every actor is an independent object that "
+"appears in the world and can interact with other objects."
+msgstr ""
+"Ein Actor ist alles in deiner World, das sich bewegen oder verändert "
+"werden kann. Es kann sich um eine Figur handeln, die vom Spieler "
+"gesteuert wird, oder um ein Objekt wie eine Wand oder ein Hindernis. In "
+"Miniworlds ist jeder Actor ein eigenständiges Objekt, das in der World "
+"erscheint und mit anderen Objekten interagieren kann."
+
+#: ../../source/tutorial/03_00_actors.md:11
+msgid "Creating an Actor"
+msgstr "Einen Actor erstellen"
+
+#: ../../source/tutorial/03_00_actors.md:13
+msgid ""
+"Let’s start by placing an actor in your world. We’ll first create a "
+"simple world with a background and place an actor in it:"
+msgstr ""
+"Lass uns damit beginnen, einen Actor in deiner World zu platzieren. "
+"Zuerst erstellen wir eine einfache World mit einem Background und "
+"platzieren einen Actor darin:"
+
+#: ../../source/tutorial/03_00_actors.md:32
+#: ../../source/tutorial/03_00_actors.md:36
+#: ../../source/tutorial/03_00_actors.md:97
+#: ../../source/tutorial/03_00_actors.md:99
+#: ../../source/tutorial/03_00_actors.md:103
+msgid "Output"
+msgstr "Ausgabe"
+
+#: ../../source/tutorial/03_00_actors.md:39
+msgid "Explanation"
+msgstr "Erklärung"
+
+#: ../../source/tutorial/03_00_actors.md:41
+msgid ""
+"We create an actor at position x=100, y=40. It is shown as a purple "
+"rectangle because it doesn’t have a costume yet."
+msgstr ""
+"Wir erstellen einen Actor an der Position x=100, y=40. Er wird als "
+"lilafarbenes Rechteck angezeigt, weil er noch kein Costume hat."
+
+#: ../../source/tutorial/03_00_actors.md:43
+msgid "Note that the **origin** of the coordinate system is at the **top left**."
+msgstr ""
+"Beachte, dass der **Ursprung** des Koordinatensystems sich in der "
+"**oberen linken** Ecke befindet."
+
+#: ../../source/tutorial/03_00_actors.md:45
+msgid "Coordinate system"
+msgstr "Das Koordinatensystem"
+
+#: ../../source/tutorial/03_00_actors.md:49
+msgid "Example: Coordinate system"
+msgstr "Beispiel: Das Koordinatensystem"
+
+#: ../../source/tutorial/03_00_actors.md:52
+msgid "The position (100, 40) refers to the **center point** of the actor."
+msgstr "Die Position (100, 40) bezeichnet den **Mittelpunkt** des Actors."
+
+#: ../../source/tutorial/03_00_actors.md:54
+msgid "Costumes"
+msgstr "Costumes / Kostüme"
+
+#: ../../source/tutorial/03_00_actors.md:56
+msgid ""
+"Every actor in Miniworlds can wear a **costume**, which defines its "
+"visual appearance. A costume is simply an image assigned to the actor to "
+"give it a visual identity."
+msgstr ""
+"Jeder Actor in Miniworlds kann ein **Costume** tragen, das sein äußeres "
+"Erscheinungsbild / Appearance festlegt. Ein Costume ist einfach ein Bild,"
+" das dem Actor zugewiesen wird, um ihm eine visuelle Identität zu "
+"verleihen."
+
+#: ../../source/tutorial/03_00_actors.md:60
+msgid "Step 1: Prepare Images"
+msgstr "Schritt 1: Bilder vorbereiten"
+
+#: ../../source/tutorial/03_00_actors.md:62
+msgid ""
+"Before you can add a costume to an actor, copy the image files into your "
+"project’s `images` folder. A typical project structure might look like "
+"this:"
+msgstr ""
+"Bevor du einem Actor ein Costume hinzufügen kannst, kopiere die "
+"Bilddateien in den `images`-Ordner deines Projekts. Eine typische "
+"Projektstruktur könnte so aussehen:"
+
+#: ../../source/tutorial/03_00_actors.md:75
+msgid "Step 2: Add a Costume"
+msgstr "Schritt 2: Ein Kostüm hinzufügen"
+
+#: ../../source/tutorial/03_00_actors.md:77
+msgid ""
+"Once your images are ready, you can assign a costume to your actor using "
+"the `add_costume()` method:"
+msgstr ""
+"Sobald deine Bilder bereit sind, kannst du deinem Actor mit der Methode "
+"`add_costume()` ein Costume zuweisen:"
+
+#: ../../source/tutorial/03_00_actors.md:106
+msgid "The actor with a costume"
+msgstr "Der Actor mit Kostüm"
+
+#: ../../source/tutorial/03_00_actors.md:108
+msgid ""
+"After running the program, you’ll see an actor with the costume "
+"`knight.png`."
+msgstr ""
+"Nach dem Ausführen des Programms siehst du einen Actor mit dem Costume "
+"`knight.png`."
+
+#: ../../source/tutorial/03_00_actors.md:110
+msgid "Bonus: Experiment with Your Own Costumes"
+msgstr "Eigene Kostüme ausprobieren"
+
+#: ../../source/tutorial/03_00_actors.md:112
+msgid "Now that you know how to assign costumes, you can get creative:"
+msgstr "Jetzt, da du weißt, wie man Costumes zuweist, kannst du kreativ werden:"
+
+#: ../../source/tutorial/03_00_actors.md:114
+msgid "Create your own images and save them in the `images` folder."
+msgstr "Erstelle deine eigenen Bilder und speichere sie im Ordner `images`."
+
+#: ../../source/tutorial/03_00_actors.md:115
+msgid "Change the position and appearance of your actors."
+msgstr "Ändere die Position und das Aussehen deiner Actors."
+
+#: ../../source/tutorial/03_00_actors.md:117
+msgid "Add these lines before `world.run()` to place another actor in the world."
+msgstr ""
+"Füge diese Zeilen vor `world.run()` ein, um einen weiteren Actor in die "
+"Welt zu setzen."
+
+#: ../../source/tutorial/03_00_actors.md:126
+msgid "Summary"
+msgstr "Zusammenfassung"
+
+#: ../../source/tutorial/03_00_actors.md:128
+msgid "Actors get a costume using the `add_costume()` method."
+msgstr "Mit der Methode `add_costume()` gibst du einem Actor ein Kostüm."
+
+#: ../../source/tutorial/03_00_actors.md:129
+msgid "The images must be saved in the correct folder to be found."
+msgstr ""
+"Die Bilder müssen im richtigen Ordner gespeichert sein, damit sie "
+"gefunden werden können."
+
+#: ../../source/tutorial/03_00_actors.md:130
+msgid ""
+"You can place and customize as many actors as you like with different "
+"costumes."
+msgstr ""
+"Du kannst beliebig viele Actors mit unterschiedlichen Costumes platzieren"
+" und anpassen."
+
+#: ../../source/tutorial/03_00_actors.md:133
+msgid "FAQ"
+msgstr "Häufige Fragen"
+
+#: ../../source/tutorial/03_00_actors.md:135
+msgid "FAQ: Common Issues and Solutions"
+msgstr "FAQ: Häufige Probleme und Lösungen"
+
+#: ../../source/tutorial/03_00_actors.md:137
+msgid "My actor is facing the wrong direction. What can I do?"
+msgstr "Mein Actor schaut in die falsche Richtung. Was kann ich tun?"
+
+#: ../../source/tutorial/03_00_actors.md:139
+msgid ""
+"If your actor is pointing in the wrong direction, here are two simple "
+"fixes:"
+msgstr ""
+"Wenn dein Actor in die falsche Richtung zeigt, gibt es zwei einfache "
+"Lösungen:"
+
+#: ../../source/tutorial/03_00_actors.md:141
+msgid "Problem Description"
+msgstr "Problem Beschreibung"
+
+#: ../../source/tutorial/03_00_actors.md:143
+msgid "Problem"
+msgstr "Problem"
+
+#: ../../source/tutorial/03_00_actors.md:157
+#: ../../source/tutorial/03_00_actors.md:165
+msgid "Actor orientation"
+msgstr "Actor Ausrichtung"
+
+#: ../../source/tutorial/03_00_actors.md:161
+msgid ""
+"The image is oriented upwards.   However, Miniworlds expects images to "
+"face to the right."
+msgstr ""
+"Das Bild zeigt nach oben. Miniworlds geht davon aus, dass Bilder nach "
+"rechts zeigen."
+
+#: ../../source/tutorial/03_00_actors.md:169
+msgid "So in this example, the actor appears to be facing the wrong direction."
+msgstr ""
+"In diesem Beispiel sieht es so aus, als schaue der Actor in die falsche "
+"Richtung."
+
+#: ../../source/tutorial/03_00_actors.md:172
+msgid "Solution"
+msgstr "Lösung"
+
+#: ../../source/tutorial/03_00_actors.md:174
+msgid ""
+"**Rotate the image**: You can rotate the image using an image editor so "
+"that it faces the desired direction (usually rightwards)."
+msgstr ""
+"**Bild drehen**: Du kannst das Bild mit einem Bildbearbeitungsprogramm so"
+" drehen, dass es in die gewünschte Richtung zeigt (in der Regel nach "
+"rechts)."
+
+#: ../../source/tutorial/03_00_actors.md:177
+msgid ""
+"**Adjust orientation in code**: Alternatively, you can rotate the costume"
+" directly in Miniworlds using the `orientation` attribute:"
+msgstr ""
+"**Ausrichtung im Code anpassen**: Alternativ kannst du das Costume direkt"
+" in Miniworlds über das Attribut `orientation` drehen:"
+
+#: ../../source/tutorial/03_00_actors.md:185
+msgid ""
+"You can also use other values like `-90` or `180` to get the correct "
+"orientation, depending on how your image is designed."
+msgstr ""
+"Du kannst auch andere Werte wie `-90` oder `180` verwenden, um die "
+"richtige Ausrichtung zu erreichen – je nachdem, wie dein Bild gestaltet "
+"ist."
+
+#: ../../source/tutorial/03_00_actors.md:188
+msgid "The example above can be corrected like this:"
+msgstr "Das obige Beispiel kann so korrigiert werden:"
+
+#: ../../source/tutorial/03_00_actors.md:203
+msgid "**Explanation**:"
+msgstr "**Erklärung**:"
+
+#: ../../source/tutorial/03_00_actors.md:205
+msgid ""
+"The image was rotated -90° to the left relative to the expected position."
+" This correction makes the actor face the right direction in-game."
+msgstr ""
+"Das Bild war um -90° nach links gegenüber der erwarteten Position "
+"gedreht. Diese Korrektur sorgt dafür, dass der Actor im Spiel in die "
+"richtige Richtung schaut."
+
+#: ../../source/tutorial/03_00_actors.md:208
+msgid "How do I prevent the costume from rotating with the actor?"
+msgstr "Wie verhindere ich, dass sich das Costume mit dem Actor mitdreht?"
+
+#: ../../source/tutorial/03_00_actors.md:210
+msgid ""
+"If you want the costume to stay fixed and not rotate with the actor’s "
+"movement or orientation, you can disable costume rotation by setting "
+"`is_rotatable` to `False`:"
+msgstr ""
+"Wenn du möchtest, dass sich das Costume nicht mit der Bewegung oder "
+"Ausrichtung des Actors mitdreht, kannst du die Drehung des Costumes "
+"deaktivieren, indem du `is_rotatable` auf `False` setzt:"

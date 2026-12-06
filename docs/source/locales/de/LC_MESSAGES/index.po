@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 21:30+0100\n"
+"POT-Creation-Date: 2026-12-06 23:04+0100\n"
 "PO-Revision-Date: 2025-07-07 17:40+0200\n"
 "Last-Translator: gpt-po v1.1.1\n"
 "Language: de\n"
@@ -19,16 +19,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: ../../source/index.md:6
-#: ../../source/index.md:37
+#: ../../source/index.md:6 ../../source/index.md:41
 msgid "Get started"
 msgstr "Einstieg"
 
-#: ../../source/index.md:48
+#: ../../source/index.md:49
 msgid "Learn and build"
 msgstr "Lernen und Projekte bauen"
 
-#: ../../source/index.md:58
+#: ../../source/index.md:59
 msgid "Reference"
 msgstr "Nachschlagen"
 
@@ -75,13 +74,30 @@ msgstr "Lernen und nachschlagen"
 
 #: ../../source/index.md:16
 msgid ""
+"[Miniworlds tutorial (Objects First)](tutorial/objects_first.md) — a "
+"course from worlds and actors to movement, collisions and game state."
+msgstr ""
+"[Miniworlds-Tutorial (Objects First)](tutorial/objects_first.md) — ein "
+"Kurs von Welten und Figuren bis zu Bewegung, Kollisionen und "
+"Spielzustand."
+
+#: ../../source/index.md:18
+msgid ""
+"[Miniworlds tutorial (Classes First)](tutorial/classes_first.md) — build "
+"a coin game with classes for the world and its actors."
+msgstr ""
+"[Miniworlds-Tutorial (Classes First)](tutorial/classes_first.md) — baue "
+"ein Münzspiel mit Klassen für die Welt und ihre Figuren."
+
+#: ../../source/index.md:20
+msgid ""
 "[Drawing with miniworlds](processing/index.rst) — a course from shapes "
 "and colours to animation and image processing."
 msgstr ""
 "[Zeichnen mit miniworlds](processing/index.rst) – Der Kurs führt von "
 "Formen und Farben bis zu Animation und Bildverarbeitung."
 
-#: ../../source/index.md:18
+#: ../../source/index.md:22
 msgid ""
 "[Python concepts](concepts/index.md) — imports, variables, loops, "
 "functions and `self`."
@@ -89,7 +105,7 @@ msgstr ""
 "[Python-Konzepte](concepts/index.md) – Importe, Variablen, Schleifen, "
 "Funktionen und `self`."
 
-#: ../../source/index.md:20
+#: ../../source/index.md:24
 msgid ""
 "[Project guides](patterns/index.md) — games to build and techniques for "
 "your own project."
@@ -97,7 +113,7 @@ msgstr ""
 "[Projektanleitungen](patterns/index.md) – Baue Spiele nach und lerne "
 "Techniken für dein eigenes Projekt."
 
-#: ../../source/index.md:22
+#: ../../source/index.md:26
 msgid ""
 "[API reference](api/index.md) — classes, methods and properties such as "
 "[World](api/world.md) and [Actor](api/actor.md)."
@@ -105,7 +121,7 @@ msgstr ""
 "[API-Referenz](api/index.md) – Klassen, Methoden und Eigenschaften, etwa "
 "von [World](api/world.md) und [Actor](api/actor.md)."
 
-#: ../../source/index.md:24
+#: ../../source/index.md:28
 msgid ""
 "[Sub-libraries](libraries/index.md) — robot, turtle, physics and data "
 "structures."
@@ -113,11 +129,11 @@ msgstr ""
 "[Zusatzbibliotheken](libraries/index.md) – Roboter, Turtle, Physik und "
 "Datenstrukturen."
 
-#: ../../source/index.md:27
+#: ../../source/index.md:31
 msgid "Examples"
 msgstr "Beispiele"
 
-#: ../../source/index.md:29
+#: ../../source/index.md:33
 msgid ""
 "Find complete projects with source code and assets in the [miniworlds "
 "examples collection](https://github.com/asbl/miniworlds_examples)."
@@ -126,7 +142,7 @@ msgstr ""
 "[miniworlds-"
 "Beispielsammlung](https://github.com/asbl/miniworlds_examples)."
 
-#: ../../source/index.md:32
+#: ../../source/index.md:36
 msgid ""
 "miniworlds is inspired by [Greenfoot](https://www.greenfoot.org/). Many "
 "examples use images from [Kenney](https://www.kenney.nl/assets)."
@@ -134,7 +150,7 @@ msgstr ""
 "miniworlds ist von [Greenfoot](https://www.greenfoot.org/) inspiriert. "
 "Viele Beispiele nutzen Bilder von [Kenney](https://www.kenney.nl/assets)."
 
-#: ../../source/index.md:35
+#: ../../source/index.md:39
 msgid "[Source code and issue tracker](https://github.com/asbl/miniworlds)"
 msgstr ""
 "[Quellcode und Fehlermeldungen auf "

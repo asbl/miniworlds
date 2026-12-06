@@ -1,0 +1,106 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023, Andreas Siebel
+# This file is distributed under the same license as the miniworlds package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: miniworlds 2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 22:22+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: gpt-po v1.1.1\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/tutorial/05_movement.md:1
+msgid "Movement"
+msgstr ""
+
+#: ../../source/tutorial/05_movement.md:3
+msgid "Basics"
+msgstr ""
+
+#: ../../source/tutorial/05_movement.md:5
+msgid ""
+"Before we dive deeper into movement functions, here’s a quick recap of "
+"the core concepts:"
+msgstr ""
+
+#: ../../source/tutorial/05_movement.md:8
+msgid ""
+"You can directly control an actor’s position and orientation using "
+"**`self.direction`**, **`self.x`**, **`self.y`**, and "
+"**`self.position`**."
+msgstr ""
+
+#: ../../source/tutorial/05_movement.md:11
+msgid ""
+"In addition, Miniworlds provides special methods that let an actor move "
+"straight ahead or in specific directions."
+msgstr ""
+
+#: ../../source/tutorial/05_movement.md:14
+msgid "The `move()` Function"
+msgstr ""
+
+#: ../../source/tutorial/05_movement.md:16
+msgid ""
+"The **`move()`** method moves your actor forward in the direction they "
+"are currently facing (based on **`direction`**). If you change the "
+"**`direction`** beforehand, the movement will automatically follow the "
+"new orientation."
+msgstr ""
+
+#: ../../source/tutorial/05_movement.md:28
+msgid "`turn_left()` and `turn_right()`"
+msgstr ""
+
+#: ../../source/tutorial/05_movement.md:30
+msgid ""
+"With **`turn_left()`** and **`turn_right()`**, you can rotate the actor "
+"by a specified number of degrees to the left or right:"
+msgstr ""
+
+#: ../../source/tutorial/05_movement.md:33
+msgid "**`player.turn_left(degrees)`**: Rotates the actor **left** by `degrees`"
+msgstr ""
+
+#: ../../source/tutorial/05_movement.md:34
+msgid "**`player.turn_right(degrees)`**: Rotates the actor **right** by `degrees`"
+msgstr ""
+
+#: ../../source/tutorial/05_movement.md:36
+msgid "Example"
+msgstr ""
+
+#: ../../source/tutorial/05_movement.md:66
+msgid "`move_in_direction()`"
+msgstr ""
+
+#: ../../source/tutorial/05_movement.md:68
+msgid ""
+"As an alternative to regular movement, you can use "
+"**`move_in_direction()`** to move the actor in any direction by "
+"specifying an angle."
+msgstr ""
+
+#: ../../source/tutorial/05_movement.md:71
+msgid "Example: Diagonal movement"
+msgstr ""
+
+#: ../../source/tutorial/05_movement.md:93
+msgid "Example: Move toward the mouse pointer"
+msgstr ""
+
+#: ../../source/tutorial/05_movement.md:95
+msgid ""
+"The following example shows how to make the actor follow the mouse "
+"pointer using **`move_in_direction()`**:"
+msgstr ""

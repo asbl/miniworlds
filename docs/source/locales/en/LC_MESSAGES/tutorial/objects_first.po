@@ -1,0 +1,45 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 5, Andreas Siebel
+# This file is distributed under the same license as the miniworlds package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: miniworlds 4.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 23:04+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/tutorial/objects_first.md:1
+msgid "Miniworlds tutorial (Objects First)"
+msgstr ""
+
+#: ../../source/tutorial/objects_first.md:3
+msgid ""
+"Follow the chapters in order to build worlds with actors. You will give "
+"actors costumes, control them with the keyboard and make them react to "
+"each other. Then you will use animations, timers and a score display."
+msgstr ""
+
+#: ../../source/tutorial/objects_first.md:7
+msgid ""
+"Start with [Your first world](first_world.md) to set up your project. For"
+" examples that load images, use your own image files with the names shown"
+" in the code and put them in the project's `images` folder."
+msgstr ""
+
+#: ../../source/tutorial/objects_first.md:30
+msgid ""
+"Continue with [Classes First](classes_first.md) to define your own kinds "
+"of actors, or try movement and collisions on a grid in the [Maze "
+"game](../patterns/maze_game.md)."
+msgstr ""

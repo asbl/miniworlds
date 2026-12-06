@@ -1,0 +1,140 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023, Andreas Siebel
+# This file is distributed under the same license as the miniworlds package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: miniworlds 2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 22:22+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: gpt-po v1.1.1\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/tutorial/09_timers.md:1
+msgid "Timers"
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:3
+msgid ""
+"With **timers**, you can execute events **with a delay**. This means an "
+"action doesn’t happen immediately, but after a specified delay in frames."
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:7
+msgid ""
+"Timers are useful, for example, if you want something to happen after a "
+"certain amount of time."
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:11
+msgid ""
+"Python’s `time` library offers the function `time.sleep(...)` to create "
+"delays. However, you should **not** use it here, as it causes global "
+"pauses and may lead to unwanted side effects."
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:18
+msgid "Starting a Timer"
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:20
+msgid "To start a timer, you can use the following example:"
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:33
+msgid "Explanation"
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:35
+msgid "After 24 frames, the timer is triggered."
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:36
+msgid ""
+"The timer calls `player.move(80)` and the circle moves 80 pixels to the "
+"right."
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:41
+msgid "Different Timer Types"
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:43
+msgid "There are different types of timers, depending on your use case:"
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:45
+msgid "ActionTimer"
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:47
+msgid ""
+"The **ActionTimer** executes a method once after a set amount of time, "
+"then removes itself automatically. It’s ideal for one-time delayed "
+"actions."
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:55
+msgid ""
+"In this example, the `move` function of the `player` object is executed "
+"once after 24 frames."
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:60
+msgid "LoopActionTimer"
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:62
+msgid ""
+"The **LoopActionTimer** works similarly to the ActionTimer but repeats "
+"the action at regular intervals. It’s ideal for actions that should occur"
+" continuously."
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:70
+msgid "Here, the `move` method of the `player` will be executed every 24 frames."
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:72
+msgid "To stop a `LoopActionTimer`, you can unregister it:"
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:82
+msgid "Linking Timers to Events"
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:84
+msgid ""
+"Just like with sensors, you can configure timers to trigger methods at "
+"specific times. To do this, register methods that should be executed on a"
+" timer event."
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:88
+msgid "Import `timer` and `loop` from `miniworlds` to use these decorators."
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:96
+msgid ""
+"In this case, the `moving` function is executed once after 24 frames, "
+"triggering `player.move()`."
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:99
+msgid "To register a **looping timer** that repeats regularly, use:"
+msgstr ""
+
+#: ../../source/tutorial/09_timers.md:108
+msgid ""
+"Here, the `moving` method is called every 48 frames, turning the actor "
+"left and moving it forward."
+msgstr ""
