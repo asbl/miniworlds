@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 4.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 11:35+0100\n"
+"POT-Creation-Date: 2026-12-06 23:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -89,16 +89,24 @@ msgstr ""
 "Der blaue Kreis bewegt sich waagerecht."
 
 #: ../../source/tutorial/first_world.md:58
+msgid "Blue circle in the middle of a light blue world"
+msgstr "Blauer Kreis in der Mitte einer hellblauen Welt"
+
+#: ../../source/tutorial/first_world.md:61
+msgid "The first world before you move the circle."
+msgstr "Die erste Welt, bevor du den Kreis bewegst."
+
+#: ../../source/tutorial/first_world.md:64
 msgid "`World(400, 240)` creates a world 400 pixels wide and 240 pixels high."
 msgstr ""
 "`World(400, 240)` erzeugt eine Welt mit 400 Pixeln Breite und 240 Pixeln "
 "Höhe."
 
-#: ../../source/tutorial/first_world.md:59
+#: ../../source/tutorial/first_world.md:65
 msgid "`Circle((200, 120), 20)` places a circle with radius 20 at the centre."
 msgstr "`Circle((200, 120), 20)` platziert einen Kreis mit Radius 20 in der Mitte."
 
-#: ../../source/tutorial/first_world.md:60
+#: ../../source/tutorial/first_world.md:66
 msgid ""
 "`@player.register` connects each function to the circle. While you hold "
 "an arrow key, miniworlds calls the matching function. `self` is the "
@@ -108,17 +116,17 @@ msgstr ""
 "eine Pfeiltaste gedrückt hältst, ruft miniworlds die passende Funktion "
 "auf. `self` steht für den Kreis."
 
-#: ../../source/tutorial/first_world.md:62
+#: ../../source/tutorial/first_world.md:68
 msgid "`world.run()` starts the world so it can draw and handle events."
 msgstr ""
 "`world.run()` startet die Welt, damit sie zeichnen und auf Ereignisse "
 "reagieren kann."
 
-#: ../../source/tutorial/first_world.md:64
+#: ../../source/tutorial/first_world.md:70
 msgid "Change the program"
 msgstr "Programm ändern"
 
-#: ../../source/tutorial/first_world.md:66
+#: ../../source/tutorial/first_world.md:72
 msgid ""
 "Try changing both occurrences of `4` to `8` and run the program again. "
 "The circle should move twice as far each time the function is called."
@@ -127,7 +135,7 @@ msgstr ""
 "Programm erneut. Pro Funktionsaufruf sollte sich der Kreis jetzt doppelt "
 "so weit bewegen."
 
-#: ../../source/tutorial/first_world.md:69
+#: ../../source/tutorial/first_world.md:75
 msgid ""
 "Then add an `on_key_pressed_up` function before `world.run()`. Decrease "
 "`self.y` to make the circle move up. In a pixel world, `x` increases to "
@@ -137,13 +145,15 @@ msgstr ""
 "hinzu. Verringere darin `self.y`, damit sich der Kreis nach oben bewegt. "
 "In einer Pixelwelt wächst `x` nach rechts und `y` nach unten."
 
-#: ../../source/tutorial/first_world.md:73
+#: ../../source/tutorial/first_world.md:79
 msgid ""
-"If the program stops with an error, see [Reading error "
-"messages](errors.md). For another project, return to the "
-"[tutorials](index.md)."
+"Continue with [Worlds and backgrounds](02_00_world.md) in the [Objects "
+"First tutorial](objects_first.md), or build a game with your own classes "
+"in [Classes First](classes_first.md). If the program stops with an error,"
+" see [Reading error messages](errors.md)."
 msgstr ""
-"Wenn das Programm mit einem Fehler stoppt, hilft dir [Fehlermeldungen "
-"lesen](errors.md). Weitere Projekte findest du in den "
-"[Tutorials](index.md)."
-
+"Lerne im [Objects-First-Tutorial](objects_first.md) mehr über [Welten und"
+" Hintergründe](02_00_world.md), oder baue in [Classes "
+"First](classes_first.md) ein Spiel mit eigenen Klassen. Wenn dein "
+"Programm mit einem Fehler stoppt, lies [Fehlermeldungen "
+"verstehen](errors.md)."

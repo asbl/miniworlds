@@ -1,0 +1,115 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023, Andreas Siebel
+# This file is distributed under the same license as the miniworlds package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: miniworlds 2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 22:22+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: gpt-po v1.1.1\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/tutorial/06_01_sensors2.md:1
+msgid "Additional Sensors"
+msgstr "Weitere Sensoren"
+
+#: ../../source/tutorial/06_01_sensors2.md:3
+msgid "Checking World Boundaries"
+msgstr "Weltgrenzen prüfen"
+
+#: ../../source/tutorial/06_01_sensors2.md:5
+msgid ""
+"You can also use sensors to check whether an actor is at the edges or "
+"outside the boundaries of the world."
+msgstr ""
+"Mit Sensoren kannst du prüfen, ob ein Actor den Rand berührt oder sich "
+"außerhalb der Welt befindet."
+
+#: ../../source/tutorial/06_01_sensors2.md:8
+msgid "Is the Actor Outside the World?"
+msgstr "Befindet sich der Actor außerhalb der Welt?"
+
+#: ../../source/tutorial/06_01_sensors2.md:10
+msgid ""
+"This function checks whether an actor is no longer within the current "
+"world:"
+msgstr ""
+"Diese Methode prüft, ob sich ein Actor außerhalb der aktuellen Welt "
+"befindet."
+
+#: ../../source/tutorial/06_01_sensors2.md:18
+msgid "Example: A Fish That Turns Around at the World Borders"
+msgstr "Ein Fisch wendet am Rand"
+
+#: ../../source/tutorial/06_01_sensors2.md:20
+msgid ""
+"The following program simulates a fish that automatically turns around "
+"when it reaches the edges of the world:"
+msgstr ""
+"In diesem Beispiel schwimmt ein Fisch hin und her. Sobald er die Welt "
+"verlässt, dreht er um."
+
+#: ../../source/tutorial/06_01_sensors2.md:46
+msgid "Output"
+msgstr "Ausgabe"
+
+#: ../../source/tutorial/06_01_sensors2.md:53
+msgid "Explanation"
+msgstr "Erklärung"
+
+#: ../../source/tutorial/06_01_sensors2.md:55
+msgid ""
+"The method `on_not_detecting_world` is called only when the fish is "
+"detected as being outside the world."
+msgstr ""
+"Miniworlds ruft `on_not_detecting_world` auf, wenn sich der Fisch "
+"außerhalb der Welt befindet."
+
+#: ../../source/tutorial/06_01_sensors2.md:57
+msgid "You can also write the alias `on_detecting_not_on_world`."
+msgstr "Du kannst die Methode auch `on_detecting_not_on_world` nennen."
+
+#: ../../source/tutorial/06_01_sensors2.md:58
+msgid ""
+"It moves the fish back using `move_back()` and then flips its direction "
+"with `flip_x()`."
+msgstr ""
+"Mit `move_back()` schwimmt der Fisch zurück in die Welt. `flip_x()` dreht"
+" seine Blickrichtung um."
+
+#: ../../source/tutorial/06_01_sensors2.md:63
+msgid "Detecting World Borders"
+msgstr "Den Rand erkennen"
+
+#: ../../source/tutorial/06_01_sensors2.md:65
+msgid ""
+"You can also check whether an actor has **reached or touched** the "
+"boundaries of the world:"
+msgstr "Du kannst auch prüfen, ob ein Actor den Rand der Welt **berührt**."
+
+#: ../../source/tutorial/06_01_sensors2.md:68
+msgid "Is the Actor Touching the Borders?"
+msgstr "Berührt der Actor den Rand?"
+
+#: ../../source/tutorial/06_01_sensors2.md:76
+msgid "**Explanation:**"
+msgstr "**Erklärung**"
+
+#: ../../source/tutorial/06_01_sensors2.md:78
+msgid ""
+"When the actor touches one or more edges of the world (e.g., at position "
+"`(0, 0)`), the output might be: `Borders are here! ['left', 'top']`."
+msgstr ""
+"Berührt der Actor einen oder mehrere Ränder der Welt, erscheint zum "
+"Beispiel an der Position `(0, 0)` die Ausgabe `Borders are here! ['left',"
+" 'top']`."

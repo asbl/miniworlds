@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 4.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 21:30+0100\n"
+"POT-Creation-Date: 2026-12-06 23:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -44,35 +44,51 @@ msgid "[Read an error message](errors.md) when Python reports a problem."
 msgstr ""
 
 #: ../../source/tutorial/index.md:11
-msgid "Choose a project"
+msgid "Choose a course"
 msgstr ""
 
 #: ../../source/tutorial/index.md:13
+msgid ""
+"[Miniworlds tutorial (Objects First)](objects_first.md) takes you from "
+"your first world to actors, events, collisions, animations and timers."
+msgstr ""
+
+#: ../../source/tutorial/index.md:15
+msgid ""
+"[Miniworlds tutorial (Classes First)](classes_first.md) builds a coin "
+"game with classes for the world and its actors."
+msgstr ""
+
+#: ../../source/tutorial/index.md:17
 msgid ""
 "[Drawing with miniworlds](../processing/index.rst) is a course in order, "
 "starting with shapes and colours and progressing to motion, loops and "
 "image processing."
 msgstr ""
 
-#: ../../source/tutorial/index.md:16
+#: ../../source/tutorial/index.md:21
+msgid "Choose a project"
+msgstr ""
+
+#: ../../source/tutorial/index.md:23
 msgid ""
 "[Maze game](../patterns/maze_game.md) uses a square grid. Choose it to "
 "practise movement and collisions in a `TiledWorld`."
 msgstr ""
 
-#: ../../source/tutorial/index.md:18
+#: ../../source/tutorial/index.md:25
 msgid ""
 "[Hex worlds](hex_world.md) introduces hexagonal grids for board games. "
 "Continue with the [Mini-Catan board](../patterns/hex_world_catan.md)."
 msgstr ""
 
-#: ../../source/tutorial/index.md:20
+#: ../../source/tutorial/index.md:27
 msgid ""
 "[Project guides](../patterns/index.md) cover more games and techniques "
 "such as scrolling, drag and drop, and loading levels."
 msgstr ""
 
-#: ../../source/tutorial/index.md:23
+#: ../../source/tutorial/index.md:30
 msgid ""
 "Need a refresher as you go? Look up imports, conditions, loops, functions"
 " and `self` in the [Python concepts](../concepts/index.md)."

@@ -1,0 +1,103 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023, Andreas Siebel
+# This file is distributed under the same license as the miniworlds package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: miniworlds 2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 22:22+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: gpt-po v1.1.1\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/tutorial/07_animations.md:1
+msgid "Costumes and Animations"
+msgstr ""
+
+#: ../../source/tutorial/07_animations.md:3
+msgid ""
+"Every actor can have one or more **costumes**. These costumes consist of "
+"one or more images that can be used for animations."
+msgstr ""
+
+#: ../../source/tutorial/07_animations.md:7
+msgid ""
+"If you’re looking for the attributes and methods of the `Costume` class "
+"in the *API*, you’ll find them under the `Appearance` class. `Appearance`"
+" is the superclass of both `Costume` and `Background`, as backgrounds and"
+" costumes share many properties."
+msgstr ""
+
+#: ../../source/tutorial/07_animations.md:16
+msgid "Adding a Costume"
+msgstr ""
+
+#: ../../source/tutorial/07_animations.md:18
+msgid "You can add a new costume to an actor using the following function:"
+msgstr ""
+
+#: ../../source/tutorial/07_animations.md:24
+msgid ""
+"If the actor doesn’t already have a costume, this will automatically "
+"become the first one."
+msgstr ""
+
+#: ../../source/tutorial/07_animations.md:29
+msgid "Adding More Images to a Costume"
+msgstr ""
+
+#: ../../source/tutorial/07_animations.md:31
+msgid ""
+"To expand a costume with additional images, you can use the `add_image` "
+"method:"
+msgstr ""
+
+#: ../../source/tutorial/07_animations.md:37
+msgid "Alternatively, you can add a list of images at once:"
+msgstr ""
+
+#: ../../source/tutorial/07_animations.md:45
+msgid "Animations"
+msgstr ""
+
+#: ../../source/tutorial/07_animations.md:47
+msgid ""
+"2D animations work like a flipbook: By quickly switching between images, "
+"the actor appears to move."
+msgstr ""
+
+#: ../../source/tutorial/07_animations.md:50
+msgid "![Costumes for the actor](../_images/costumes.png)"
+msgstr ""
+
+#: ../../source/tutorial/07_animations.md:50
+msgid "Costumes for the actor"
+msgstr ""
+
+#: ../../source/tutorial/07_animations.md:52
+msgid ""
+"To create an animation, first add multiple images to a costume (see "
+"above). Then, you can start the animation using the `animate()` method. "
+"The `loop` parameter determines whether the animation should repeat:"
+msgstr ""
+
+#: ../../source/tutorial/07_animations.md:61
+msgid "Example"
+msgstr ""
+
+#: ../../source/tutorial/07_animations.md:83
+msgid "Switching Between Costumes"
+msgstr ""
+
+#: ../../source/tutorial/07_animations.md:85
+msgid "Pass a costume index to `switch_costume`. Index `0` is the first costume."
+msgstr ""

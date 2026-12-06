@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 4.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 21:30+0100\n"
+"POT-Creation-Date: 2026-12-06 23:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -49,10 +49,27 @@ msgid "[Read an error message](errors.md) when Python reports a problem."
 msgstr "[Lies die Fehlermeldung](errors.md), wenn Python ein Problem meldet."
 
 #: ../../source/tutorial/index.md:11
-msgid "Choose a project"
-msgstr "Ein Projekt auswählen"
+msgid "Choose a course"
+msgstr "Einen Kurs auswählen"
 
 #: ../../source/tutorial/index.md:13
+msgid ""
+"[Miniworlds tutorial (Objects First)](objects_first.md) takes you from "
+"your first world to actors, events, collisions, animations and timers."
+msgstr ""
+"Das [Miniworlds-Tutorial (Objects First)](objects_first.md) führt dich "
+"von deiner ersten Welt zu Figuren, Ereignissen, Kollisionen, Animationen "
+"und Timern."
+
+#: ../../source/tutorial/index.md:15
+msgid ""
+"[Miniworlds tutorial (Classes First)](classes_first.md) builds a coin "
+"game with classes for the world and its actors."
+msgstr ""
+"Im [Miniworlds-Tutorial (Classes First)](classes_first.md) baust du ein "
+"Münzspiel mit Klassen für die Welt und ihre Figuren."
+
+#: ../../source/tutorial/index.md:17
 msgid ""
 "[Drawing with miniworlds](../processing/index.rst) is a course in order, "
 "starting with shapes and colours and progressing to motion, loops and "
@@ -62,7 +79,11 @@ msgstr ""
 "aufeinander aufbauenden Kapiteln. Du beginnst mit Formen und Farben und "
 "lernst dann Bewegung, Schleifen und Bildverarbeitung kennen."
 
-#: ../../source/tutorial/index.md:16
+#: ../../source/tutorial/index.md:21
+msgid "Choose a project"
+msgstr "Ein Projekt auswählen"
+
+#: ../../source/tutorial/index.md:23
 msgid ""
 "[Maze game](../patterns/maze_game.md) uses a square grid. Choose it to "
 "practise movement and collisions in a `TiledWorld`."
@@ -71,7 +92,7 @@ msgstr ""
 "quadratisches Raster. Hier kannst du Bewegung und Kollisionen in einer "
 "`TiledWorld` üben."
 
-#: ../../source/tutorial/index.md:18
+#: ../../source/tutorial/index.md:25
 msgid ""
 "[Hex worlds](hex_world.md) introduces hexagonal grids for board games. "
 "Continue with the [Mini-Catan board](../patterns/hex_world_catan.md)."
@@ -80,7 +101,7 @@ msgstr ""
 "Brettspiele ein. Danach kannst du ein [Mini-Catan-"
 "Brett](../patterns/hex_world_catan.md) bauen."
 
-#: ../../source/tutorial/index.md:20
+#: ../../source/tutorial/index.md:27
 msgid ""
 "[Project guides](../patterns/index.md) cover more games and techniques "
 "such as scrolling, drag and drop, and loading levels."
@@ -88,7 +109,7 @@ msgstr ""
 "Die [Projektanleitungen](../patterns/index.md) zeigen weitere Spiele und "
 "Techniken wie Scrollen, Drag-and-drop und das Laden von Levels."
 
-#: ../../source/tutorial/index.md:23
+#: ../../source/tutorial/index.md:30
 msgid ""
 "Need a refresher as you go? Look up imports, conditions, loops, functions"
 " and `self` in the [Python concepts](../concepts/index.md)."

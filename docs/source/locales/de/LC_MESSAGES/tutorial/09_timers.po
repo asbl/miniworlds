@@ -1,0 +1,167 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023, Andreas Siebel
+# This file is distributed under the same license as the miniworlds package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: miniworlds 2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 22:22+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: gpt-po v1.1.1\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/tutorial/09_timers.md:1
+msgid "Timers"
+msgstr "Timer"
+
+#: ../../source/tutorial/09_timers.md:3
+msgid ""
+"With **timers**, you can execute events **with a delay**. This means an "
+"action doesn’t happen immediately, but after a specified delay in frames."
+msgstr ""
+"Mit **Timern** führst du Aktionen **mit einer Verzögerung** aus. Du gibst"
+" an, wie viele Frames bis zur Aktion vergehen sollen."
+
+#: ../../source/tutorial/09_timers.md:7
+msgid ""
+"Timers are useful, for example, if you want something to happen after a "
+"certain amount of time."
+msgstr ""
+"Timer sind hilfreich, wenn etwas erst nach einer bestimmten Zeit "
+"passieren soll."
+
+#: ../../source/tutorial/09_timers.md:11
+msgid ""
+"Python’s `time` library offers the function `time.sleep(...)` to create "
+"delays. However, you should **not** use it here, as it causes global "
+"pauses and may lead to unwanted side effects."
+msgstr ""
+"Pythons `time`-Bibliothek enthält die Funktion `time.sleep(...)`, um "
+"Verzögerungen zu erzeugen. Diese sollte hier jedoch **nicht** verwendet "
+"werden, da sie globale Pausen verursacht und zu unerwünschten "
+"Nebeneffekten führen kann."
+
+#: ../../source/tutorial/09_timers.md:18
+msgid "Starting a Timer"
+msgstr "Einen Timer starten"
+
+#: ../../source/tutorial/09_timers.md:20
+msgid "To start a timer, you can use the following example:"
+msgstr "Um einen Timer zu starten, kannst du folgendes Beispiel verwenden:"
+
+#: ../../source/tutorial/09_timers.md:33
+msgid "Explanation"
+msgstr "Erklärung"
+
+#: ../../source/tutorial/09_timers.md:35
+msgid "After 24 frames, the timer is triggered."
+msgstr "Nach 24 Frames wird der Timer ausgelöst."
+
+#: ../../source/tutorial/09_timers.md:36
+msgid ""
+"The timer calls `player.move(80)` and the circle moves 80 pixels to the "
+"right."
+msgstr ""
+"Der Timer ruft `player.move(80)` auf und der Kreis bewegt sich 80 Pixel "
+"nach rechts."
+
+#: ../../source/tutorial/09_timers.md:41
+msgid "Different Timer Types"
+msgstr "Verschiedene Timer-Typen"
+
+#: ../../source/tutorial/09_timers.md:43
+msgid "There are different types of timers, depending on your use case:"
+msgstr "Je nach Anwendungsfall gibt es verschiedene Arten von Timern:"
+
+#: ../../source/tutorial/09_timers.md:45
+msgid "ActionTimer"
+msgstr "ActionTimer"
+
+#: ../../source/tutorial/09_timers.md:47
+msgid ""
+"The **ActionTimer** executes a method once after a set amount of time, "
+"then removes itself automatically. It’s ideal for one-time delayed "
+"actions."
+msgstr ""
+"Der **ActionTimer** führt nach einer bestimmten Zeit eine Methode "
+"einmalig aus und entfernt sich danach automatisch. Er eignet sich gut für"
+" verzögerte Einzelaktionen."
+
+#: ../../source/tutorial/09_timers.md:55
+msgid ""
+"In this example, the `move` function of the `player` object is executed "
+"once after 24 frames."
+msgstr ""
+"In diesem Beispiel wird die `move`-Funktion des Objekts `player` einmalig"
+" nach 24 Frames ausgeführt."
+
+#: ../../source/tutorial/09_timers.md:60
+msgid "LoopActionTimer"
+msgstr "LoopActionTimer"
+
+#: ../../source/tutorial/09_timers.md:62
+msgid ""
+"The **LoopActionTimer** works similarly to the ActionTimer but repeats "
+"the action at regular intervals. It’s ideal for actions that should occur"
+" continuously."
+msgstr ""
+"Der **LoopActionTimer** funktioniert ähnlich wie der ActionTimer, "
+"wiederholt die Aktion jedoch in regelmäßigen Abständen. Er eignet sich "
+"für fortlaufende Aktionen."
+
+#: ../../source/tutorial/09_timers.md:70
+msgid "Here, the `move` method of the `player` will be executed every 24 frames."
+msgstr "Hier wird die Methode `move` des `player` alle 24 Frames ausgeführt."
+
+#: ../../source/tutorial/09_timers.md:72
+msgid "To stop a `LoopActionTimer`, you can unregister it:"
+msgstr "Um einen `LoopActionTimer` zu stoppen, kannst du ihn wie folgt entfernen:"
+
+#: ../../source/tutorial/09_timers.md:82
+msgid "Linking Timers to Events"
+msgstr "Timer mit Ereignissen verknüpfen"
+
+#: ../../source/tutorial/09_timers.md:84
+msgid ""
+"Just like with sensors, you can configure timers to trigger methods at "
+"specific times. To do this, register methods that should be executed on a"
+" timer event."
+msgstr ""
+"Ähnlich wie bei Sensoren kannst du Timer so konfigurieren, dass Methoden "
+"zu bestimmten Zeiten ausgeführt werden. Dazu registrierst du Methoden, "
+"die bei einem Timer-Ereignis aufgerufen werden sollen."
+
+#: ../../source/tutorial/09_timers.md:88
+msgid "Import `timer` and `loop` from `miniworlds` to use these decorators."
+msgstr ""
+"Importiere `timer` und `loop` aus `miniworlds`, um diese Dekoratoren zu "
+"verwenden."
+
+#: ../../source/tutorial/09_timers.md:96
+msgid ""
+"In this case, the `moving` function is executed once after 24 frames, "
+"triggering `player.move()`."
+msgstr ""
+"In diesem Fall wird die Funktion `moving` einmalig nach 24 Frames "
+"aufgerufen und führt `player.move()` aus."
+
+#: ../../source/tutorial/09_timers.md:99
+msgid "To register a **looping timer** that repeats regularly, use:"
+msgstr "Um einen **wiederholenden Timer** zu registrieren, verwende:"
+
+#: ../../source/tutorial/09_timers.md:108
+msgid ""
+"Here, the `moving` method is called every 48 frames, turning the actor "
+"left and moving it forward."
+msgstr ""
+"Hier wird die Methode `moving` alle 48 Frames aufgerufen, dreht den Actor"
+" nach links und bewegt ihn vorwärts."
