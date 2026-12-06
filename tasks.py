@@ -73,12 +73,17 @@ DOCS_PRIORITY_API_PAGES = (
     "world_toolbar",
     "world_manager_sound",
 )
-# Pages a pupil reads before looking anything up: the tutorials and the drawing
-# course. They are checked like the priority API pages, so a missing German
-# translation shows up before it reaches the German documentation.
+# Entry pages, tutorials and the drawing course must render in German.
+# Check them alongside the priority API pages.
 DOCS_STUDENT_PAGES = (
+    "index",
+    "api/index",
+    "concepts/index",
+    "libraries/index",
+    "patterns/index",
     "tutorial/browser_editor",
     "tutorial/errors",
+    "tutorial/first_world",
     "tutorial/hex_world",
     "tutorial/index",
     "processing/index",
@@ -93,11 +98,8 @@ DOCS_STUDENT_PAGES = (
     "processing/09_lists",
     "processing/10_image_processing",
 )
-# Scope of the translation gate: the priority API pages, the tutorials and the
-# drawing course. The pages under ``libraries/`` are English-only on purpose;
-# their German catalogs are not maintained (875 of 877 messages are untranslated
-# as of 2026-12), so gating them would fail every push or force a translation of
-# all of them. Widen this list only together with those translations.
+# The library overview is translated. Individual library manuals are maintained
+# in English and are outside the translation gate.
 DOCS_TRANSLATED_PAGES = tuple(f"api/{page}" for page in DOCS_PRIORITY_API_PAGES) + DOCS_STUDENT_PAGES
 DOCS_DE_API_FORBIDDEN_TEXT = (
     "Add multiple image sources",
@@ -119,6 +121,10 @@ DOCS_DE_API_FORBIDDEN_TEXT = (
     "Frames to wait",
     "Play a sound",
     "Path to the sound",
+)
+# Media and stylesheets the built pages load from ``_static``.
+STATIC_REFERENCE_PATTERN = re.compile(
+    r'(?:src|href)="(?P<url>[^"#][^"]*_static/[^"]*)"'
 )
 
 BENCHMARK_SCRIPTS = {
@@ -1173,6 +1179,43 @@ def _catalog_problems(po_path: Path) -> list[str]:
     return problems
 
 
+def _static_reference_problems(html_root: Path) -> list[str]:
+    """Check that every ``_static`` file the built pages reference exists.
+
+    Images and videos in docstrings and pages are plain relative paths such as
+    ``../_static/wall.png``. They are written for the page depth they appear
+    at, so a docstring that is rendered one directory deeper (a library page
+    below ``libraries/`` instead of an ``api/`` page) leaves a dead link in
+    both language builds. This resolves each reference against the page it
+    appears in, so a wrong depth or a deleted file fails ``docs.check``
+    instead of shipping.
+    """
+    problems = []
+    for language in ("de", "en"):
+        language_root = html_root / language
+        if not language_root.exists():
+            problems.append(f"Missing build output: {language_root}")
+            continue
+        for page in sorted(language_root.rglob("*.html")):
+            relative = page.relative_to(language_root)
+            if relative.parts[0] in ("_modules", "_sources", "_static"):
+                # Source listings and theme assets repeat code text and
+                # unresolved theme macros; they are not page links.
+                continue
+            html = page.read_text(encoding="utf-8")
+            for match in STATIC_REFERENCE_PATTERN.finditer(html):
+                url = match.group("url")
+                if url.startswith(("/", "#", "http:", "https:", "//")) or "{{" in url:
+                    continue
+                target = (page.parent / url.split("#")[0].split("?")[0]).resolve()
+                if not target.exists():
+                    problems.append(
+                        f"{page.relative_to(html_root).as_posix()}: "
+                        f"missing file referenced as {url!r}"
+                    )
+    return problems
+
+
 def _editor_index_problems(html_root: Path) -> list[str]:
     """Check the two indexes the browser editor reads against the pages next to them.
 
@@ -1195,7 +1238,7 @@ def _editor_index_problems(html_root: Path) -> list[str]:
 
 @task(name="check")
 def docs_check(c):
-    """Check the built documentation, the catalogs it renders and the anchor index."""
+    """Check the built documentation, its media, catalogs and the anchor index."""
     del c
 
     problems = []
@@ -1218,6 +1261,7 @@ def docs_check(c):
             )
 
     html_root = Path("docs") / "build" / "html"
+    problems.extend(_static_reference_problems(html_root))
     index_problems = _editor_index_problems(html_root / "de") + _editor_index_problems(html_root / "en")
     problems.extend(index_problems)
     if not index_problems:
@@ -1239,8 +1283,8 @@ def docs_l10n_check(c):
     like ``build.docs`` does in the docs workflow, then fails if a German
     catalog of ``DOCS_TRANSLATED_PAGES`` contains untranslated or fuzzy
     messages (fuzzy messages render as English in the German docs). That list
-    holds the priority API pages and the pages a pupil reads first: the
-    tutorials and the drawing course. Run this after changing docstrings or
+    holds the priority API pages, the documentation entry pages, tutorials
+    and the drawing course. Run this after changing docstrings or
     ``docs/source`` pages: it catches missing translations before a push turns
     the docs workflow red.
 

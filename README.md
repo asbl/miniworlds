@@ -24,9 +24,7 @@ Requires Python 3.10 or newer.
 - [Installation](#installation)
 - [First program](#first-program)
 - [Documentation](#documentation)
-- [Tutorials](#tutorials)
 - [Examples](#examples)
-- [Where to find what](#where-to-find-what)
 - [Sub-libraries](#sub-libraries)
 - [Tools: browser editor, Thonny plugin, backend](#tools-browser-editor-thonny-plugin-backend)
 - [This repository](#this-repository)
@@ -69,89 +67,78 @@ the robot, turtle, physics or data libraries are listed under
 
 ## First program
 
-Two actors that are controlled with the keyboard:
+A circle that you move with the arrow keys. The program needs no image files,
+so you can save it as `main.py` in an empty folder and run `python main.py`:
 
 ```python
-from miniworlds import World, Actor
+from miniworlds import Circle, World
 
-world = World(400, 400)
-world.add_background("images/grass.jpg")
+world = World(400, 240)
+world.add_background((235, 245, 255))
 
-player = Actor((90, 90))
-player.add_costume("images/player.png")
-player.costume.orientation = -90
+player = Circle((200, 120), 20)
+player.fill_color = (30, 100, 220)
+
 
 @player.register
-def on_key_down_w(self):
-    player.y = player.y - 1
+def on_key_pressed_left(self):
+    self.x -= 4
 
-player2 = Actor((180, 180))
-player2.add_costume("images/player.png")
-player2.costume.orientation = -90
 
-@player2.register
-def on_key_pressed_s(self):
-    player2.y = player2.y - 1
+@player.register
+def on_key_pressed_right(self):
+    self.x += 4
+
 
 world.run()
 ```
 
-The images used above ship with the examples repository, see
-[Examples](#examples). Larger programs are usually written class-based
-(`class Player(miniworlds.Actor): ...`); both styles are supported and used
-throughout the documentation.
+Click inside the world and hold an arrow key to move the circle. Costumes and
+backgrounds load their images relative to the program file, for example
+`add_costume("images/player.png")`. Such images ship with the
+[examples](#examples) repository.
 
-Instead of `@actor.register` you can also define methods on a subclass:
+Larger programs are usually written class-based; both styles are supported and
+used throughout the documentation:
 
 ```python
-import miniworlds
+from miniworlds import Circle, World
 
 
-class MyWorld(miniworlds.World):
+class MyWorld(World):
     def on_setup(self):
-        self.add_background("images/grass.jpg")
-        Player(position=(90, 90))
+        self.add_background((235, 245, 255))
+        Player((200, 120))
 
 
-class Player(miniworlds.Actor):
+class Player(Circle):
     def on_setup(self):
-        self.add_costume("images/player.png")
-        self.costume.orientation = -90
+        self.radius = 20
+        self.fill_color = (30, 100, 220)
 
-    def on_key_down_w(self):
-        self.y = self.y - 1
+    def on_key_pressed_left(self):
+        self.x -= 4
+
+    def on_key_pressed_right(self):
+        self.x += 4
 
 
-world = MyWorld(400, 400)
+world = MyWorld(400, 240)
 world.run()
 ```
 
 ## Documentation
 
-The documentation is bilingual; the German version is the default:
+The documentation is available in [German](https://miniworldmaker.de/de/)
+and [English](https://miniworldmaker.de/en/).
 
-- German: <https://miniworldmaker.de/de/>
-- English: <https://miniworldmaker.de/en/>
-
-Reference:
-
-- [World][api-world], [Actor][api-actor]
-- [TiledWorld (tiles)][api-tiled], [HexWorld (hex boards)][api-hex],
-  [physics worlds][api-physics]
-- [Concepts for beginners][concept-imports]
-- Guides: [drag & drop][g-drag], [scrolling][g-scrolling],
-  [survivors-like][g-survivors], [maze (tiles)][g-maze],
-  [Catan on a hex board][g-catan]
-
-## Tutorials
-
-- German step-by-step overview: <https://miniworldmaker.de/de/tutorial/>
-- Hex worlds (board games like Catan): <https://miniworldmaker.de/en/tutorial/hex_world.html>
-- Processing-style drawing: <https://miniworldmaker.de/de/processing/>
-- First steps with the engine: <https://miniworldmaker.de/en/concepts/concept_imports.html>
-
-The interactive German course ("Objects First") lives outside this repository
-in the `course-sync` course folder; the German documentation links to it.
+- [Browser editor guide][doc-editor] — run a template and save your work.
+- [Your first world][doc-first-world] — write and run a program without
+  additional image files.
+- [Tutorials][doc-tutorials] — choose a project or follow the drawing course.
+- [Project guides][doc-guides] — build a game or add a feature.
+- [API reference][doc-api] — look up classes such as [World][api-world] and
+  [Actor][api-actor].
 
 ## Examples
 
@@ -176,20 +163,6 @@ After a clone you can check out the examples into `libraries/examples` with
 `git submodule update --init libraries/examples` (or clone with
 `--recurse-submodules`). Other git-based workflows use
 `invoke examples.checkout`.
-
-## Where to find what
-
-| I want to ... | Go to |
-| --- | --- |
-| read the manual | <https://miniworldmaker.de/en/> |
-| follow a German tutorial | <https://miniworldmaker.de/de/tutorial/> |
-| look up a class or method | [API reference][api-world] |
-| see complete programs | [miniworlds_examples][examples] |
-| learn tiles and hex boards | [TiledWorld][api-tiled], [HexWorld][api-hex] |
-| use miniworlds in the browser | [miniworlds-editor][editor] |
-| use miniworlds in Thonny | [thonny-miniworlds](libraries/thonny-miniworlds/README.md) |
-| report a bug or ask a question | <https://github.com/asbl/miniworlds/issues> |
-| work on the engine itself | [DEVELOP.md](DEVELOP.md) |
 
 ## Sub-libraries
 
@@ -276,15 +249,7 @@ own licenses, see there.
 [lib-turtle]: https://github.com/asbl/miniworlds-turtle
 [api-world]: https://miniworldmaker.de/en/api/world.html
 [api-actor]: https://miniworldmaker.de/en/api/actor.html
-[api-tiled]: https://miniworldmaker.de/en/api/world_tiled.html
-[api-hex]: https://miniworldmaker.de/en/api/world_hex.html
 [api-physics]: https://miniworldmaker.de/en/api/world_physics.html
-[concept-imports]: https://miniworldmaker.de/en/concepts/concept_imports.html
-[g-drag]: https://miniworldmaker.de/en/patterns/01_drag_and_drop.html
-[g-scrolling]: https://miniworldmaker.de/en/patterns/02_scrolling.html
-[g-survivors]: https://miniworldmaker.de/en/patterns/survivors.html
-[g-maze]: https://miniworldmaker.de/en/patterns/maze_game.html
-[g-catan]: https://miniworldmaker.de/en/patterns/hex_world_catan.html
 [badge-pypi]: https://img.shields.io/pypi/v/miniworlds.svg
 [badge-pyversions]: https://img.shields.io/pypi/pyversions/miniworlds.svg
 [badge-tests]: https://github.com/asbl/miniworlds/actions/workflows/tests.yml/badge.svg
@@ -292,6 +257,11 @@ own licenses, see there.
 [badge-license]: https://img.shields.io/badge/license-MIT-blue.svg
 [license]: LICENSE.txt
 [pypi]: https://pypi.org/project/miniworlds/
+[doc-editor]: https://miniworldmaker.de/en/tutorial/browser_editor.html
+[doc-first-world]: https://miniworldmaker.de/en/tutorial/first_world.html
+[doc-tutorials]: https://miniworldmaker.de/en/tutorial/
+[doc-guides]: https://miniworldmaker.de/en/patterns/
+[doc-api]: https://miniworldmaker.de/en/api/
 [doc-hex]: https://miniworldmaker.de/en/tutorial/hex_world.html
 [ex-asteroids]: https://github.com/asbl/miniworlds_examples/tree/main/classes_first/asteroids
 [ex-rpg]: https://github.com/asbl/miniworlds_examples/tree/main/classes_first/rpg

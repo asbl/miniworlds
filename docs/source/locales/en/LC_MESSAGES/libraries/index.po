@@ -27,65 +27,66 @@ msgstr ""
 msgid ""
 "**miniworlds** can be extended with optional sub-libraries that each add "
 "a focused domain on top of the core engine. Install each library "
-"independently; only bring in what your project needs."
+"separately. The detailed guides and API pages for the libraries are in "
+"English."
 msgstr ""
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:6
 msgid "Library"
 msgstr ""
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:6
 msgid "pip package"
 msgstr ""
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:6
 msgid "Description"
 msgstr ""
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:6
 msgid "[miniworlds-robot](robot/index)"
 msgstr ""
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:8
 msgid "`miniworlds-robot`"
 msgstr ""
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:8
 msgid "Grid-based robot world for teaching algorithmic thinking"
 msgstr ""
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:8
 msgid "[miniworlds-data](data/index)"
 msgstr ""
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:9
 msgid "`miniworlds-data`"
 msgstr ""
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:9
 msgid "Visual data structures (list, stack, queue, tree, graph)"
 msgstr ""
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:9
 msgid "[miniworlds-physics](physics/index)"
 msgstr ""
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:10
 msgid "`miniworlds-physics`"
 msgstr ""
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:10
 msgid "Physics simulation via pymunk"
 msgstr ""
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:10
 msgid "[miniworlds-turtle](turtle/index)"
 msgstr ""
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:11
 msgid "`miniworlds-turtle`"
 msgstr ""
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:11
 msgid "Compatible re-implementation of Python's `turtle` module"
 msgstr ""

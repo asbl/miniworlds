@@ -20,34 +20,35 @@ pip install miniworlds
 
 ## First program
 
-Two actors that are controlled with the keyboard:
+A circle that you move with the arrow keys. The program needs no image files,
+so you can save it as `main.py` in an empty folder and run `python main.py`:
 
 ```python
-from miniworlds import World, Actor
+from miniworlds import Circle, World
 
-world = World(400, 400)
-world.add_background("images/grass.jpg")
+world = World(400, 240)
+world.add_background((235, 245, 255))
 
-player = Actor((90, 90))
-player.add_costume("images/player.png")
-player.costume.orientation = -90
+player = Circle((200, 120), 20)
+player.fill_color = (30, 100, 220)
+
 
 @player.register
-def on_key_down_w(self):
-    player.y = player.y - 1
+def on_key_pressed_left(self):
+    self.x -= 4
 
-player2 = Actor((180, 180))
-player2.add_costume("images/player.png")
-player2.costume.orientation = -90
 
-@player2.register
-def on_key_pressed_s(self):
-    player2.y = player2.y - 1
+@player.register
+def on_key_pressed_right(self):
+    self.x += 4
+
 
 world.run()
 ```
 
-The images used above ship with the examples repository, see below.
+Costumes and backgrounds load their images relative to the program file, for
+example `add_costume("images/player.png")`. Such images ship with the examples
+repository, see below.
 
 ## Documentation and tutorials
 

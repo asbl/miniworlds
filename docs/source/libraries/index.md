@@ -1,7 +1,7 @@
 # Sub-Libraries
 
 **miniworlds** can be extended with optional sub-libraries that each add a focused domain on top of the core engine.
-Install each library independently; only bring in what your project needs.
+Install each library separately. The detailed guides and API pages for the libraries are in English.
 
 | Library | pip package | Description |
 |---|---|---|

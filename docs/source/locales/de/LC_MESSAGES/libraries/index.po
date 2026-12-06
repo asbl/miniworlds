@@ -21,71 +21,75 @@ msgstr ""
 
 #: ../../source/libraries/index.md:1
 msgid "Sub-Libraries"
-msgstr ""
+msgstr "Zusatzbibliotheken"
 
 #: ../../source/libraries/index.md:3
 msgid ""
 "**miniworlds** can be extended with optional sub-libraries that each add "
 "a focused domain on top of the core engine. Install each library "
-"independently; only bring in what your project needs."
+"separately. The detailed guides and API pages for the libraries are in "
+"English."
 msgstr ""
+"Mit Zusatzbibliotheken kannst du miniworlds um Funktionen für bestimmte "
+"Aufgaben erweitern. Installiere jede Bibliothek separat. Die Anleitungen "
+"und API-Referenzen der Bibliotheken sind auf Englisch."
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:6
 msgid "Library"
-msgstr ""
+msgstr "Bibliothek"
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:6
 msgid "pip package"
-msgstr ""
+msgstr "pip-Paket"
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:6
 msgid "Description"
-msgstr ""
+msgstr "Beschreibung"
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:6
 msgid "[miniworlds-robot](robot/index)"
-msgstr ""
+msgstr "[miniworlds-robot](robot/index)"
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:8
 msgid "`miniworlds-robot`"
-msgstr ""
+msgstr "`miniworlds-robot`"
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:8
 msgid "Grid-based robot world for teaching algorithmic thinking"
-msgstr ""
+msgstr "Rasterwelt mit einem Roboter zum Üben von Algorithmen"
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:8
 msgid "[miniworlds-data](data/index)"
-msgstr ""
+msgstr "[miniworlds-data](data/index)"
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:9
 msgid "`miniworlds-data`"
-msgstr ""
+msgstr "`miniworlds-data`"
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:9
 msgid "Visual data structures (list, stack, queue, tree, graph)"
-msgstr ""
+msgstr "Visuelle Datenstrukturen (Liste, Stapel, Warteschlange, Baum, Graph)"
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:9
 msgid "[miniworlds-physics](physics/index)"
-msgstr ""
+msgstr "[miniworlds-physics](physics/index)"
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:10
 msgid "`miniworlds-physics`"
-msgstr ""
+msgstr "`miniworlds-physics`"
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:10
 msgid "Physics simulation via pymunk"
-msgstr ""
+msgstr "Physiksimulation mit pymunk"
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:10
 msgid "[miniworlds-turtle](turtle/index)"
-msgstr ""
+msgstr "[miniworlds-turtle](turtle/index)"
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:11
 msgid "`miniworlds-turtle`"
-msgstr ""
+msgstr "`miniworlds-turtle`"
 
-#: ../../source/libraries/index.md
+#: ../../source/libraries/index.md:11
 msgid "Compatible re-implementation of Python's `turtle` module"
-msgstr ""
+msgstr "Nachbildung von Pythons `turtle`-Modul"
