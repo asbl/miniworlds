@@ -23,6 +23,7 @@ Controls the world layout, objects, allowed abilities, and win condition.
 | Field | Default | Description |
 |---|---|---|
 | `name` | none | Identifier string |
+| `concept` | `None` | Optional label, e.g. `"loops"`, for grouping worlds by programming concept |
 | `columns` | `10` | Grid width |
 | `rows` | `10` | Grid height |
 | `tile_size` | `40` | Pixel size of each tile |
