@@ -76,23 +76,19 @@ Check that the German locale catalogs are complete before pushing:
 invoke docs.l10n-check
 ```
 
-The check regenerates the catalogs the same way the docs workflow does and
-fails if a tracked page has untranslated or fuzzy messages (fuzzy messages
-render as English in the German docs). Tracked are the priority API pages from
-`DOCS_PRIORITY_API_PAGES` and the pages a pupil reads first from
-`DOCS_STUDENT_PAGES`: the tutorials and the drawing course. `deploy.push` and
-`deploy.release` run it automatically before pushing, and the docs workflow runs
-`invoke docs.check` after `invoke build.docs`, which checks the same catalogs
-against the built German pages. When you change
-docstrings or `docs/source` pages, new messages usually appear in
-`docs/source/locales/de/LC_MESSAGES`: translate them and commit the updated
-catalogs, otherwise the docs deploy workflow fails after the push.
+The check regenerates the catalogs as the docs workflow does. It checks the
+priority API pages in `DOCS_PRIORITY_API_PAGES` and the navigation, tutorial
+and drawing course pages in `DOCS_STUDENT_PAGES` for missing or fuzzy German
+translations. `deploy.push` and `deploy.release` run it before pushing. The
+docs workflow runs `invoke docs.check` after the build to check the catalogs
+and rendered pages. When docstrings or pages change, translate the new
+messages under `docs/source/locales/de/LC_MESSAGES` and commit the catalogs.
 
-The pages under `docs/source/libraries/` are maintained in English. The German
-edition explains this on each library page. The translation gate excludes them.
-Whoever translates those pages widens `DOCS_TRANSLATED_PAGES` in the same
-change. Note that `invoke docs` without a subcommand runs the example-test
-generator, not the build — the build is `invoke build.docs`.
+The library overview is translated. Individual library guides and API pages
+are maintained in English, with a language note in the German edition.
+
+Use `invoke build.docs` to build the site. Running `invoke docs` starts the
+example-test generator.
 
 Create a release or preview it first:
 

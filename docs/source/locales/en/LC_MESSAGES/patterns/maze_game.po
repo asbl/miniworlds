@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-07 17:34+0200\n"
+"POT-Creation-Date: 2026-12-06 11:41+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: gpt-po v1.1.1\n"
 "Language: en\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.17.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 #: ../../source/patterns/maze_game.md:1
 msgid "Tutorial: Maze Game"
@@ -52,11 +52,26 @@ msgstr "**Based on**: `https://github.com/electronstudio/pygame-zero-book`"
 msgid "**License**: Attribution-NonCommercial-ShareAlike 4.0 International"
 msgstr "**License:** Attribution-NonCommercial-ShareAlike 4.0 International"
 
+#: ../../source/patterns/maze_game.md:12
+msgid "Before you start"
+msgstr ""
+
 #: ../../source/patterns/maze_game.md:14
+msgid ""
+"The steps build one program with three image files: `player.png`, "
+"`wall.png` and `enemy.png`. Download them from the [maze "
+"example](https://github.com/asbl/miniworlds_examples/tree/main/classes_first/maze/images)"
+" and save them in an `images` folder next to your program. If you only "
+"want to see the finished game, open the [maze "
+"project](https://github.com/asbl/miniworlds_examples/tree/main/classes_first/maze)"
+" in the browser editor or run it locally from the examples repository."
+msgstr ""
+
+#: ../../source/patterns/maze_game.md:24
 msgid "Step 1: Load Actors from a Tilemap"
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:16
+#: ../../source/patterns/maze_game.md:26
 msgid ""
 "A tilemap uses a small number of images (tiles) that are drawn multiple "
 "times to create a large game level (the map). This saves effort in "
@@ -64,115 +79,139 @@ msgid ""
 "example, we’ll create a maze level."
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:18
-msgid ""
-"You need three image files: `player.png` and `wall.png`. Save them in the"
-" `mu_code/images` folder:"
+#: ../../source/patterns/maze_game.md:28
+msgid "Save the three image files in an `images` folder next to your program:"
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:28
+#: ../../source/patterns/maze_game.md:40
 msgid "Now let’s set up the framework for the game."
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:30
+#: ../../source/patterns/maze_game.md:42
 msgid "Create a World"
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:32
-msgid "Use this basic structure for your game:"
-msgstr ""
-
-#: ../../source/patterns/maze_game.md:34
+#: ../../source/patterns/maze_game.md:44
 msgid ""
-"In line 2, a `TiledWorld` is created, which provides logic for tile-based"
-" worlds. You must call `world.run()` at the end to start the game."
+"Use this basic structure for your game. `TiledWorld(8, 8, tile_size=64)` "
+"creates a world with 8 by 8 tiles of 64 pixels each, and the last line "
+"`world.run()` starts the game."
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:47
+#: ../../source/patterns/maze_game.md:59
 msgid "Create Actor Subclasses"
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:49
+#: ../../source/patterns/maze_game.md:61
 #, fuzzy
 msgid "Create a subclass for each **type** of actor:"
 msgstr "Create actor subclasses for each **type** of actor:"
 
-#: ../../source/patterns/maze_game.md:62
+#: ../../source/patterns/maze_game.md:84
 msgid ""
 "`self.add_costume` adds a costume to the actor, based on an image (e.g. "
 "`\"player\"`, `\"wall\"` – file extensions like `.png` or `.jpeg` can be "
 "omitted), or a color defined as an (r, g, b, a) tuple."
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:64
+#: ../../source/patterns/maze_game.md:86
 msgid "Create a Tilemap"
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:66
+#: ../../source/patterns/maze_game.md:88
 msgid "A tilemap is a 2D list that defines where each actor should be placed."
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:68
+#: ../../source/patterns/maze_game.md:90
 msgid "0: Empty"
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:69
+#: ../../source/patterns/maze_game.md:91
 #, fuzzy
 msgid "1: Wall"
 msgstr "1: Wand"
 
-#: ../../source/patterns/maze_game.md:70
+#: ../../source/patterns/maze_game.md:92
 #, fuzzy
 msgid "2: Player"
 msgstr "2: Player"
 
-#: ../../source/patterns/maze_game.md:87
+#: ../../source/patterns/maze_game.md:93
+msgid "3: Enemy"
+msgstr ""
+
+#: ../../source/patterns/maze_game.md:110
 msgid "Create Objects for Each Tile"
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:89
+#: ../../source/patterns/maze_game.md:112
 msgid ""
 "Create actors for each tile. The class to be instantiated is looked up "
 "from the `tiles` list:"
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:103
+#: ../../source/patterns/maze_game.md:126
 msgid "Step 2: Movement"
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:105
+#: ../../source/patterns/maze_game.md:128
 msgid "Move the Player"
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:107
-msgid "Add this to the `Player` class to move the player:"
+#: ../../source/patterns/maze_game.md:130
+msgid ""
+"In a `TiledWorld` the position `x`, `y` counts tiles, not pixels: `self.x"
+" -= 1` moves the player one tile to the left. Add this to the `Player` "
+"class to move the player:"
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:126
+#: ../../source/patterns/maze_game.md:151
 msgid "Block Movement"
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:128
-msgid "Use the `move_back()` method to prevent movement into walls:"
+#: ../../source/patterns/maze_game.md:153
+msgid ""
+"`self.detect(Wall)` returns the wall on the player's tile, or `None`. If "
+"a wall is found, `self.undo_move()` puts the player back on the previous "
+"tile:"
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:146
+#: ../../source/patterns/maze_game.md:172
 msgid "Create an Enemy"
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:148
-msgid "Create an `Enemy` class that follows the player:"
+#: ../../source/patterns/maze_game.md:174
+msgid ""
+"Create an `Enemy` class that follows the player. The enemy walks down "
+"until a wall blocks it, then turns around:"
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:169
+#: ../../source/patterns/maze_game.md:196
+msgid "The complete program"
+msgstr ""
+
+#: ../../source/patterns/maze_game.md:198
+msgid ""
+"All steps in one file. Save it as `main.py` next to the `images` folder "
+"and run it with `python main.py`:"
+msgstr ""
+
+#: ../../source/patterns/maze_game.md:274
 msgid "Summary"
 msgstr ""
 
-#: ../../source/patterns/maze_game.md:171
+#: ../../source/patterns/maze_game.md:276
 msgid ""
 "In this tutorial, you built a basic maze game with movable actors and a "
 "tilemap. With this foundation, you can add more features like scoring, "
-"levels, or smarter enemies!"
+"levels, or smarter enemies."
+msgstr ""
+
+#: ../../source/patterns/maze_game.md:278
+msgid ""
+"The [examples "
+"repository](https://github.com/asbl/miniworlds_examples/tree/main/classes_first/maze)"
+" has a longer version of this game with keys, doors and a title screen."
 msgstr ""
 
 #~ msgid "Tutorial: Labyrinth-Spiel"
@@ -345,4 +384,58 @@ msgstr ""
 #~ "you can add more features like "
 #~ "points, level-ups, or more complex "
 #~ "enemies!"
+
+#~ msgid ""
+#~ "You need three image files: `player.png`"
+#~ " and `wall.png`. Save them in the "
+#~ "`mu_code/images` folder:"
+#~ msgstr ""
+
+#~ msgid "Use this basic structure for your game:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "In line 2, a `TiledWorld` is "
+#~ "created, which provides logic for "
+#~ "tile-based worlds. You must call "
+#~ "`world.run()` at the end to start "
+#~ "the game."
+#~ msgstr ""
+
+#~ msgid "Add this to the `Player` class to move the player:"
+#~ msgstr ""
+
+#~ msgid "Use the `move_back()` method to prevent movement into walls:"
+#~ msgstr ""
+
+#~ msgid "Create an `Enemy` class that follows the player:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "In this tutorial, you built a "
+#~ "basic maze game with movable actors "
+#~ "and a tilemap. With this foundation, "
+#~ "you can add more features like "
+#~ "scoring, levels, or smarter enemies!"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The steps build one program with "
+#~ "three image files: `player.png`, `wall.png`"
+#~ " and `enemy.png`. Download them from "
+#~ "the [maze example][maze-images] and save"
+#~ " them in an `images` folder next "
+#~ "to your program. If you only want"
+#~ " to see the finished game, open "
+#~ "the [maze project][maze-project] in the"
+#~ " browser editor or run it locally "
+#~ "from the examples repository."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The [examples repository][maze-project] has"
+#~ " a longer version of this game "
+#~ "with keys, doors and a title "
+#~ "screen."
+#~ msgstr ""
 

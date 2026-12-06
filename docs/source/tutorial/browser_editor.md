@@ -1,167 +1,102 @@
 # First steps in the browser editor
 
-You do not need to install anything to write your first world.
-**miniworlds-editor** is a web app that runs Python and miniworlds in the
-browser:
+Write and run miniworlds programs in the browser. The editor loads Python and
+miniworlds for you the first time you run a project.
 
-<https://editor.opencoding.de/>
+## Run and change a game
 
-No detours: [start the crab template](https://editor.opencoding.de/?template=krabbe&lang=en)
-puts a finished little game in front of you — play it, change it, and watch
-what the code does.
+1. [Open the crab template](https://editor.opencoding.de/?template=krabbe&lang=en).
+2. Select **Experiment** above the world and click **Run**. Under **Add
+   actor**, click **+ Krabbe**, then click in the world to place it. Do the
+   same with **+ Wurm**, then click **Step** a few times.
+3. Click **Stop**. In **Files**, open `classes/Krabbe.py` and change
+   `self.move(2)` to `self.move(4)`. Click **Run** and **Step** again.
+   The crab moves farther with each step.
+4. Click **Download ZIP** at the top to keep a copy.
 
-```{note}
-The editor is a separate project with its own documentation
-([asbl/miniworlds-editor](https://github.com/asbl/miniworlds-editor)). This page
-only describes how you work with miniworlds inside it. The programs are the same
-as in the rest of this manual.
+```{figure} ../_images/browser_editor_experiment.png
+:alt: The crab's Python code on the left and the paused world on the right
+:width: 100%
+
+The crab template in Experiment mode. Change the speed in
+`classes/Krabbe.py` and use **Step** to see how far the crab moves.
 ```
 
-## Choose how to start
+Next, [write your first world](first_world.md) from scratch.
 
-When you open the editor for the first time, a card asks what you want to
-start with:
+## Open or import a project
 
-* **My own world** – a small example with one figure that moves, ready to
-  change.
-* **Import project …** – bring your own program along: a folder, a ZIP file,
-  or single Python files.
-* **Start with a teacher code** – enter the code you got from your teacher.
-* **Templates** – finished small games you can play first and then change, for
-  example a crab, a snake, Pong or a collector game.
+[Open the editor](https://editor.opencoding.de/) and choose a starting
+point. If you already have a project open, use **Project → Getting started …**
+to return to this screen. The start screen also holds the language switch: a
+`?lang=de` or `?lang=en` in the address only takes effect together with a
+template or a project ZIP.
 
-The first start takes a moment: the editor loads Python, then miniworlds. After
-that, the editor and the engine are cached, so starting the next program is
-fast.
+```{figure} ../_images/browser_editor_welcome.png
+:alt: The start screen with options for a new world, importing and templates
+:width: 480px
 
-```{tip}
-Some browsers cannot store projects permanently. If the editor says
-**Storage: memory only**, download your project as a ZIP file before you close
-the tab.
+The start screen lets you open your own world, import a project or try a template.
 ```
 
-## The screen
+- **My own world** opens an example with a blue figure that moves.
+- **Import project …** opens a folder, a ZIP archive or Python files.
+- **Start with a teacher code** opens a project from a code you were given.
+- The templates let you start from a game such as Crab, Snake or Pong.
 
-| Area | What it is for |
+The editor normally uses `main.py` as the start file. If it asks you to
+choose a file, select the one that starts your program.
+
+## Find your way around
+
+| Area | Use it to |
 | --- | --- |
-| **Files** (left) | your project files, `main.py` and everything else |
-| **Classes** | a diagram of your classes; create figures and link images here |
-| **Objects** | your figures and worlds, with "React to …" for events |
-| **Reference** | miniworlds methods and properties, with search |
-| **History** | earlier versions of your project, one click away |
-| **Editor** (middle) | your Python code |
-| **World** (right) | the running world, above the **Console** |
-
-The world has a switch between two modes: **Program** runs your program like a
-normal script, **Experiment** starts it paused so you can try things out step by
-step.
-
-## Write and run
-
-Write your program in `main.py` and press **Run**:
-
-```python
-from miniworlds import World, Actor
-
-world = World()
-player = Actor((100, 100))
-
-@player.register
-def act(self):
-    self.move()
-
-world.run()
-```
-
-**Stop** ends the program, **Restart Python** loads the runtime from scratch
-when something got stuck. If your project has no `main.py`, the editor asks
-which file should start and explains why it suggests a certain file.
+| **Files** | Open Python files and manage images and sounds |
+| **Classes** | View your classes and create figures |
+| **Objects** | Find figures, worlds and events |
+| **Reference** | Search for classes, methods and properties such as `move` |
+| **History** | Find and restore an earlier version of the project |
+| **Editor** | Change your Python code |
+| **World** and **Console** | See the world, `print` output and errors |
 
 ## When something goes wrong
 
-Errors are explained where they happen, not only printed. Under the marked line
-you get a card that says what Python means in plain words, for example that a
-name is unknown, that `self` is missing in a method, or that a value is `None`
-where an object was expected.
+- Read the card under the marked line. The **Console** also lets you jump
+  to that line. See [Reading error messages](errors.md) for worked examples.
+- Use **Back to the last version that ran** to recover a working version.
+- Use **Copy report** in the **Console** to share the start file, versions and
+  output with your teacher.
+- If Python gets stuck, stop the program or choose **Restart Python**.
 
-* **Fix: “wrong” → “right”** suggests a correction for typos.
-* **Back to the last version that ran** returns to the last state that worked.
-* The **Console** shows your `print` output and every error; each error has a
-  link that jumps to the line.
-* **Copy report** copies versions, file list, start file and console as text,
-  ready to send to your teacher.
-* The hint under an error links to the manual, where the same message is
-  explained in full: [Reading error messages](errors.md).
+## Experiment with a paused world
 
-## Look things up without leaving the editor
+Switch from **Program** to **Experiment** before running. The world starts
+paused. Choose **Step** to run one frame or **Continue** to let it run.
+**Pause** stops the world again.
 
-The **Reference** tab lists the classes and their members, with search (for
-example `turn` or `move`). Click an entry to read its description; **Add**
-inserts the call at the cursor. While you type, the editor shows the expected
-parameters, and hovering over a name shows its documentation.
+While paused, click a figure to inspect it or right-click inside the world to
+add a figure or call a method. Use **Save the world …** to turn the starting
+arrangement into Python code for `on_setup`. Experiment mode requires
+miniworlds 4.4.0.15 or newer.
 
-These helpers, the class diagram and the experiment mode need miniworlds
-4.4.0.15 or newer. With an older version the program still runs, but without
-these panels.
+## Save and hand in your work
 
-## Experiment: try things out without restarting
+The standalone editor normally saves your project in this browser on this
+device. **Download ZIP** saves a copy that you can import on another computer.
+If the editor shows **Storage: memory only**, download the ZIP before closing
+the tab.
 
-In **Experiment** mode the world starts paused and the program keeps running:
+**Check project …** checks the start file, paths to images and sounds,
+and Python file encoding. If your classroom activity shows **Hand in**, use
+that button to submit the project.
 
-* **Step** executes one frame, **Continue** lets the world run, **Pause** stops
-  it again.
-* **Speed** changes the pace, **Reset** starts over with the remembered start
-  setup.
-* Click a figure to see its values; right-click the world to create a new figure
-  or to call a method of an existing one.
-* **Save the world …** turns the current figures into Python code for
-  `on_setup`, so a world you built by clicking becomes part of your program.
+## Prepare a lesson
 
-## Save, check, take it with you
+Teachers can open a prepared template or project from a link. The
+[editor documentation on project links and embedding](https://github.com/asbl/miniworlds-editor/blob/main/docs/embed.md)
+covers the link parameters and the optional submission button.
 
-Your project is stored automatically, but only in this browser on this device.
-**Download ZIP** gives you a file you can keep, hand in, or open on another
-computer. **Check project** looks for typical problems before you hand in: a
-missing start file, image or sound paths that do not match the files, and Python
-files in an old encoding where umlauts break.
+## Browser compatibility
 
-## In class
-
-If your teacher opens the editor inside a learning platform (for example
-Moodle), you will see a **Hand in** button; it hands in all files of your
-project. Saving projects in class and administering them is an optional
-service, separate from the editor.
-
-Links from a course page open a prepared project or template, so you start at
-the right place instead of at the empty editor. The address says what to open:
-
-| Link | Opens |
-| --- | --- |
-| `?template=krabbe` | a template that comes with the editor |
-| `?zip=https://…/project.zip` | a project ZIP from any web address |
-| `&name=My Project` | the name of the new project |
-| `&lang=de` | the language of the editor (`de` or `en`) |
-
-The templates are `krabbe`, `sammler`, `pong`, `weltraum`, `huepfer` and
-`schlange`. Example: `https://editor.opencoding.de/?template=pong&lang=en`. The
-same link opens the same project again instead of making a copy, so a course
-page can point to one task for weeks.
-
-## Limits
-
-* Only packages that the browser runtime provides can be installed; packages
-  with compiled C extensions usually are not available.
-* Sound is not played in the browser. Your program keeps running, but without
-  audio.
-* A very large world runs more slowly in the browser than on your computer.
-
-## Where to continue
-
-* [Concepts and first steps](../concepts/concept_imports.md) – imports, loops,
-  functions, `self`
-* [Drawing with miniworlds](../processing/01_first_steps_drawing.md) – shapes,
-  colours, movement
-* [Guides](../patterns/01_drag_and_drop.md) – drag and drop, scrolling, game
-  over, levels
-* [API reference: World](../api/world.md) and [Actor](../api/actor.md) – every
-  property and method
+Additional Python packages need to support the browser runtime. If a
+dependency is unavailable, you can [run miniworlds locally](first_world.md#project-setup).

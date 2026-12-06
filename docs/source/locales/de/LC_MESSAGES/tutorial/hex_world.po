@@ -36,11 +36,11 @@ msgstr ""
 
 #: ../../source/tutorial/hex_world.md:7
 msgid ""
-"If this is your first Miniworlds program, start with the chapter “Die "
-"erste Welt” in the [interactive course](index.md)."
+"If this is your first miniworlds program, start with [Your first "
+"world](first_world.md)."
 msgstr ""
-"Wenn du zum ersten Mal mit Miniworlds programmierst, beginne mit dem "
-"Kapitel „Die erste Welt“ im [interaktiven Kurs](index.md)."
+"Wenn du zum ersten Mal mit miniworlds programmierst, beginne mit [Deine "
+"erste Welt](first_world.md)."
 
 #: ../../source/tutorial/hex_world.md:10
 msgid "Create a world and place an actor"
@@ -498,4 +498,3 @@ msgstr ""
 "Im [Brettspielbeispiel](../patterns/hex_world_catan.md) kombinierst du "
 "Felder, Ecken, Kanten und Felddaten. Signaturen und Optionen findest du "
 "in der [HexWorld-API-Referenz](../api/world_hex.md)."
-

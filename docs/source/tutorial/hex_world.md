@@ -4,8 +4,8 @@ In a `HexWorld`, actors can stand on hexagonal tiles, on the corners of
 those tiles, or on their edges. The examples below are complete scripts.
 Run them one at a time. Each `world.run()` starts the window and the event loop.
 
-If this is your first Miniworlds program, start with
-the chapter “Die erste Welt” in the [interactive course](index.md).
+If this is your first miniworlds program, start with
+[Your first world](first_world.md).
 
 ## Create a world and place an actor
 

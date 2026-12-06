@@ -1,0 +1,52 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2015-2026, Andreas Siebel
+# This file is distributed under the same license as the miniworlds package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: miniworlds 4.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 10:18+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/api/index.md:1
+msgid "API reference"
+msgstr "API-Referenz"
+
+#: ../../source/api/index.md:3
+msgid ""
+"Look up classes, methods and properties. Start with [World](world.md) or "
+"[Actor](actor.md) for the objects used in most programs."
+msgstr ""
+"Schlage Klassen, Methoden und Eigenschaften nach. [World](world.md) und "
+"[Actor](actor.md) sind die Grundlage der meisten Programme."
+
+#: ../../source/api/index.md:6
+msgid "Basics"
+msgstr "Grundlagen"
+
+#: ../../source/api/index.md:21
+msgid "Actor classes"
+msgstr "Figurenklassen"
+
+#: ../../source/api/index.md:35
+msgid "World classes"
+msgstr "Funktionen für Welten"
+
+#: ../../source/api/index.md:49
+msgid "Special world classes"
+msgstr "Spezielle Weltklassen"
+
+#: ../../source/api/index.md:62
+msgid "Helpers"
+msgstr "Hilfsklassen"

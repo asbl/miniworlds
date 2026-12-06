@@ -1,5 +1,9 @@
-Processing
-**********
+Drawing with miniworlds
+***********************
+
+Follow the chapters in order to draw shapes, animate them and work with images.
+You can run the examples in the browser or on your computer. See
+:doc:`../tutorial/first_world` to set up a project.
 
 .. toctree::
     :maxdepth: 1

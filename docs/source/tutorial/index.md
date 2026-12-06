@@ -1,50 +1,24 @@
 # Tutorials
 
-## Chapters in this documentation
+## Start with your first world
 
-These chapters are freely available:
+1. [Try the browser editor](browser_editor.md). Open a game template and
+   change it. This works without installing Python.
+2. [Write your first world](first_world.md). Create a figure and move it with
+   the keyboard. Run it in the browser or install miniworlds locally.
+3. [Read an error message](errors.md) when Python reports a problem.
 
-| Chapter | Topic |
-| --- | --- |
-| [First steps in the browser editor](browser_editor.md) | Programming without installing anything: start, try things out, understand errors |
-| [Reading error messages](errors.md) | What a traceback means, one section per kind of error |
-| [Concepts and first steps](../concepts/concept_imports.md) | Imports, loops, functions, `self` |
-| [Drawing with Processing](../processing/01_first_steps_drawing.md) | Shapes, colours, variables, movement, lists, image processing |
-| [Hex worlds](hex_world.md) | Hexagonal worlds for board games such as Catan |
-| [API reference: World](../api/world.md) | Every property and method of a world |
+## Choose a project
 
-Complete, runnable programs live in the examples collection
-[miniworlds_examples](https://github.com/asbl/miniworlds_examples).
+- [Drawing with miniworlds](../processing/index.rst) is a course in order,
+  starting with shapes and colours and progressing to motion, loops and
+  image processing.
+- [Maze game](../patterns/maze_game.md) uses a square grid. Choose it to
+  practise movement and collisions in a `TiledWorld`.
+- [Hex worlds](hex_world.md) introduces hexagonal grids for board games.
+  Continue with the [Mini-Catan board](../patterns/hex_world_catan.md).
+- [Project guides](../patterns/index.md) cover more games and techniques such
+  as scrolling, drag and drop, and loading levels.
 
-## Hex worlds
-
-A step-by-step tutorial for hexagonal worlds (for board games such as Catan)
-is here: [Tutorial: Hex Worlds](hex_world.md).
-
-## Interactive course (Objects First)
-
-The interactive course "Objects First" lives outside this documentation in the
-course folder `courses/miniworlds_examples` of the tool `course-sync`. It is
-only reachable with access to that repository.
-
-Course contents:
-
-| Chapter | Topic |
-| --- | --- |
-| 001 | Installation |
-| 002 | The first world |
-| 003 | Actors |
-| 004 | Movement |
-| 005 | Collisions |
-| 006 | Events |
-| 007 | Advanced topics |
-| 008 | Tiled worlds |
-
-## Local preview
-
-```bash
-cd <path-to>/course-sync
-course-sync serve
-```
-
-After that the preview is reachable at <http://127.0.0.1:8765/>.
+Need a refresher as you go? Look up imports, conditions, loops, functions and
+`self` in the [Python concepts](../concepts/index.md).

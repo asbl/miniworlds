@@ -40,8 +40,24 @@ jobs:
         PYTHONPATH: ${{ github.workspace }}/source
       run: invoke build.docs
 
-    - name: Check docs (catalogs, German pages, anchor index)
+    - name: Check docs (catalogs, media, German pages, anchor index)
       run: invoke docs.check
+
+    - name: Run the documentation examples
+      # Every standalone Python block in docs/source is executed, so an entry
+      # example that no longer matches the engine API fails here instead of on
+      # the published page. The library sources are only on PYTHONPATH, like in
+      # docs/source/conf.py; the test entry point needs no Docker in this job.
+      env:
+        PYTHONPATH: >-
+          ${{ github.workspace }}/source:${{ github.workspace }}/libraries/physics/source:${{ github.workspace }}/libraries/miniworlds_data/source:${{ github.workspace }}/libraries/miniworlds_turtle/source:${{ github.workspace }}/libraries/miniworlds_robot/source
+        MINIWORLDS_ALLOW_LOCAL_TESTS: "1"
+        MINIWORLDS_INCLUDE_DOC_EXAMPLES: "1"
+        SDL_VIDEODRIVER: dummy
+        SDL_AUDIODRIVER: dummy
+      run: |
+        invoke docs.examples
+        python -m pytest test/generated/docs_examples -q
 
     - name: Add redirect to German docs at root
       working-directory: docs/build/html

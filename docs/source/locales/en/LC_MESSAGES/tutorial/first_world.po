@@ -1,0 +1,127 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2015-2026, Andreas Siebel
+# This file is distributed under the same license as the miniworlds package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: miniworlds 4.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 11:35+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/tutorial/first_world.md:1
+msgid "Your first world"
+msgstr ""
+
+#: ../../source/tutorial/first_world.md:3
+msgid ""
+"You will draw a circle and move it with the arrow keys. You can use the "
+"same code in the browser editor or on your computer."
+msgstr ""
+
+#: ../../source/tutorial/first_world.md:8
+msgid "Set up your project"
+msgstr ""
+
+#: ../../source/tutorial/first_world.md:10
+msgid ""
+"**In the browser:** [Open the editor](https://editor.opencoding.de/) and "
+"choose **My own world**, then open `main.py` in the file list. Replace "
+"its contents with the code below and click **Run**. If the editor shows a"
+" paused world, select **Program** mode. If a project is already open, use"
+" **Project → Getting started … → My own world** to reach the start screen"
+" again. A `?lang=de` or `?lang=en` in the address only takes effect "
+"together with a template or a project ZIP; otherwise pick the language on"
+" the start screen. The [editor guide](browser_editor.md) shows where to "
+"find the start screen, console and project export."
+msgstr ""
+
+#: ../../source/tutorial/first_world.md:20
+msgid ""
+"**On your computer:** With Python 3.10 or newer installed, open a "
+"terminal and install miniworlds:"
+msgstr ""
+
+#: ../../source/tutorial/first_world.md:27
+msgid ""
+"Save the code below as `main.py` and run `python main.py` in that folder."
+" If your Python command is `python3` or `py`, use that command in both "
+"steps."
+msgstr ""
+
+#: ../../source/tutorial/first_world.md:30
+msgid "Run the program"
+msgstr ""
+
+#: ../../source/tutorial/first_world.md:55
+msgid ""
+"Click inside the world and hold the left or right arrow key. The blue "
+"circle moves along the horizontal axis."
+msgstr ""
+
+#: ../../source/tutorial/first_world.md:58
+msgid "`World(400, 240)` creates a world 400 pixels wide and 240 pixels high."
+msgstr ""
+
+#: ../../source/tutorial/first_world.md:59
+msgid "`Circle((200, 120), 20)` places a circle with radius 20 at the centre."
+msgstr ""
+
+#: ../../source/tutorial/first_world.md:60
+msgid ""
+"`@player.register` connects each function to the circle. While you hold "
+"an arrow key, miniworlds calls the matching function. `self` is the "
+"circle."
+msgstr ""
+
+#: ../../source/tutorial/first_world.md:62
+msgid "`world.run()` starts the world so it can draw and handle events."
+msgstr ""
+
+#: ../../source/tutorial/first_world.md:64
+msgid "Change the program"
+msgstr ""
+
+#: ../../source/tutorial/first_world.md:66
+msgid ""
+"Try changing both occurrences of `4` to `8` and run the program again. "
+"The circle should move twice as far each time the function is called."
+msgstr ""
+
+#: ../../source/tutorial/first_world.md:69
+msgid ""
+"Then add an `on_key_pressed_up` function before `world.run()`. Decrease "
+"`self.y` to make the circle move up. In a pixel world, `x` increases to "
+"the right and `y` increases downwards."
+msgstr ""
+
+#: ../../source/tutorial/first_world.md:73
+msgid ""
+"If the program stops with an error, see [Reading error "
+"messages](errors.md). For another project, return to the "
+"[tutorials](index.md)."
+msgstr ""
+
+#~ msgid ""
+#~ "**In the browser:** [Open the "
+#~ "editor](https://editor.opencoding.de/?lang=en), choose "
+#~ "**My own world**, and open `main.py` "
+#~ "in the file list. Replace its "
+#~ "contents with the code below and "
+#~ "click **Run**. If the editor shows "
+#~ "a paused world, select **Program** mode."
+#~ " The [editor guide](browser_editor.md) shows "
+#~ "where to find the start screen, "
+#~ "console and project export."
+#~ msgstr ""
+

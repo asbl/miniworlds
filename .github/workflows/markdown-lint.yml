@@ -6,6 +6,9 @@ on:
       - README.md
       - DEVELOP.md
       - docs/source/index.md
+      - docs/source/api/index.md
+      - docs/source/concepts/index.md
+      - docs/source/patterns/index.md
       - docs/source/api/actor.md
       - docs/source/api/world.md
       - docs/source/tutorial/**
@@ -17,6 +20,9 @@ on:
       - README.md
       - DEVELOP.md
       - docs/source/index.md
+      - docs/source/api/index.md
+      - docs/source/concepts/index.md
+      - docs/source/patterns/index.md
       - docs/source/api/actor.md
       - docs/source/api/world.md
       - docs/source/tutorial/**
@@ -41,9 +47,9 @@ jobs:
           README.md \
           DEVELOP.md \
           docs/source/index.md \
+          docs/source/api/index.md \
+          docs/source/concepts/index.md \
+          docs/source/patterns/index.md \
           docs/source/api/actor.md \
           docs/source/api/world.md \
-          docs/source/tutorial/index.md \
-          docs/source/tutorial/hex_world.md \
-          docs/source/tutorial/browser_editor.md \
-          docs/source/tutorial/errors.md
+          'docs/source/tutorial/*.md'

@@ -1,0 +1,49 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2015-2026, Andreas Siebel
+# This file is distributed under the same license as the miniworlds package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: miniworlds 4.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 10:18+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../source/patterns/index.md:1
+msgid "Project guides"
+msgstr "Projektanleitungen"
+
+#: ../../source/patterns/index.md:3
+msgid ""
+"If you are writing your first miniworlds program, start with [Your first "
+"world](../tutorial/first_world.md)."
+msgstr ""
+"Wenn du zum ersten Mal mit miniworlds programmierst, beginne mit [Deine "
+"erste Welt](../tutorial/first_world.md)."
+
+#: ../../source/patterns/index.md:6
+msgid "Build a game"
+msgstr "Ein Spiel bauen"
+
+#: ../../source/patterns/index.md:18
+msgid "Add a feature to your game"
+msgstr "Ein Spiel erweitern"
+
+#: ../../source/patterns/index.md:30
+msgid ""
+"For complete projects with images and sounds, browse the [miniworlds "
+"examples collection](https://github.com/asbl/miniworlds_examples)."
+msgstr ""
+"Vollständige Projekte mit Bildern und Tönen findest du in der "
+"[miniworlds-"
+"Beispielsammlung](https://github.com/asbl/miniworlds_examples)."

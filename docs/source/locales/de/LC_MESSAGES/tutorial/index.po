@@ -24,273 +24,74 @@ msgid "Tutorials"
 msgstr "Tutorials"
 
 #: ../../source/tutorial/index.md:3
-msgid "Chapters in this documentation"
-msgstr "Kapitel in dieser Dokumentation"
+msgid "Start with your first world"
+msgstr "Mit der ersten Welt anfangen"
 
 #: ../../source/tutorial/index.md:5
-msgid "These chapters are freely available:"
-msgstr "Diese Kapitel sind frei verfügbar:"
-
-#: ../../source/tutorial/index.md:7 ../../source/tutorial/index.md:32
-msgid "Chapter"
-msgstr "Kapitel"
-
-#: ../../source/tutorial/index.md:7 ../../source/tutorial/index.md:32
-msgid "Topic"
-msgstr "Thema"
+msgid ""
+"[Try the browser editor](browser_editor.md). Open a game template and "
+"change it. This works without installing Python."
+msgstr ""
+"[Probiere den Browser-Editor aus](browser_editor.md). Öffne eine "
+"Spielvorlage und ändere sie. Das geht ohne Python-Installation."
 
 #: ../../source/tutorial/index.md:7
-msgid "[First steps in the browser editor](browser_editor.md)"
-msgstr "[Erste Schritte im Browser-Editor](browser_editor.md)"
+msgid ""
+"[Write your first world](first_world.md). Create a figure and move it "
+"with the keyboard. Run it in the browser or install miniworlds locally."
+msgstr ""
+"[Schreibe deine erste Welt](first_world.md). Erzeuge eine Figur und "
+"bewege sie mit der Tastatur. Starte das Programm im Browser oder "
+"installiere miniworlds auf deinem Computer."
 
 #: ../../source/tutorial/index.md:9
-msgid "Programming without installing anything: start, try things out, understand errors"
-msgstr "Ohne Installation programmieren: starten, ausprobieren, Fehler verstehen"
-
-#: ../../source/tutorial/index.md:9
-msgid "[Reading error messages](errors.md)"
-msgstr "[Fehlermeldungen lesen](errors.md)"
-
-#: ../../source/tutorial/index.md:10
-msgid "What a traceback means, one section per kind of error"
-msgstr "Was ein Traceback bedeutet, ein Abschnitt je Fehlerart"
-
-#: ../../source/tutorial/index.md:10
-msgid "[Concepts and first steps](../concepts/concept_imports.md)"
-msgstr "[Konzepte und erste Schritte](../concepts/concept_imports.md)"
+msgid "[Read an error message](errors.md) when Python reports a problem."
+msgstr "[Lies die Fehlermeldung](errors.md), wenn Python ein Problem meldet."
 
 #: ../../source/tutorial/index.md:11
-msgid "Imports, loops, functions, `self`"
-msgstr "Imports, Schleifen, Funktionen, `self`"
-
-#: ../../source/tutorial/index.md:11
-msgid "[Drawing with Processing](../processing/01_first_steps_drawing.md)"
-msgstr "[Zeichnen mit Processing](../processing/01_first_steps_drawing.md)"
-
-#: ../../source/tutorial/index.md:12
-msgid "Shapes, colours, variables, movement, lists, image processing"
-msgstr "Formen, Farben, Variablen, Bewegung, Listen, Bildverarbeitung"
-
-#: ../../source/tutorial/index.md:12
-msgid "[Hex worlds](hex_world.md)"
-msgstr "[Hex-Welten](hex_world.md)"
+msgid "Choose a project"
+msgstr "Ein Projekt auswählen"
 
 #: ../../source/tutorial/index.md:13
-msgid "Hexagonal worlds for board games such as Catan"
-msgstr "Sechseckige Welten für Brettspiele wie Catan"
-
-#: ../../source/tutorial/index.md:13
-msgid "[API reference: World](../api/world.md)"
-msgstr "[API-Referenz: World](../api/world.md)"
-
-#: ../../source/tutorial/index.md:14
-msgid "Every property and method of a world"
-msgstr "Alle Eigenschaften und Methoden einer Welt"
+msgid ""
+"[Drawing with miniworlds](../processing/index.rst) is a course in order, "
+"starting with shapes and colours and progressing to motion, loops and "
+"image processing."
+msgstr ""
+"[Zeichnen mit miniworlds](../processing/index.rst) ist ein Kurs in "
+"aufeinander aufbauenden Kapiteln. Du beginnst mit Formen und Farben und "
+"lernst dann Bewegung, Schleifen und Bildverarbeitung kennen."
 
 #: ../../source/tutorial/index.md:16
 msgid ""
-"Complete, runnable programs live in the examples collection "
-"[miniworlds_examples](https://github.com/asbl/miniworlds_examples)."
+"[Maze game](../patterns/maze_game.md) uses a square grid. Choose it to "
+"practise movement and collisions in a `TiledWorld`."
 msgstr ""
-"Vollständige, lauffähige Programme liegen in der Beispielsammlung "
-"[miniworlds_examples](https://github.com/asbl/miniworlds_examples)."
+"Das [Labyrinth-Spiel](../patterns/maze_game.md) verwendet ein "
+"quadratisches Raster. Hier kannst du Bewegung und Kollisionen in einer "
+"`TiledWorld` üben."
 
-#: ../../source/tutorial/index.md:19
-msgid "Hex worlds"
-msgstr "Hex-Welten"
-
-#: ../../source/tutorial/index.md:21
+#: ../../source/tutorial/index.md:18
 msgid ""
-"A step-by-step tutorial for hexagonal worlds (for board games such as Catan) is here: [Tutorial: Hex "
-"Worlds](hex_world.md)."
+"[Hex worlds](hex_world.md) introduces hexagonal grids for board games. "
+"Continue with the [Mini-Catan board](../patterns/hex_world_catan.md)."
 msgstr ""
-"Ein Schritt-für-Schritt-Tutorial für sechseckige Welten (für Brettspiele wie Catan) steht hier: [Tutorial: Hex "
-"Worlds](hex_world.md)."
+"[Hex-Welten](hex_world.md) führt in sechseckige Spielfelder für "
+"Brettspiele ein. Danach kannst du ein [Mini-Catan-"
+"Brett](../patterns/hex_world_catan.md) bauen."
 
-#: ../../source/tutorial/index.md:24
-msgid "Interactive course (Objects First)"
-msgstr "Interaktiver Kurs (Objects First)"
-
-#: ../../source/tutorial/index.md:26
+#: ../../source/tutorial/index.md:20
 msgid ""
-"The interactive course \"Objects First\" lives outside this documentation in the course folder "
-"`courses/miniworlds_examples` of the tool `course-sync`. It is only reachable with access to that repository."
+"[Project guides](../patterns/index.md) cover more games and techniques "
+"such as scrolling, drag and drop, and loading levels."
 msgstr ""
-"Der interaktive Kurs „Objects First“ liegt außerhalb dieser Dokumentation im Kursordner `courses/miniworlds_examples`"
-" des Werkzeugs `course-sync`. Er ist nur mit Zugriff auf dieses Repository erreichbar."
+"Die [Projektanleitungen](../patterns/index.md) zeigen weitere Spiele und "
+"Techniken wie Scrollen, Drag-and-drop und das Laden von Levels."
 
-#: ../../source/tutorial/index.md:30
-msgid "Course contents:"
-msgstr "Kursinhalte:"
-
-#: ../../source/tutorial/index.md:32
-msgid "001"
-msgstr "001"
-
-#: ../../source/tutorial/index.md:32
-msgid "Installation"
-msgstr "Installation"
-
-#: ../../source/tutorial/index.md:32
-msgid "002"
-msgstr "002"
-
-#: ../../source/tutorial/index.md:32
-msgid "The first world"
-msgstr "Die erste Welt"
-
-#: ../../source/tutorial/index.md:32
-msgid "003"
-msgstr "003"
-
-#: ../../source/tutorial/index.md:32
-msgid "Actors"
-msgstr "Actors"
-
-#: ../../source/tutorial/index.md:32
-msgid "004"
-msgstr "004"
-
-#: ../../source/tutorial/index.md:32
-msgid "Movement"
-msgstr "Bewegung"
-
-#: ../../source/tutorial/index.md:32
-msgid "005"
-msgstr "005"
-
-#: ../../source/tutorial/index.md:32
-msgid "Collisions"
-msgstr "Kollisionen"
-
-#: ../../source/tutorial/index.md:32
-msgid "006"
-msgstr "006"
-
-#: ../../source/tutorial/index.md:32
-msgid "Events"
-msgstr "Ereignisse"
-
-#: ../../source/tutorial/index.md:32
-msgid "007"
-msgstr "007"
-
-#: ../../source/tutorial/index.md:32
-msgid "Advanced topics"
-msgstr "Fortgeschrittene Themen"
-
-#: ../../source/tutorial/index.md:32
-msgid "008"
-msgstr "008"
-
-#: ../../source/tutorial/index.md:32
-msgid "Tiled worlds"
-msgstr "Tiled-Welten"
-
-#: ../../source/tutorial/index.md:43
-msgid "Local preview"
-msgstr "Lokale Vorschau"
-
-#: ../../source/tutorial/index.md:50
-msgid "After that the preview is reachable at <http://127.0.0.1:8765/>."
-msgstr "Danach ist die Vorschau unter <http://127.0.0.1:8765/> erreichbar."
-
-#~ msgid ""
-#~ "Die interaktiven miniworlds Tutorials findest du jetzt im "
-#~ "[miniworlds_examples Kurs](https://github.com/copilotstudent/course-"
-#~ "sync/tree/main/courses/miniworlds_examples)."
-#~ msgstr ""
-
-#~ msgid "Kursinhalte"
-#~ msgstr ""
-
-#~ msgid "Kapitel in dieser Dokumentation"
-#~ msgstr ""
-
-#~ msgid "Diese Kapitel sind frei verfügbar:"
-#~ msgstr ""
-
-#~ msgid "Kapitel"
-#~ msgstr ""
-
-#~ msgid "Thema"
-#~ msgstr ""
-
-#~ msgid "[Erste Schritte im Browser-Editor](browser_editor.md)"
-#~ msgstr ""
-
-#~ msgid "Ohne Installation programmieren: starten, ausprobieren, Fehler verstehen"
-#~ msgstr ""
-
-#~ msgid "[Konzepte und erste Schritte](../concepts/concept_imports.md)"
-#~ msgstr ""
-
-#~ msgid "Imports, Schleifen, Funktionen, `self`"
-#~ msgstr ""
-
-#~ msgid "[Zeichnen mit Processing](../processing/01_first_steps_drawing.md)"
-#~ msgstr ""
-
-#~ msgid "Formen, Farben, Variablen, Bewegung, Listen, Bildverarbeitung"
-#~ msgstr ""
-
-#~ msgid "[Hex-Welten](hex_world.md)"
-#~ msgstr ""
-
-#~ msgid "Sechseckige Welten für Brettspiele wie Catan"
-#~ msgstr ""
-
-#~ msgid "[API-Referenz: World](../api/world.md)"
-#~ msgstr ""
-
-#~ msgid "Alle Eigenschaften und Methoden einer Welt"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Vollständige, lauffähige Programme liegen in der Beispielsammlung "
-#~ "[miniworlds_examples](https://github.com/asbl/miniworlds_examples)."
-#~ msgstr ""
-
-#~ msgid "Hex-Welten"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Ein Schritt-für-Schritt-Tutorial für sechseckige Welten (für "
-#~ "Brettspiele wie Catan) findest du hier: [Tutorial: Hex "
-#~ "Worlds](hex_world.md)."
-#~ msgstr ""
-
-#~ msgid "Interaktiver Kurs (Objects First)"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Der interaktive Kurs \"Objects First\" liegt außerhalb dieser "
-#~ "Dokumentation im Kurs-Ordner `courses/miniworlds_examples` des Werkzeugs "
-#~ "`course-sync`. Er ist nur mit Zugriff auf dieses Repository"
-#~ " erreichbar."
-#~ msgstr ""
-
-#~ msgid "Kursinhalte:"
-#~ msgstr ""
-
-#~ msgid "Die erste Welt"
-#~ msgstr ""
-
-#~ msgid "Bewegung"
-#~ msgstr ""
-
-#~ msgid "Kollisionen"
-#~ msgstr ""
-
-#~ msgid "Fortgeschrittene Themen"
-#~ msgstr ""
-
-#~ msgid "Tiled Worlds"
-#~ msgstr ""
-
-#~ msgid "Lokale Vorschau"
-#~ msgstr ""
-
-#~ msgid "Danach ist die Vorschau unter <http://127.0.0.1:8765/> erreichbar."
-#~ msgstr ""
-
+#: ../../source/tutorial/index.md:23
+msgid ""
+"Need a refresher as you go? Look up imports, conditions, loops, functions"
+" and `self` in the [Python concepts](../concepts/index.md)."
+msgstr ""
+"Importe, Bedingungen, Schleifen, Funktionen und `self` kannst du bei den "
+"[Python-Konzepten](../concepts/index.md) nachschlagen."

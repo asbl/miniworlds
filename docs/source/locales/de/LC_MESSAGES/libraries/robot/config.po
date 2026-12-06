@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: miniworlds 4.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-20 13:05+0200\n"
+"POT-Creation-Date: 2026-12-06 11:35+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -38,51 +38,61 @@ msgstr ""
 msgid "Controls the robot's appearance and starting direction."
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:11
+#: ../../source/libraries/robot/config.md:23
+#: ../../source/libraries/robot/config.md:40
+#: ../../source/libraries/robot/config.md:50
 msgid "Field"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:11
+#: ../../source/libraries/robot/config.md:23
 msgid "Default"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:11
+#: ../../source/libraries/robot/config.md:23
+#: ../../source/libraries/robot/config.md:40
+#: ../../source/libraries/robot/config.md:50
 msgid "Description"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:11
+#: ../../source/libraries/robot/config.md:23
 msgid "`name`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:13
+#: ../../source/libraries/robot/config.md:25
 msgid "none"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:13
+#: ../../source/libraries/robot/config.md:25
 msgid "Identifier string"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:13
 msgid "`costume`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:14
 msgid "`(214, 37, 37, 255)`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:14
 msgid "RGBA color of the robot body"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:14
 msgid "`direction`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:15
 msgid "`90`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:15
 msgid "Initial heading in degrees (90 = right)"
 msgstr ""
 
@@ -98,168 +108,181 @@ msgstr ""
 msgid "Controls the world layout, objects, allowed abilities, and win condition."
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:25
+msgid "`concept`"
+msgstr ""
+
+#: ../../source/libraries/robot/config.md:26
+#: ../../source/libraries/robot/config.md:34
+msgid "`None`"
+msgstr ""
+
+#: ../../source/libraries/robot/config.md:26
+msgid ""
+"Optional label, e.g. `\"loops\"`, for grouping worlds by programming "
+"concept"
+msgstr ""
+
+#: ../../source/libraries/robot/config.md:26
 msgid "`columns`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:27
+#: ../../source/libraries/robot/config.md:28
 msgid "`10`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:27
 msgid "Grid width"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:27
 msgid "`rows`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:28
 msgid "Grid height"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:28
 msgid "`tile_size`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:29
 msgid "`40`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:29
 msgid "Pixel size of each tile"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:29
 msgid "`background`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:30
 msgid "light green"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:30
 msgid "Background fill color"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:30
+#: ../../source/libraries/robot/config.md:54
 msgid "`objects`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:31
 msgid "`()`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:31
 msgid "Tuple of `ObjectConfig` for pre-placed actors"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:31
 msgid "`target`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:32
 msgid "empty"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:32
 msgid "`TargetConfig` win condition"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:32
 msgid "`robot_abilities`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:33
 #, python-brace-format
 msgid "`{\"step\", \"turn_left\", \"turn_right\"}`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:33
 msgid "Abilities the robot exposes"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:33
 msgid "`start_position`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
-msgid "`None`"
-msgstr ""
-
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:34
 msgid ""
 "Default robot start tile, used by `load()` when no explicit `position` is"
 " given"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md:35
+#: ../../source/libraries/robot/config.md:36
 msgid "ObjectConfig"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md:37
+#: ../../source/libraries/robot/config.md:38
 msgid "Describes a single pre-placed object."
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:40
 msgid "`kind`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:42
 msgid "`\"leaf\"`, `\"tree\"`, or `\"mushroom\"`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:42
 msgid "`position`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:43
 msgid "`(column, row)` tile coordinate"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md:44
+#: ../../source/libraries/robot/config.md:45
 msgid "TargetConfig"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md:46
+#: ../../source/libraries/robot/config.md:47
 msgid ""
 "Describes the win condition checked by `RobotWorld.is_solved()`. All "
 "fields are optional; only non-`None` fields are checked."
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:50
 msgid "`robot_position`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:52
 msgid "Required final tile position"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:52
 msgid "`robot_direction`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:53
 msgid "Required final heading"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:53
 msgid "`robot_steps`"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:54
 msgid "Exact number of steps the robot must have taken"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md
+#: ../../source/libraries/robot/config.md:55
 msgid "Required set of remaining `ObjectConfig` entries"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md:56
+#: ../../source/libraries/robot/config.md:57
 msgid "Custom world example"
 msgstr ""
 
-#: ../../source/libraries/robot/config.md:75
+#: ../../source/libraries/robot/config.md:76
 msgid "API Reference"
 msgstr ""
 
